@@ -2,8 +2,8 @@
 //
 //   node scripts/build-site.mjs
 //
-// Source lives in website/site: the hand-written homepage (index.html), css/, js/, assets/
-// and data/content.json. Every other page is generated here, so the nav, menus, footer,
+// Source lives in website/site: css/, js/, assets/ and data/content.json. Every page,
+// the homepage included, is generated here, so the nav, menus, footer,
 // cookie notice and all search metadata stay identical across the site. No dependencies.
 import fs from "node:fs";
 import path from "node:path";
@@ -86,11 +86,11 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
       <a href="/#work">Work</a>
       <a href="/services">Services</a>
       <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">+</i></button>
+        <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">▾</i></button>
         <div class="nav__menu"><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
       </div>
       <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Company <i aria-hidden="true">+</i></button>
+        <button type="button" aria-haspopup="true">Company <i aria-hidden="true">▾</i></button>
         <div class="nav__menu"><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
       </div>
     </nav>
@@ -107,32 +107,33 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
     <div class="menu__foot"><a href="mailto:${MAIL}">${MAIL}</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
   </div>`;
 
+const SERVICE_LINKS = [["mvp-development", "MVPs & prototypes"], ["ai-products", "AI products"], ["full-stack", "Web & business software"], ["cybersecurity", "Security audits"], ["data-ml", "Data & ML"], ["blockchain", "Blockchain & Web3"]];
+
 const footer = () => `<footer class="foot">
-        <div class="foot__cols">
-          <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
-          <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
-          <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
-          <div><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
-          <div><h4>Elsewhere</h4>${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<p>Pune, India</p></div>
+        <div class="foot__top">
+          <div class="foot__brand"><img src="/assets/brand/logo-light.png" alt="${NAME}" width="826" height="160" loading="lazy" /><p>A design and engineering studio in Pune, India. AI products, software and security, built properly and handed over in full.</p></div>
+          <div class="foot__cols">
+            <div><h4>Services</h4>${SERVICE_LINKS.map(([s, n]) => `<a href="/services/${s}">${n}</a>`).join("")}</div>
+            <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">All services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
+            <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
+            <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
+            <div><h4>Elsewhere</h4>${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a href="mailto:${MAIL}">Email us</a></div>
+          </div>
         </div>
-        <div class="foot__base"><span>© ${new Date().getFullYear()} ${NAME}</span><span>Design &amp; engineering, nothing hidden.</span></div>
-        <div class="foot__word" aria-hidden="true">Aletheia</div>
+        <div class="foot__base"><span>© ${new Date().getFullYear()} ${NAME} · Pune, India</span><span><a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a></span></div>
       </footer>`;
 
 const COOKIE = `<div class="cookie" role="dialog" aria-label="Cookies" hidden>
     <p>We use two analytics cookies to see which pages get read. Nothing else, no ads. <a href="/cookies">Details</a></p>
-    <div class="cookie__row"><button type="button" data-cookie="accept">That’s fine</button><button type="button" data-cookie="decline">No thanks</button></div>
+    <div class="cookie__row"><button type="button" data-cookie="decline">No thanks</button><button type="button" data-cookie="accept">Accept</button></div>
   </div>`;
 
-const start = (h = "Have a hard problem?<br /><em>Let’s build the answer.</em>") => `<section class="start" id="start" data-tone="light">
-      <div class="start__grid" aria-hidden="true"></div>
+const start = (h = "Have something to build? <em>Let’s talk it through.</em>") => `<section class="start" id="start">
       <div class="start__in">
-        <p class="eyebrow">[ Your turn ]</p>
+        <p class="eyebrow">Get started</p>
         <h2 class="start__h">${h}</h2>
-        <div class="start__row">
-          <a class="btn" href="/contact"><span>Start a project</span><i>↗</i></a>
-          <a class="start__mail" href="mailto:${MAIL}">${MAIL}</a>
-        </div>
+        <p class="start__p">Tell us what you’re building. We’ll come back with questions, a plan and a price, and you’ll speak with the engineers who would build it.</p>
+        <div class="start__row"><a class="btn btn--light" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="start__mail" href="mailto:${MAIL}">${MAIL}</a></div>
       </div>
       ${footer()}
     </section>`;
@@ -171,7 +172,7 @@ const faqLd = (items) => ld({
 /** Search results cut descriptions at about 160 characters; trim on a word so ours end cleanly. */
 const clip = (text, max = 158) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:.]$/, "")}…`);
 
-function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], article, noindex, inner = true }) {
+function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], article, noindex }) {
   const desc = clip(rawDesc);
   // results cut titles near 60 characters, so the studio name is left off when a title has no room for it
   const full = url === "/" || `${title} | ${NAME}`.length > 60 ? title : `${title} | ${NAME}`;
@@ -187,7 +188,7 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <meta name="author" content="${NAME}" />${VERIFY.google ? `
   <meta name="google-site-verification" content="${e(VERIFY.google)}" />` : ""}${VERIFY.bing ? `
   <meta name="msvalidate.01" content="${e(VERIFY.bing)}" />` : ""}
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="theme-color" content="#081233" />
   <meta property="og:site_name" content="${NAME}" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="${type}" />
@@ -209,15 +210,15 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/brand/favicon.png" />
   <link rel="alternate" type="application/rss+xml" title="${NAME} blog" href="/blog/feed.xml" />
-  <link rel="preload" href="/assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="${asset("css/site.css")}" />${inner ? `
-  <link rel="stylesheet" href="${asset("css/pages.css")}" />` : ""}
+  <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="${asset("css/site.css")}" />
+  <link rel="stylesheet" href="${asset("css/pages.css")}" />
 ${jsonLd.map((j) => `  <script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>`;
 }
 
 const scripts = (names) => names.map((n) => `  <script src="${asset(n)}" defer></script>`).join("\n");
-const VENDOR = ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/vendor/SplitText.min.js"];
 
 /* ───────────────────────── addresses ─────────────────────────
    The host serves a page only at its trailing-slash address (/about/). Without the slash it falls
@@ -271,16 +272,16 @@ function write(url, html) {
   fs.writeFileSync(file, file.endsWith(".html") ? withSlashes(html) : html);
 }
 
-function page({ url, title, desc, body, tone = "dark", cls = "", type, jsonLd = [], article, trail, lastmod, fingerprint, priority = 0.7, noindex = false, cta }) {
+function page({ url, title, desc, body: raw, tone = "dark", cls = "", type, jsonLd = [], article, trail, lastmod, fingerprint, priority = 0.7, noindex = false, cta }) {
+  // labels were written as "[ Label ]" for the old design; the new one shows them plain
+  const body = raw.replace(/(class="eyebrow"[^>]*>)\[ ([\s\S]*?) \]/g, "$1$2");
   const all = [ld(ORG), ...(trail ? [crumbs(trail)] : []), ...jsonLd];
   const html = `<!doctype html>
 <html lang="en">
-${head({ url, title, desc, type, jsonLd: all, article, noindex })}
+${url === "/" ? head({ url, title, desc, type, jsonLd: all, article, noindex }).replace("<head>", `<head>\n  ${guard("/")}`) : head({ url, title, desc, type, jsonLd: all, article, noindex })}
 <body class="page ${cls}">
 
   ${nav(tone)}
-
-  <div class="progress" aria-hidden="true"><i></i></div>
 
   <main id="top">
 ${body}
@@ -290,7 +291,7 @@ ${body}
 
   ${COOKIE}
 
-${scripts([...VENDOR, "assets/vendor/lenis.min.js", "js/chrome.js", "js/page.js"])}
+${scripts(["js/chrome.js", "js/app.js"])}
 </body>
 </html>
 `;
@@ -300,10 +301,11 @@ ${scripts([...VENDOR, "assets/vendor/lenis.min.js", "js/chrome.js", "js/page.js"
   if (!noindex) pages.push({ url, lastmod: stamp(url, fingerprint || body, lastmod), priority, images: imagesIn(out) });
 }
 
-const hero = (eyebrow, h1, lede, cls = "", tone = "dark") => `    <section class="phero ${cls}" data-tone="${tone}">
-      <p class="eyebrow">[ ${eyebrow} ]</p>
+const hero = (eyebrow, h1, lede, cls = "", tone = "", { img, cta } = {}) => `    <section class="phero${img ? " phero--photo" : ""}"${img ? ` style="--img:url('/assets/people/${img}')"` : ""}>
+      <p class="eyebrow">${eyebrow}</p>
       <h1>${h1}</h1>
-      <p class="phero__lede">${lede}</p>
+      <p class="phero__lede">${lede}</p>${cta ? `
+      <div class="phero__cta">${cta}</div>` : ""}
     </section>`;
 
 const field = (label, name, kind = "text", { required = false, full = false, extra = "" } = {}) => {
@@ -321,32 +323,204 @@ const faqBlock = (items) => `<div class="roles">${items.map((f) => `
       </div>`;
 
 /* ───────────────────────── home ───────────────────────── */
+/* Line icons, drawn on a 24px grid, for service cards. */
+const ICON = {
+  "mvp-development": '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4.5 5.5-8.5 13-9-.5 7.5-4.5 11.5-9 13z"/><circle cx="14.5" cy="9.5" r="1.6"/>',
+  "ai-products": '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  "full-stack": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  cybersecurity: '<path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  "data-ml": '<path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  blockchain: '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h3.5a2 2 0 0 1 2 2V13"/>',
+};
+const ico = (slug) => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[slug]}</svg></span>`;
+
+// The services, written for the visitor: their problem first, a real person in the scene, our shipped work as proof.
+// Scene photos are Unsplash (free licence), credited on the page; the people in them are not Aletheia clients.
+const SV = {
+  "mvp-development": {
+    c: "#1242fb", ct: "#e9eeff", short: "A working first version in weeks, on a codebase you can keep growing.",
+    think: "I have an idea. I need a first version real people can use.",
+    title: "Turn an idea into a product people can use.",
+    fit: ["You’re a founder with an idea and no tech team yet", "You need something live to show users or investors", "You don’t want to rebuild it all in six months"],
+    when: "First version in under 6 weeks",
+    photo: ["whiteboard.webp", "A small team planning a product at a whiteboard"],
+    shot: ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin", "Live", "https://the-curate-crate.vercel.app"],
+  },
+  "ai-products": {
+    c: "#7c3aed", ct: "#f1eafe", short: "Assistants, agents and retrieval systems that work on your own data, with guardrails.",
+    think: "We want AI to do real work here, not just a chatbot demo.",
+    title: "AI that does real work inside your business.",
+    fit: ["Your team spends hours reading, sorting or answering the same things", "You tried a chatbot and it made things up", "You need it to run on your own data, safely"],
+    when: "Prototype to production in under 4 weeks",
+    photo: ["desk-focus.webp", "A person working through documents at her desk"],
+    shot: ["shot-nanda.webp", "NANDA Resolver", "Verified directory for AI agents", "Live demo", "https://nanda-resolver.onrender.com/"],
+  },
+  "full-stack": {
+    c: "#0d9488", ct: "#e3f6f4", short: "Customer apps, admin panels and internal tools that replace spreadsheets and chats.",
+    think: "Our business runs on spreadsheets, WhatsApp and memory.",
+    title: "Software that runs the business, not the other way round.",
+    fit: ["Orders, stock or bookings live in spreadsheets and chats", "You need a customer app, an admin panel, or both", "You want code your next developer can understand"],
+    when: "Web, mobile-ready, deployed and documented",
+    photo: ["shopkeeper.webp", "A shopkeeper at work in his store in Delhi"],
+    shot: ["shot-basera.webp", "Basera", "Student housing finder for Pune", "Concept"],
+  },
+  cybersecurity: {
+    c: "#dc2626", ct: "#fdecec", short: "Penetration tests and security reviews for web, API and cloud, with fixes you can act on.",
+    think: "We hold customer data. Could someone break in?",
+    title: "Find the holes before somebody else does.",
+    fit: ["You store customer, payment or health data", "A client or investor asked for a security audit", "You launched fast and never had it tested"],
+    when: "Led by a Certified Ethical Hacker",
+    photo: ["engineer.webp", "An engineer reviewing code on two screens"],
+    shot: ["shot-cyber.webp", "CyberSentinel", "Security dashboard, on sample data", "Demo", "https://cyber-sentinel-sable.vercel.app"],
+  },
+  "data-ml": {
+    c: "#d97706", ct: "#fef3e2", short: "Pipelines, dashboards and models that turn the data you already have into decisions.",
+    think: "We have years of data and no answers from it.",
+    title: "Turn the data you already have into decisions.",
+    fit: ["Reports take a person a week to put together", "You want forecasts, not just last month’s numbers", "Your data is scattered across tools that don’t talk"],
+    when: "Pipelines to models, running in production",
+    photo: ["analytics.webp", "Someone reading charts on a laptop"],
+    shot: ["pypi.webp", "Inscrape", "Open-source scraping SDK on PyPI", "On PyPI", "https://pypi.org/project/inscrape/"],
+  },
+  blockchain: {
+    c: "#4f46e5", ct: "#eceafe", short: "Smart contracts and shared ledgers for records several parties must be able to trust.",
+    think: "We need records nobody can quietly change.",
+    title: "Records that stay true, for everyone who relies on them.",
+    fit: ["Several parties share records and don’t fully trust each other", "Audits or regulators need a tamper-proof trail", "You need smart contracts that are tested, not hoped"],
+    when: "Contracts, apps and the audit trail",
+    photo: ["clinic-tablet.webp", "A clinician showing a scan on a tablet"],
+    shot: ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
+  },
+};
+const SV_ORDER = ["mvp-development", "ai-products", "full-stack", "cybersecurity", "data-ml", "blockchain"];
+const SV_CREDITS = [["susnag", "3NtMpcAkwQc"], ["fotospk", "H9lg5Noj660"], ["tojo_09", "wnh0JfjOZ0w"], ["sweetlifediabetes", "TJTw4djEhGg"], ["austindistel", "wD1LRb9OeEo"], ["goodfacesagency", "p1E9zC5eSTE"], ["ravinepz", "Tt19B_r_5Sk"], ["mimithian", "5ZnS3wK6sUg"], ["apexvirtualeducation", "KNQUEQwTCY4"], ["silverkblack", "6qN9yEK5k9U"]];
+const credit = () => `<p class="credit">Photos of people at work are from Unsplash, by ${SV_CREDITS.map(([u, id]) => `<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">@${u}</a>`).join(", ")}. The people shown are not our clients. Product images are our own work.</p>`;
+const svCard = (s) => `<a class="card card--top" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">Learn more <i aria-hidden="true">→</i></span></a>`;
+const tagFor = (label) => (/^live/i.test(label) ? "tag tag--green" : /concept|demo|build/i.test(label) ? "tag tag--warm" : "tag");
+
+const STEPS = [
+  ["A real conversation", "You explain the problem in your own words. We ask the awkward questions early, so nothing surprises you later."],
+  ["A plan in writing", "What we’ll build, what we won’t, how long it takes and what it costs, agreed before any work starts."],
+  ["Something to click, every week", "Short build cycles with working demos, so you can steer while change is still cheap."],
+  ["Live, then yours", "Deployed for real users. Code, documentation and logins handed over, in your own accounts."],
+];
+const stepsBlock = () => `<ol class="steps">${STEPS.map(([t, d]) => `<li class="card"><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
+
+/* ───────────────────────── home ───────────────────────── */
 function buildHome() {
-  let html = fs.readFileSync(path.join(SRC, "index.html"), "utf8");
-  const lastmod = stamp("/", html);
-  const swap = (re, to) => {
-    if (!re.test(html)) throw new Error(`home: pattern not found: ${re}`);
-    html = html.replace(re, to);
-  };
-  const title = "Aletheia AI | AI & Software Development Studio in Pune, India";
-  const desc = "Aletheia AI is a design and engineering studio in Pune, India. We build AI products, MVPs, websites and software, and run security audits, for teams anywhere.";
-  const jsonLd = [
-    ld(ORG),
-    ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: NAME, description: desc, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" }),
-    ld({
-      "@type": "ItemList", name: "Services",
-      itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })),
-    }),
+  const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
+  const finder = [["mvp-development", "A first version of my product"], ["ai-products", "AI that works on our documents"], ["full-stack", "Software to replace spreadsheets"], ["cybersecurity", "A security audit"], ["data-ml", "Dashboards and forecasts"], ["blockchain", "Records nobody can alter"]];
+  const shipped = [["The Curate Crate", "Live store", "https://the-curate-crate.vercel.app"], ["NANDA Resolver", "Live demo", "https://nanda-resolver.onrender.com/"], ["Oxide OS", "Live site", "https://oxideos.systems"], ["Inscrape", "PyPI", "https://pypi.org/project/inscrape/"], ["CodeCraft CLI", "npm", "https://www.npmjs.com/package/@gkganesh12/codecraft-cli"], ["HemoLedger", "GitHub", "https://github.com/gkganesh12/Hemolegder"]];
+  const who = [
+    ["home-office.webp", "Founders", "Turn an idea into a product you can put in front of users and investors.", "mvp-development"],
+    ["doctor.webp", "Clinics & healthcare", "Bookings, records and follow-ups that don’t fall through the cracks.", "full-stack"],
+    ["shopkeeper.webp", "Shops & local business", "Orders, stock and payments out of notebooks and into one system.", "full-stack"],
+    ["tablet-kolkata.webp", "Growing teams", "AI and automation that take repetitive work off your people.", "ai-products"],
   ];
-  swap(/<head>[\s\S]*?<\/head>/, head({ url: "/", title, desc, jsonLd, inner: false }).replace("<head>", `<head>\n  ${guard("/")}`));
-  swap(/<header class="nav"[\s\S]*?<\/header>(\s*<div class="menu"[\s\S]*?\n {2}<\/div>)?/, nav());
-  swap(/<footer class="foot">[\s\S]*?<\/footer>/, footer());
-  swap(/<div class="cookie"[\s\S]*?\n {2}<\/div>/, COOKIE);
-  swap(/( *<script src="[^"]+"><\/script>\n)+/, `${scripts([...VENDOR, "assets/vendor/DrawSVGPlugin.min.js", "assets/vendor/lenis.min.js", "js/chrome.js", "js/main.js"])}\n`);
-  html = html.replace(/(src|poster|data-img)="assets\//g, '$1="/assets/');
-  const out = sizeImages(html, { lazyAfter: '<section class="work"' });
-  write("/", out);
-  pages.push({ url: "/", lastmod, priority: 1, images: imagesIn(out) });
+  const work = [
+    ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin for a gifting brand.", "Live", "https://the-curate-crate.vercel.app"],
+    ["shot-nanda.webp", "NANDA Resolver", "Verified directory that checks an AI agent’s signed record.", "Live demo", "https://nanda-resolver.onrender.com/"],
+    ["shot-oxide.webp", "Oxide OS", "Agent-native microkernel in Rust, with its own website.", "Live", "https://oxideos.systems"],
+    ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric.", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
+    ["shot-cyber.webp", "CyberSentinel", "Security operations dashboard, shown on sample data.", "Demo", "https://cyber-sentinel-sable.vercel.app"],
+    ["shot-nirvana.webp", "Nirvana", "Identity and product design for an alert-management tool.", "Identity"],
+  ];
+  const founder = DATA.team[0];
+  const body = `    <section class="hero" style="--img:url('/assets/people/whiteboard.webp')">
+      <div class="hero__in">
+        <p class="eyebrow">AI &amp; software studio · Pune, India</p>
+        <h1>Software that does real work. <em>Built with you.</em></h1>
+        <p class="hero__lede">${NAME} designs and builds AI products, business software and secure systems for founders, clinics, shops and growing teams. You talk to the engineers who build it, from the first call to launch day.</p>
+        <div class="hero__cta"><a class="btn" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See our work</span></a></div>
+        <div class="finder">
+          <p>What do you need built?</p>
+          <div class="finder__opts">${finder.map(([s, t]) => `<a href="/services/${s}">${t}</a>`).join("")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap">
+        <p>Built and shipped by our team</p>
+        <div class="strip__row">${shipped.map(([n, w, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} <small>${w}</small></a>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">What we build</p><h2>Six ways we help. <em>One team that ships.</em></h2><p>From a first prototype to the system your business runs on, designed, built, secured and handed over by the same people.</p></div>
+        <div class="grid3">${list.map(svCard).join("")}</div>
+      </div>
+    </section>
+
+    <section class="sec sec--soft">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Who we work with</p><h2>Built for the people who run the work.</h2><p>We work best with owners and small teams who know their problem well and need someone to build the answer properly.</p></div>
+        <div class="who">${who.map(([img, t, d, s]) => `<a class="card who__card" href="/services/${s}"><img src="/assets/people/${img}" alt="" /><div><h3>${t}</h3><p>${d}</p></div></a>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="sec" id="work">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Everything here is our own work: live sites, published packages and running demos.</p></div>
+        <div class="work">${work.map(([img, n, d, t, u]) => {
+          const inner = `<img src="/assets/work/${img}" alt="${e(n)}: ${e(d)}" /><div><h3>${e(n)}<span class="${tagFor(t)}">${e(t)}</span></h3><p>${e(d)}</p></div>`;
+          return u ? `<a class="card shot" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card shot">${inner}</div>`;
+        }).join("")}</div>
+      </div>
+    </section>
+
+    <section class="band" style="--img:url('/assets/people/engineer.webp')">
+      <div class="wrap">
+        <div class="band__in">
+          <p class="eyebrow">Who you’ll work with</p>
+          <h2>You talk to the people who build it.</h2>
+          <p>No account managers and no hand-offs. Our founder and the engineers on your project are in every call, from the first sketch to the day it goes live.</p>
+          <div class="band__who"><img src="/assets/about/ganesh.webp" alt="${e(founder.name)}" /><div><b>${e(founder.name)}</b><span>Founder · Full-stack engineer · Certified Ethical Hacker</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--navy">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">How a project runs</p><h2>Clear from the first call. <em>No black box.</em></h2></div>
+        ${stepsBlock()}
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap split">
+        <figure class="split__media"><img src="/assets/people/analytics.webp" alt="Someone reviewing charts on a laptop" /></figure>
+        <div class="head" style="margin:0">
+          <p class="eyebrow">Why ${NAME}</p>
+          <h2>Built properly, not just built fast.</h2>
+          <ul class="checks">
+            <li>Production-grade code that you own, in your own repository</li>
+            <li>Security reviewed by a Certified Ethical Hacker before launch</li>
+            <li>AI grounded in your data, with guardrails and logs</li>
+            <li>Documentation and handover, so any developer can carry it on</li>
+          </ul>
+          <a class="more" href="/about">More about how we work <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet--paper2">
+      <p class="eyebrow">Questions</p>
+      <h2 class="big">What people ask us first.</h2>
+      ${faqBlock(DATA.faq.home)}
+      ${credit()}
+    </section>`;
+  page({
+    url: "/", title: "Aletheia AI | AI & Software Development Studio in Pune, India",
+    desc: "Aletheia AI is a design and engineering studio in Pune, India. We build AI products, MVPs, websites and software, and run security audits, for teams anywhere.",
+    body, priority: 1,
+    jsonLd: [
+      ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: NAME, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" }),
+      ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
+      faqLd(DATA.faq.home),
+    ],
+  });
 }
 
 /* ───────────────────────── about ───────────────────────── */
@@ -617,161 +791,74 @@ ${section(c, i, { heading: "h2" }).replace(`<h2>${e(c.title)}</h2>`, `<h2>${e(c.
 }
 
 /* ───────────────────────── services ───────────────────────── */
-// The services overview is written for the visitor: their problem first, a real person in the scene,
-// then our real shipped work as proof. Scene photos are Unsplash (free licence), credited on the page;
-// the people in them are not Aletheia clients and are never captioned as if they were.
-const SV = {
-  "mvp-development": {
-    think: "I have an idea. I need a first version real people can use.",
-    title: "Turn an idea into a product people can use.",
-    fit: ["You're a founder with an idea and no tech team yet", "You need something live to show users or investors", "You don't want to rebuild it all in six months"],
-    when: "First version in under 6 weeks",
-    photo: ["whiteboard.webp", "A small team planning a product at a whiteboard", "Austin Distel"],
-    shot: ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin we built", "Live", "https://the-curate-crate.vercel.app"],
-    c: "var(--marigold)",
-  },
-  "ai-products": {
-    think: "We want AI to do real work here, not just a chatbot demo.",
-    title: "AI that does real work inside your business.",
-    fit: ["Your team spends hours reading, sorting or answering the same things", "You tried a chatbot and it made things up", "You need it to run on your own data, safely"],
-    when: "Prototype to production in under 4 weeks",
-    photo: ["desk-focus.webp", "A person working through documents at her desk", "Good Faces"],
-    shot: ["shot-nanda.webp", "NANDA Resolver", "A verified directory for AI agents we built", "Live demo", "https://nanda-resolver.onrender.com/"],
-    c: "var(--lilac)",
-  },
-  "full-stack": {
-    think: "Our business runs on spreadsheets, WhatsApp and memory.",
-    title: "Software that runs the business, not the other way round.",
-    fit: ["Orders, stock or bookings live in spreadsheets and chats", "You need a customer app, an admin panel, or both", "You want code your next developer can understand"],
-    when: "Web, mobile-ready, deployed and documented",
-    photo: ["shopkeeper.webp", "A shopkeeper at work in his store in Delhi", "ravinepz"],
-    shot: ["shot-basera.webp", "Basera", "Student housing finder for Pune, desktop and phone", "Concept"],
-    c: "var(--blush)",
-  },
-  cybersecurity: {
-    think: "We hold customer data. Could someone break in?",
-    title: "Find the holes before somebody else does.",
-    fit: ["You store customer, payment or health data", "A client or investor asked for a security audit", "You launched fast and never had it tested"],
-    when: "Led by a Certified Ethical Hacker",
-    photo: ["engineer.webp", "An engineer reviewing code on two screens", "Mimi Thian"],
-    shot: ["shot-cyber.webp", "CyberSentinel", "Security dashboard with posture score and alerts, on sample data", "Demo", "https://cyber-sentinel-sable.vercel.app"],
-    c: "var(--mint)",
-  },
-  "data-ml": {
-    think: "We have years of data and no answers from it.",
-    title: "Turn the data you already have into decisions.",
-    fit: ["Reports take a person a week to put together", "You want forecasts, not just last month's numbers", "Your data is scattered across tools that don't talk"],
-    when: "Pipelines to models, running in production",
-    photo: ["analytics.webp", "Someone reading charts on a laptop", "apexvirtualeducation"],
-    shot: ["pypi.webp", "Inscrape", "Our open-source scraping SDK, published on PyPI", "On PyPI", "https://pypi.org/project/inscrape/"],
-    c: "var(--paper-2)",
-  },
-  blockchain: {
-    think: "We need records nobody can quietly change.",
-    title: "Records that stay true, for everyone who relies on them.",
-    fit: ["Several parties share records and don't fully trust each other", "Audits or regulators need a tamper-proof trail", "You need smart contracts that are tested, not hoped"],
-    when: "Contracts, apps and the audit trail",
-    photo: ["clinic-tablet.webp", "A clinician showing a scan on a tablet", "silverkblack"],
-    shot: ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
-    c: "var(--cobalt)",
-  },
-};
-const SV_CREDITS = [["susnag", "3NtMpcAkwQc"], ["fotospk", "H9lg5Noj660"], ["tojo_09", "wnh0JfjOZ0w"], ["sweetlifediabetes", "TJTw4djEhGg"], ["austindistel", "wD1LRb9OeEo"], ["goodfacesagency", "p1E9zC5eSTE"], ["ravinepz", "Tt19B_r_5Sk"], ["mimithian", "5ZnS3wK6sUg"], ["apexvirtualeducation", "KNQUEQwTCY4"], ["silverkblack", "6qN9yEK5k9U"]];
-
 function buildServices() {
-  const order = ["mvp-development", "ai-products", "full-stack", "cybersecurity", "data-ml", "blockchain"];
-  const list = order.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
+  const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
   const founder = DATA.team[0];
-
-  const picks = list.map((s, i) => `
-          <a class="sv-pick" href="#${s.slug}" style="--c:${SV[s.slug].c}">
-            <span class="sv-pick__n">0${i + 1}</span>
-            <q>${e(SV[s.slug].think)}</q>
-            <b>${e(s.name)} <i aria-hidden="true">↓</i></b>
-          </a>`).join("");
 
   const rows = list.map((s, i) => {
     const v = SV[s.slug];
     const [shot, sName, sWhat, sTag, sUrl] = v.shot;
-    const proofTag = sUrl ? `<a href="${sUrl}" target="_blank" rel="noopener">${e(sTag)} ↗</a>` : `<span>${e(sTag)}</span>`;
+    const tag = `<span class="${tagFor(sTag)}">${e(sTag)}</span>`;
     return `
-      <article class="sv-row${i % 2 ? " sv-row--flip" : ""}" id="${s.slug}" style="--c:${v.c}">
-        <div class="sv-row__media">
-          <figure class="sv-scene"><img src="/assets/people/${v.photo[0]}" alt="${e(v.photo[1])}" /></figure>
-          <figure class="sv-shot"><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><figcaption><b>${e(sName)}</b><span>${e(sWhat)}</span>${proofTag}</figcaption></figure>
-        </div>
-        <div class="sv-row__txt">
-          <p class="sv-row__n">0${i + 1} · ${e(s.name)}</p>
-          <h2>${e(v.title)}</h2>
-          <div class="sv-fit"><h3>Right for you if</h3><ul>${lis(v.fit)}</ul></div>
-          <div class="sv-get"><h3>What you get</h3><div class="chips">${s.features.map((f) => `<span>${e(f.title)}</span>`).join("")}</div></div>
-          <p class="sv-when">${e(v.when)}</p>
-          <a class="btn btn--ink" href="/services/${s.slug}"><span>How it works</span><i aria-hidden="true">→</i></a>
-        </div>
-      </article>`;
+        <article class="svrow${i % 2 ? " svrow--flip" : ""}" id="${s.slug}">
+          <div class="svrow__media">
+            <figure class="svrow__photo"><img src="/assets/people/${v.photo[0]}" alt="${e(v.photo[1])}" /></figure>
+            <figure class="svrow__shot"><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><figcaption><span><b>${e(sName)}</b> · ${e(sWhat)}</span>${sUrl ? `<a href="${sUrl}" target="_blank" rel="noopener">${tag}</a>` : tag}</figcaption></figure>
+          </div>
+          <div class="svrow__txt" style="--c:${v.c};--ct:${v.ct}">
+            ${ico(s.slug)}
+            <p class="eyebrow">${e(s.name)}</p>
+            <h2>${e(v.title)}</h2>
+            <p>${e(v.short)}</p>
+            <div><h3>Right for you if</h3><ul class="checks">${lis(v.fit)}</ul></div>
+            <div class="svrow__meta"><a class="btn btn--ink" href="/services/${s.slug}"><span>How it works</span><i aria-hidden="true">→</i></a><span class="svrow__when">${e(v.when)}</span></div>
+          </div>
+        </article>`;
   }).join("");
 
   page({
     url: "/services", title: "AI, Software, Security & Data Services",
     desc: "What Aletheia AI builds, explained by the problem it solves: first products for founders, AI that does real work, business software, security audits, data and ML, and tamper-proof records.",
-    body: `    <section class="sv-hero" data-tone="dark">
-      <div class="sv-hero__txt">
-        <p class="eyebrow">[ Services ]</p>
-        <h1>You run the business. <em>We build what it runs on.</em></h1>
-        <p class="sv-hero__lede">Founders, clinics, shops and growing teams come to us with a problem, not a spec. We turn it into software that works, and you talk to the people who build it the whole way through.</p>
-        <div class="sv-hero__cta">
-          <a class="btn btn--ink" href="#fit"><span>Find what fits you</span><i aria-hidden="true">↓</i></a>
-          <a class="sv-hero__talk" href="/contact"><img src="/assets/about/ganesh.webp" alt="" />Talk to ${e(founder.name.split(" ")[0])}, our founder</a>
-        </div>
-      </div>
-      <div class="sv-hero__people" aria-hidden="true">
-        <figure class="sv-ph sv-ph--1"><img src="/assets/people/tablet-kolkata.webp" alt="" /><figcaption>For teams on the move</figcaption></figure>
-        <figure class="sv-ph sv-ph--2"><img src="/assets/people/market.webp" alt="" /><figcaption>For local businesses</figcaption></figure>
-        <figure class="sv-ph sv-ph--3"><img src="/assets/people/doctor.webp" alt="" /><figcaption>For clinics</figcaption></figure>
-        <figure class="sv-ph sv-ph--4"><img src="/assets/people/home-office.webp" alt="" /><figcaption>For founders</figcaption></figure>
+    body: `${hero("Services", "You run the business. <em>We build what it runs on.</em>", "Founders, clinics, shops and growing teams come to us with a problem, not a spec. We turn it into software that works, and you talk to the people who build it the whole way through.", "", "", { img: "tablet-kolkata.webp", cta: `<a class="btn" href="#fit"><span>Find what fits you</span><i aria-hidden="true">↓</i></a><a class="btn btn--ghost" href="/contact"><span>Talk to us</span></a>` })}
+
+    <section class="sec sec--soft" id="fit">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">Sounds like you?</p><h2>Start with what’s bothering you.</h2><p>Pick the sentence closest to your situation and we’ll show you how we’d help.</p></div>
+        <div class="grid3">${list.map((s) => `<a class="card card--top pick" href="#${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}"><q>${e(SV[s.slug].think)}</q><span class="more">${e(s.name)} <i aria-hidden="true">↓</i></span></a>`).join("")}</div>
       </div>
     </section>
 
-    <section class="sheet sheet--night" id="fit" data-tone="light">
-      <p class="eyebrow">[ Sounds like you? ]</p>
-      <h2 class="big">Start with what’s <em>bothering you.</em></h2>
-      <div class="sv-picks__grid">${picks}
+    <section class="sec">
+      <div class="wrap">${rows}
       </div>
     </section>
 
-    <section class="sheet sv-rows" data-tone="dark">${rows}
+    <section class="sec sec--navy">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">Working with us</p><h2>No black box. <em>You see it every week.</em></h2></div>
+        ${stepsBlock()}
+      </div>
     </section>
 
-    <section class="sheet sheet--paper2" data-tone="dark">
-      <p class="eyebrow">[ Working with us ]</p>
-      <h2 class="big">No black box. <em>You see it every week.</em></h2>
-      <ol class="sv-steps">
-        <li><span>01</span><h3>A real conversation</h3><p>You explain the problem in your own words. We ask the awkward questions early.</p></li>
-        <li><span>02</span><h3>A plan in writing</h3><p>What we’ll build, what we won’t, how long it takes and what it costs, before work starts.</p></li>
-        <li><span>03</span><h3>Something to click, often</h3><p>Short build cycles with working demos, so you steer while it’s still cheap to change.</p></li>
-        <li><span>04</span><h3>Live, then yours</h3><p>Deployed for real users. Code, docs and logins handed over, in your accounts.</p></li>
-      </ol>
-    </section>
-
-    <section class="sheet sv-founder" data-tone="dark">
+    <section class="sheet">
       <div class="founder">
         <figure class="founder__pic"><img src="/assets/about/ganesh.webp" alt="${e(founder.name)}, ${e(founder.role)} of ${NAME}" /></figure>
         <div class="founder__txt">
-          <p class="eyebrow">[ Who you’ll work with ]</p>
+          <p class="eyebrow">Who you’ll work with</p>
           <h2>You talk to the person <em>who builds it.</em></h2>
           <p>${e(founder.name)} started ${NAME} so businesses could get software built properly without a wall of account managers. He’s a full-stack engineer and Certified Ethical Hacker, and he reads every message that comes in.</p>
-          <a class="btn btn--ink" href="/contact"><span>Tell us what you need</span><i aria-hidden="true">↗</i></a>
+          <a class="btn" href="/contact"><span>Tell us what you need</span><i aria-hidden="true">→</i></a>
         </div>
       </div>
     </section>
 
-    <section class="sheet sheet--paper2" data-tone="dark">
-      <p class="eyebrow">[ Good to know ]</p>
-      <h2 class="big">Questions we get <em>most.</em></h2>
+    <section class="sheet sheet--paper2">
+      <p class="eyebrow">Questions</p>
+      <h2 class="big">Questions we get most.</h2>
       ${faqBlock(DATA.faq.home)}
-      <p class="sv-credit">Scene photos from Unsplash by ${SV_CREDITS.map(([u, id]) => `<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">@${u}</a>`).join(", ")}. The people shown are not our clients. Product images are our own work.</p>
+      ${credit()}
     </section>`,
-    tone: "dark", trail: [["Services", "/services"]], priority: 0.9,
+    trail: [["Services", "/services"]], priority: 0.9,
     jsonLd: [
       ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
       faqLd(DATA.faq.home),
@@ -789,38 +876,54 @@ function buildServices() {
   };
   const posts = [...DATA.blog].sort((a, b) => b.date.localeCompare(a.date));
 
-  DATA.services.forEach((s) => {
-    const others = DATA.services.filter((o) => o.slug !== s.slug);
+  list.forEach((s) => {
+    const v = SV[s.slug];
+    const others = list.filter((o) => o.slug !== s.slug);
     const cases = DATA.cases.filter((c) => c.service === s.name);
     const reads = posts.filter((p) => SERVICE_FOR[p.category]?.[0] === s.slug).slice(0, 3);
+    const [shot, sName, sWhat, sTag, sUrl] = v.shot;
     page({
       url: `/services/${s.slug}`, title: seo[s.slug]?.[0] || `${s.name}: ${s.headline}`,
       desc: seo[s.slug]?.[1] || s.description,
-      body: `${hero(e(s.name), e(s.headline), e(s.description), "phero--cobalt", "light")}
+      body: `${hero(e(s.name), e(v.title), e(s.description), "", "", { img: v.photo[0], cta: `<a class="btn" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#how"><span>How it works</span></a>` })}
 
-    <section class="sheet" data-tone="dark">
-      <h2 class="eyebrow">[ What’s included ]</h2>
+    <section class="sec">
+      <div class="wrap split">
+        <div class="head" style="margin:0">
+          <p class="eyebrow">Is this you?</p>
+          <h2>Right for you if…</h2>
+          <ul class="checks">${lis(v.fit)}</ul>
+          <p class="svrow__when">${e(v.when)}</p>
+        </div>
+        <a class="card proof" href="${sUrl || "/#work"}"${sUrl ? ' target="_blank" rel="noopener"' : ""}><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><div><span class="${tagFor(sTag)}">${e(sTag)}</span><h3>${e(sName)}</h3><p>${e(sWhat)}. Built by our team.</p><span class="more">${sUrl ? "Open it" : "See more work"} <i aria-hidden="true">→</i></span></div></a>
+      </div>
+    </section>
+
+    <section class="sheet sheet--paper2">
+      <p class="eyebrow">What you get</p>
+      <h2 class="big">Everything it takes to run it for real.</h2>
       <div class="values values--auto">${s.features.map((f, i) => `<article class="value"><span>0${i + 1}</span><h3>${e(f.title)}</h3><p>${e(f.description)}</p></article>`).join("")}</div>
     </section>
 
-    <section class="sheet sheet--paper2 case" data-tone="dark">
-      <h2 class="eyebrow">[ How it goes ]</h2>
+    <section class="sheet case" id="how">
+      <p class="eyebrow">How it goes</p>
+      <h2 class="big">From first call to <em>live and handed over.</em></h2>
       <ol class="case__phases">${s.process.map((p) => `<li><b>${e(p.title)}</b><span>${e(p.description)}</span></li>`).join("")}</ol>
       <div class="case__results">${s.stats.map((r) => `<div><b>${e((r.prefix || "") + r.value + (r.suffix || ""))}</b><span>${e(r.label)}</span></div>`).join("")}</div>
       <div class="chips">${s.technologies.map((t) => `<span>${e(t)}</span>`).join("")}</div>
     </section>
-
 ${cases.length || reads.length ? `
-    <section class="sheet" data-tone="dark">
+    <section class="sheet sheet--paper2">
       <nav class="related" aria-label="Related case studies and writing"><h2>Proof and further reading</h2>${cases.map((c) => `<a href="/case-studies/${c.slug}">Case study: ${e(c.title)}</a>`).join("")}${reads.map((r) => `<a href="/blog/${r.slug}">${e(r.title)}</a>`).join("")}</nav>
     </section>
 ` : ""}
-    <section class="sheet sheet--night" data-tone="light">
-      <p class="eyebrow">[ Also from the studio ]</p>
-      <ol class="topics">${others.map((o, i) => `<li><span>0${i + 1}</span><h3><a href="/services/${o.slug}">${e(o.name)}</a></h3><b>Service</b></li>`).join("")}</ol>
-      <div class="links"><a href="/case-studies">See the case studies →</a><a href="/contact">Talk to us →</a></div>
+    <section class="sec">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Also from the studio</p><h2>Other ways we can help.</h2></div>
+        <div class="grid3">${others.map(svCard).join("")}</div>
+      </div>
     </section>`,
-      tone: "light", trail: [["Services", "/services"], [s.name, `/services/${s.slug}`]], priority: 0.8,
+      trail: [["Services", "/services"], [s.name, `/services/${s.slug}`]], priority: 0.8,
       jsonLd: [ld({
         "@type": "Service", name: s.name, serviceType: s.name, description: s.description, url: `${SITE}/services/${s.slug}`,
         provider: { "@id": `${SITE}/#organization` }, areaServed: "Worldwide",
