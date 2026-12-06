@@ -187,7 +187,7 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <meta name="author" content="${NAME}" />${VERIFY.google ? `
   <meta name="google-site-verification" content="${e(VERIFY.google)}" />` : ""}${VERIFY.bing ? `
   <meta name="msvalidate.01" content="${e(VERIFY.bing)}" />` : ""}
-  <meta name="theme-color" content="#f5f0e6" />
+  <meta name="theme-color" content="#f7f6f2" />
   <meta property="og:site_name" content="${NAME}" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="${type}" />
@@ -209,8 +209,7 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/brand/favicon.png" />
   <link rel="alternate" type="application/rss+xml" title="${NAME} blog" href="/blog/feed.xml" />
-  <link rel="preload" href="/assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/Fraunces-Italic-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="${asset("css/site.css")}" />${inner ? `
   <link rel="stylesheet" href="${asset("css/pages.css")}" />` : ""}
 ${jsonLd.map((j) => `  <script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}

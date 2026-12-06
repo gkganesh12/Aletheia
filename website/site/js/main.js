@@ -235,7 +235,7 @@
       .to('.chip__t', { yPercent: 0, duration: 0.4, ease: 'power3.out' }, 1.3)
       // the page changes colour block by block, the same way it opened
       .to(wash, { opacity: 1, duration: 0.2, stagger: { amount: 0.55, from: 'random' } }, 2.1)
-      .to(qt, { color: '#f5f0e6', duration: 0.3 }, 2.35)
+      .to(qt, { color: '#f7f6f2', duration: 0.3 }, 2.35)
       // the question becomes the heading of what follows
       .to(qt, {
         y: () => (small() ? 78 : 92) - qt.offsetTop,
@@ -448,11 +448,11 @@
         hold(tl, 1.3)
           .call(label('Week 4 · live'))
           .to(win, { backgroundColor: '#fffdf8', duration: 0.5 })
-          .to(nav, { backgroundColor: '#2747ff', duration: 0.4 }, '<')
-          .to(hero, { backgroundColor: '#cfc8ff', duration: 0.4 }, '<0.08')
-          .to(tiles, { backgroundColor: (i) => ['#ffb400', '#f24b2a', '#0e6b50'][i], duration: 0.4, stagger: 0.08 }, '<0.08')
-          .to(btn, { backgroundColor: '#16130e', duration: 0.4 }, '<0.1')
-          .to(dots, { backgroundColor: (i) => ['#f24b2a', '#ffb400', '#0e6b50'][i], duration: 0.3 }, '<');
+          .to(nav, { backgroundColor: '#1242fb', duration: 0.4 }, '<')
+          .to(hero, { backgroundColor: '#dfe6ff', duration: 0.4 }, '<0.08')
+          .to(tiles, { backgroundColor: (i) => ['#ff6a3d', '#1242fb', '#12a150'][i], duration: 0.4, stagger: 0.08 }, '<0.08')
+          .to(btn, { backgroundColor: '#131518', duration: 0.4 }, '<0.1')
+          .to(dots, { backgroundColor: (i) => ['#1242fb', '#ff6a3d', '#12a150'][i], duration: 0.3 }, '<');
         hold(tl, 3.2);
         return tl;
       },
@@ -493,10 +493,10 @@
       chain(d) {
         const blks = $$('.dm-blk', d);
         const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.5 });
-        tl.set(blks, { autoAlpha: 0, x: -12, backgroundColor: '#ffb400' });
+        tl.set(blks, { autoAlpha: 0, x: -12, backgroundColor: '#ff6a3d' });
         blks.forEach((b, i) => {
           tl.to(b, { autoAlpha: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.4 + i * 0.8)
-            .to(b, { backgroundColor: '#f5f0e6', duration: 0.5 }, 0.85 + i * 0.8);
+            .to(b, { backgroundColor: '#f7f6f2', duration: 0.5 }, 0.85 + i * 0.8);
         });
         hold(tl, 3.2).to(blks, { autoAlpha: 0, duration: 0.3 });
         return tl;
