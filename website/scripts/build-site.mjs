@@ -292,7 +292,7 @@ ${body}
 
   ${COOKIE}
 
-${scripts(["js/chrome.js", "js/app.js"])}
+${scripts(["js/chrome.js", "js/app.js", ...(url === "/" ? ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "js/hscroll.js"] : [])])}
 </body>
 </html>
 `;
@@ -525,7 +525,7 @@ function buildHome() {
     ["/assets/people/home-office.webp", 1, "Founders"], ["/assets/people/tablet-kolkata.webp", 2, "Growing teams"],
     [shotOf("altitude"), 3, ""],
   ];
-  const bento = ["altitude", "curate", "insider", "nanda", "citeguard", "synth"].map(P);
+  const reel = ["altitude", "curate", "insider", "nanda", "citeguard", "synth", "cyber", "gkstack", "manimaala", "oxide"].map(P);
   const founder = DATA.team[0];
   const rd = DATA.cases.find((c) => c.slug === "rd-fitness-platform");
   const tile = ([, n, d, , st, u, , shot], cls = "") => {
@@ -552,10 +552,16 @@ function buildHome() {
       </div>
     </section>
 
-    <section class="sec" id="work">
-      <div class="wrap">
-        <div class="head head--row"><div><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2></div><a class="more" href="/work">See all ${PROJECTS.length} projects <i aria-hidden="true">→</i></a></div>
-        <div class="bento">${bento.map((p, i) => tile(p, i === 0 ? "tile--big" : "")).join("")}</div>
+    <section class="hs" id="work">
+      <div class="hs__pin">
+        <div class="hs__head">
+          <div><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2></div>
+          <div class="hs__meta"><span class="hs__count"><b data-hs-n>01</b> / ${String(reel.length).padStart(2, "0")}</span><a class="more" href="/work">See all ${PROJECTS.length} projects <i aria-hidden="true">→</i></a></div>
+        </div>
+        <div class="hs__view">
+          <div class="hs__track">${reel.map((p, i) => tile(p, `hs__card${i === 0 ? " hs__card--wide" : ""}`)).join("")}<a class="hs__end" href="/work"><span>${PROJECTS.length}</span><b>See every project</b><i aria-hidden="true">→</i></a></div>
+        </div>
+        <div class="hs__bar" aria-hidden="true"><i></i></div>
       </div>
     </section>
 

@@ -10,6 +10,7 @@
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   items.forEach((el) => {
+    if (el.closest('.hs')) return; // the horizontal work reel animates its own cards
     if (el.getBoundingClientRect().top < innerHeight) return; // already on screen: leave it be
     el.classList.add('reveal');
     io.observe(el);
