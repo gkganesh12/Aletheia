@@ -1547,6 +1547,22 @@
  "faq": {
   "home": [
    {
+    "question": "How much does a project cost?",
+    "answer": "It depends on what you need, so we quote every project after a free first call. You get one fixed price for an agreed scope, in writing, before any work starts. If the scope changes, we agree the new price with you first. No surprise invoices."
+   },
+   {
+    "question": "How long does it take?",
+    "answer": "Most first versions go live in 3 to 8 weeks. An AI prototype can be in your hands in under 4 weeks, and an MVP in under 6. You see a working demo every week, so you always know where things stand."
+   },
+   {
+    "question": "Who owns the code?",
+    "answer": "You do. The code lives in your repository and runs in your own cloud and accounts from day one. At launch we hand over the documentation and every login, so any developer can carry it on."
+   },
+   {
+    "question": "Will you sign an NDA?",
+    "answer": "Yes. If you’d rather not share details before an NDA is in place, tell us on the first message and we’ll sign one before the call."
+   },
+   {
     "question": "What does Aletheia AI do?",
     "answer": "We are an AI engineering studio. We build our own products — Inscrape and Nirvana — and we build for clients. If you need an MVP shipped, an AI product built, a full-stack platform engineered, a security audit or a blockchain application — we can take it from idea to production."
    },

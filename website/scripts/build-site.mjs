@@ -95,7 +95,7 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
       </div>
     </nav>
     <div class="nav__end">
-      <a class="nav__cta" href="/contact"><span>Start a project</span><i aria-hidden="true">↗</i></a>
+      <a class="nav__cta" href="/contact"><span>Talk to an engineer</span><b>Talk to us</b><i aria-hidden="true">→</i></a>
       <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
@@ -132,8 +132,9 @@ const start = (h = "Have something to build? <em>Let’s talk it through.</em>")
       <div class="start__in">
         <p class="eyebrow">Get started</p>
         <h2 class="start__h">${h}</h2>
-        <p class="start__p">Tell us what you’re building. We’ll come back with questions, a plan and a price, and you’ll speak with the engineers who would build it.</p>
-        <div class="start__row"><a class="btn btn--light" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="start__mail" href="mailto:${MAIL}">${MAIL}</a></div>
+        <p class="start__p">Tell us what you’re building. You’ll hear back within one business day, and the first call is free, with the engineer who would build it.</p>
+        <ul class="trust trust--light">${TRUST}</ul>
+        <div class="start__row"><a class="btn btn--light" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="start__mail" href="mailto:${MAIL}">${MAIL}</a></div>
       </div>
       ${footer()}
     </section>`;
@@ -398,6 +399,57 @@ const credit = () => `<p class="credit">Photos of people at work are from Unspla
 const svCard = (s) => `<a class="card card--top" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">Learn more <i aria-hidden="true">→</i></span></a>`;
 const tagFor = (label) => (/^live/i.test(label) ? "tag tag--green" : /concept|demo|build/i.test(label) ? "tag tag--warm" : "tag");
 
+const TRUST = ["Reply within one business day", "Fixed quote in writing before work starts", "You own the code and every account"].map((t) => `<li>${t}</li>`).join("");
+
+const QUOTE = (() => {
+  const c = DATA.cases.find((x) => x.slug === "rd-fitness-platform");
+  if (!c?.testimonial) return "";
+  const t = c.testimonial;
+  return `<section class="sec sec--soft">
+      <div class="wrap quote">
+        <figure class="quote__card">
+          <blockquote>“${e(t.quote)}”</blockquote>
+          <figcaption><b>${e(t.author)}</b><span>${e(t.role)}</span></figcaption>
+        </figure>
+        <div class="quote__facts">
+          <p class="eyebrow">Client result</p>
+          ${c.results.slice(0, 2).map((r) => `<div><b>${e(r.value)}</b><span>${e(r.label)}</span></div>`).join("")}
+          <a class="more" href="/case-studies/${c.slug}">Read the RD Fitness case study <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </section>`;
+})();
+
+const PLANS = [
+  ["First call", "Free · 30 minutes", "Tell us the problem. We’ll say honestly whether we’re the right fit, what we’d build first and roughly how long it takes.", ["No preparation needed", "A straight answer, even if it’s “don’t build this yet”"], "Book the first call"],
+  ["Fixed-scope build", "Quoted in writing", "MVPs, AI tools, websites and internal software. One agreed price for one agreed scope, with a working demo every week.", ["Typically 3 to 8 weeks", "Code, docs and logins handed over at launch"], "Get a quote", true],
+  ["Ongoing partner", "Monthly", "Once you’re live: new features, security reviews and support, from the same engineer who built it.", ["No lock-in, stop any month", "Same person who knows your code"], "Ask about support"],
+];
+const plansBlock = (h = "Ways to work together.", em = "No surprises on price.") => `<section class="sec" id="engage">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">Pricing and engagement</p><h2>${h} <em>${em}</em></h2><p>Every project is quoted after a first conversation, because a booking app and an AI assistant don’t cost the same. You’ll always know the number before any work starts.</p></div>
+        <div class="plans">${PLANS.map(([t, m, d, pts, cta, pop]) => `<article class="card plan${pop ? " plan--pop" : ""}">${pop ? '<span class="plan__badge">Most common</span>' : ""}<h3>${t}</h3><p class="plan__meta">${m}</p><p>${d}</p><ul class="checks">${pts.map((x) => `<li>${e(x)}</li>`).join("")}</ul><a class="btn${pop ? "" : " btn--ghost"}" href="/contact"><span>${cta}</span><i aria-hidden="true">→</i></a></article>`).join("")}</div>
+      </div>
+    </section>`;
+
+const founderCard = (f) => `<section class="sec sec--soft">
+      <div class="wrap founder">
+        <figure class="founder__pic"><img src="/assets/about/ganesh.webp" alt="${e(f.name)}, ${e(f.role)} of ${NAME}" loading="lazy" /></figure>
+        <div class="founder__txt">
+          <p class="eyebrow">Who you’ll work with</p>
+          <h2>You talk to the person <em>who builds it.</em></h2>
+          <p>No account managers and no hand-offs. ${e(f.name)} is a full-stack engineer and Certified Ethical Hacker who has shipped products to PyPI, npm and production. He’s on every call, from the first sketch to launch day.</p>
+          <ul class="checks">
+            <li>Production-grade code that you own, in your own repository</li>
+            <li>Security reviewed before launch, not after an incident</li>
+            <li>AI grounded in your data, with guardrails and logs</li>
+            <li>Documentation and handover, so any developer can carry it on</li>
+          </ul>
+          <div class="founder__cta"><a class="btn" href="/contact"><span>Talk to ${e(f.name.split(" ")[0])}</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="https://www.linkedin.com/in/ganeshkhetawat/" target="_blank" rel="noopener"><span>LinkedIn</span><i aria-hidden="true">↗</i></a></div>
+        </div>
+      </div>
+    </section>`;
+
 const STEPS = [
   ["A real conversation", "You explain the problem in your own words. We ask the awkward questions early, so nothing surprises you later."],
   ["A plan in writing", "What we’ll build, what we won’t, how long it takes and what it costs, agreed before any work starts."],
@@ -429,9 +481,10 @@ function buildHome() {
   const body = `    <section class="hero" style="--img:url('/assets/people/whiteboard.webp')">
       <div class="hero__in">
         <p class="eyebrow">AI &amp; software studio · Pune, India</p>
-        <h1>Software that does real work. <em>Built with you.</em></h1>
-        <p class="hero__lede">${NAME} designs and builds AI products, business software and secure systems for founders, clinics, shops and growing teams. You talk to the engineers who build it, from the first call to launch day.</p>
-        <div class="hero__cta"><a class="btn" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See our work</span></a></div>
+        <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
+        <p class="hero__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You deal directly with the engineer building it.</p>
+        <div class="hero__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
+        <ul class="trust">${TRUST}</ul>
         <div class="finder">
           <p>What do you need built?</p>
           <div class="finder__opts">${finder.map(([s, t]) => `<a href="/services/${s}">${t}</a>`).join("")}</div>
@@ -467,19 +520,11 @@ function buildHome() {
           const inner = `<img src="/assets/work/${img}" alt="${e(n)}: ${e(d)}" /><div><h3>${e(n)}<span class="${tagFor(t)}">${e(t)}</span></h3><p>${e(d)}</p></div>`;
           return u ? `<a class="card shot" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card shot">${inner}</div>`;
         }).join("")}</div>
+        <p class="nudge">Have something like this in mind? <a href="/contact">Tell us about it <i aria-hidden="true">→</i></a></p>
       </div>
     </section>
 
-    <section class="band" style="--img:url('/assets/people/engineer.webp')">
-      <div class="wrap">
-        <div class="band__in">
-          <p class="eyebrow">Who you’ll work with</p>
-          <h2>You talk to the people who build it.</h2>
-          <p>No account managers and no hand-offs. Our founder and the engineers on your project are in every call, from the first sketch to the day it goes live.</p>
-          <div class="band__who"><img src="/assets/about/ganesh.webp" alt="${e(founder.name)}" /><div><b>${e(founder.name)}</b><span>Founder · Full-stack engineer · Certified Ethical Hacker</span></div></div>
-        </div>
-      </div>
-    </section>
+    ${QUOTE}
 
     <section class="sec sec--navy">
       <div class="wrap">
@@ -488,24 +533,11 @@ function buildHome() {
       </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap split">
-        <figure class="split__media"><img src="/assets/people/analytics.webp" alt="Someone reviewing charts on a laptop" /></figure>
-        <div class="head" style="margin:0">
-          <p class="eyebrow">Why ${NAME}</p>
-          <h2>Built properly, not just built fast.</h2>
-          <ul class="checks">
-            <li>Production-grade code that you own, in your own repository</li>
-            <li>Security reviewed by a Certified Ethical Hacker before launch</li>
-            <li>AI grounded in your data, with guardrails and logs</li>
-            <li>Documentation and handover, so any developer can carry it on</li>
-          </ul>
-          <a class="more" href="/about">More about how we work <i aria-hidden="true">→</i></a>
-        </div>
-      </div>
-    </section>
+    ${plansBlock()}
 
-    <section class="sheet sheet--paper2">
+    ${founderCard(founder)}
+
+    <section class="sheet">
       <p class="eyebrow">Questions</p>
       <h2 class="big">What people ask us first.</h2>
       ${faqBlock(DATA.faq.home)}
@@ -840,19 +872,11 @@ function buildServices() {
       </div>
     </section>
 
-    <section class="sheet">
-      <div class="founder">
-        <figure class="founder__pic"><img src="/assets/about/ganesh.webp" alt="${e(founder.name)}, ${e(founder.role)} of ${NAME}" /></figure>
-        <div class="founder__txt">
-          <p class="eyebrow">Who you’ll work with</p>
-          <h2>You talk to the person <em>who builds it.</em></h2>
-          <p>${e(founder.name)} started ${NAME} so businesses could get software built properly without a wall of account managers. He’s a full-stack engineer and Certified Ethical Hacker, and he reads every message that comes in.</p>
-          <a class="btn" href="/contact"><span>Tell us what you need</span><i aria-hidden="true">→</i></a>
-        </div>
-      </div>
-    </section>
+    ${plansBlock("How working with us is priced.", "Agreed before we start.")}
 
-    <section class="sheet sheet--paper2">
+    ${founderCard(founder)}
+
+    <section class="sheet">
       <p class="eyebrow">Questions</p>
       <h2 class="big">Questions we get most.</h2>
       ${faqBlock(DATA.faq.home)}
@@ -885,7 +909,7 @@ function buildServices() {
     page({
       url: `/services/${s.slug}`, title: seo[s.slug]?.[0] || `${s.name}: ${s.headline}`,
       desc: seo[s.slug]?.[1] || s.description,
-      body: `${hero(e(s.name), e(v.title), e(s.description), "", "", { img: v.photo[0], cta: `<a class="btn" href="/contact"><span>Start a project</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#how"><span>How it works</span></a>` })}
+      body: `${hero(e(s.name), e(v.title), e(s.description), "", "", { img: v.photo[0], cta: `<a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#how"><span>How it works</span></a>` })}
 
     <section class="sec">
       <div class="wrap split">
@@ -899,6 +923,7 @@ function buildServices() {
       </div>
     </section>
 
+${s.slug === "mvp-development" ? QUOTE.replace("sec sec--soft", "sec") : ""}
     <section class="sheet sheet--paper2">
       <p class="eyebrow">What you get</p>
       <h2 class="big">Everything it takes to run it for real.</h2>
@@ -917,7 +942,9 @@ ${cases.length || reads.length ? `
       <nav class="related" aria-label="Related case studies and writing"><h2>Proof and further reading</h2>${cases.map((c) => `<a href="/case-studies/${c.slug}">Case study: ${e(c.title)}</a>`).join("")}${reads.map((r) => `<a href="/blog/${r.slug}">${e(r.title)}</a>`).join("")}</nav>
     </section>
 ` : ""}
-    <section class="sec">
+    ${plansBlock("How this is priced.", "Agreed before we start.")}
+
+    <section class="sec sec--soft">
       <div class="wrap">
         <div class="head"><p class="eyebrow">Also from the studio</p><h2>Other ways we can help.</h2></div>
         <div class="grid3">${others.map(svCard).join("")}</div>

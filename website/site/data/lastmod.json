@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "0e39a1497124",
+    "hash": "41a69e791ff4",
     "date": "2026-12-06"
   },
   "/about": {
@@ -160,31 +160,31 @@
     "date": "2026-12-06"
   },
   "/services": {
-    "hash": "7e7ede358f18",
+    "hash": "99bcf80d2122",
     "date": "2026-12-06"
   },
   "/services/ai-products": {
-    "hash": "dbab68cad43f",
+    "hash": "430c7b8ab1a1",
     "date": "2026-12-06"
   },
   "/services/blockchain": {
-    "hash": "0a39b646e728",
+    "hash": "1b3e15ffae6f",
     "date": "2026-12-06"
   },
   "/services/cybersecurity": {
-    "hash": "840e92755af9",
+    "hash": "0af81ce54002",
     "date": "2026-12-06"
   },
   "/services/data-ml": {
-    "hash": "19c53120420e",
+    "hash": "c3d5f96b5d01",
     "date": "2026-12-06"
   },
   "/services/full-stack": {
-    "hash": "1c2c2c71aa1a",
+    "hash": "260b69b6187d",
     "date": "2026-12-06"
   },
   "/services/mvp-development": {
-    "hash": "8bcb52c36837",
+    "hash": "6ba6e45c647b",
     "date": "2026-12-06"
   },
   "/talks": {
