@@ -516,78 +516,74 @@ function buildWork() {
 /* ───────────────────────── home ───────────────────────── */
 function buildHome() {
   const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
-  const finder = [["mvp-development", "A first version of my product"], ["ai-products", "AI that works on our documents"], ["full-stack", "Software to replace spreadsheets"], ["cybersecurity", "A security audit"], ["data-ml", "Dashboards and forecasts"], ["blockchain", "Records nobody can alter"]];
-  const who = [
-    ["home-office.webp", "Founders", "Turn an idea into a product you can put in front of users and investors.", "mvp-development"],
-    ["doctor.webp", "Clinics & healthcare", "Bookings, records and follow-ups that don’t fall through the cracks.", "full-stack"],
-    ["shopkeeper.webp", "Shops & local business", "Orders, stock and payments out of notebooks and into one system.", "full-stack"],
-    ["tablet-kolkata.webp", "Growing teams", "AI and automation that take repetitive work off your people.", "ai-products"],
-  ];
-  const picks = ["curate", "altitude", "insider", "nanda", "citeguard", "synth", "cyber", "gkstack", "manimaala"].map((k) => PROJECTS.find((p) => p[0] === k));
+  const P = (k) => PROJECTS.find((p) => p[0] === k);
+  const stage = [["curate", 1], ["insider", 2], ["altitude", 3], ["citeguard", 4], ["manimaala", 5]].map(([k, n]) => [P(k), n]);
+  const bento = ["altitude", "curate", "insider", "nanda", "citeguard", "synth"].map(P);
   const founder = DATA.team[0];
-  const body = `    <section class="hero" style="--img:url('/assets/people/whiteboard.webp')">
-      <div class="hero__in">
-        <p class="eyebrow">AI &amp; software studio · Pune, India</p>
+  const rd = DATA.cases.find((c) => c.slug === "rd-fitness-platform");
+  const tile = ([, n, d, , st, u, , shot], cls = "") => {
+    const inner = `<img src="/assets/work/${shot}" alt="${e(n)}: ${e(d)}" loading="lazy" /><div class="tile__cap"><h3>${e(n)}<span class="${tagFor(st)}">${e(st)}</span></h3><p>${e(d)}</p></div>`;
+    return u ? `<a class="tile ${cls}" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile ${cls}">${inner}</div>`;
+  };
+  const body = `    <section class="ph">
+      <div class="ph__txt">
+        <p class="ph__pill"><span>${PROJECTS.length} projects</span><small>Live sites, apps and packages</small><a href="/work">See them →</a></p>
         <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
-        <p class="hero__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You deal directly with the engineer building it.</p>
-        <div class="hero__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
-        <ul class="trust">${TRUST}</ul>
-        <div class="finder">
-          <p>What do you need built?</p>
-          <div class="finder__opts">${finder.map(([s, t]) => `<a href="/services/${s}">${t}</a>`).join("")}</div>
-        </div>
+        <p class="ph__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You deal directly with the engineer building it.</p>
+        <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
+        <ul class="trust trust--dark">${TRUST}</ul>
+      </div>
+      <div class="ph__stage" aria-hidden="true">${stage.map(([[, n, , , , , , shot], i]) => `<img class="ph__shot ph__shot--${i}" src="/assets/work/${shot}" alt="" />`).join("")}</div>
+    </section>
+
+    <section class="facts">
+      <div class="wrap facts__row">
+        <div><b>${PROJECTS.length}</b><span>projects built and shipped</span></div>
+        <div><b>&lt; 4 weeks</b><span>RD Fitness, design to production</span></div>
+        <div><b>3 registries</b><span>packages on PyPI, npm and Homebrew</span></div>
+        <div><b>1 day</b><span>reply to every enquiry</span></div>
       </div>
     </section>
 
-    <section class="reel" aria-label="Projects we have built">
-      <p class="reel__h">${PROJECTS.length} projects built and shipped. Open any of them.</p>
-      <div class="reel__track">${[0, 1].map((k) => `<div class="reel__set"${k ? ' aria-hidden="true"' : ""}>${PROJECTS.filter((p) => p[7]).map(([, n, , , st, u, , shot]) => `<a class="reel__item" href="${u || "/work"}"${u ? ' target="_blank" rel="noopener"' : ""}${k ? ' tabindex="-1"' : ""}><img src="/assets/work/${shot}" alt="${k ? "" : e(n)}" loading="lazy" /><span><b>${e(n)}</b><small class="${tagFor(st)}">${e(st)}</small></span></a>`).join("")}</div>`).join("")}</div>
-    </section>
-
-
     <section class="sec" id="work">
       <div class="wrap">
-        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Live platforms, AI tools and published packages, all built by us. Click any card to open the real thing.</p></div>
-        <div class="filters"><button type="button" class="is-on" data-filter="*">All</button>${[...new Set(picks.map((p) => p[3]))].map((sv) => `<button type="button" data-filter="${sv}">${e(Object.fromEntries(SERVICE_LINKS)[sv])}</button>`).join("")}</div>
-        <div class="work">${picks.map(projCard).join("")}</div>
-        <div class="work__more"><a class="btn btn--ink" href="/work"><span>See all ${PROJECTS.length} projects</span><i aria-hidden="true">→</i></a></div>
-        <p class="nudge">Have something like this in mind? <a href="/contact">Tell us about it <i aria-hidden="true">→</i></a></p>
+        <div class="head head--row"><div><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2></div><a class="more" href="/work">See all ${PROJECTS.length} projects <i aria-hidden="true">→</i></a></div>
+        <div class="bento">${bento.map((p, i) => tile(p, i === 0 ? "tile--big" : "")).join("")}</div>
+      </div>
+    </section>
+
+    <section class="sec sec--soft">
+      <div class="wrap svwrap">
+        <div class="head" style="margin:0"><p class="eyebrow">What we build</p><h2>Six ways we help. <em>One team that ships.</em></h2><p>From a first prototype to the system your business runs on, designed, built, secured and handed over by the same people.</p><a class="btn btn--ink" href="/services"><span>All services</span><i aria-hidden="true">→</i></a></div>
+        <ul class="svlist">${list.map((s) => `<li><a href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<span><b>${e(s.name)}</b><small>${e(SV[s.slug].short)}</small></span><i aria-hidden="true">→</i></a></li>`).join("")}</ul>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <div class="head head--c"><p class="eyebrow">What we build</p><h2>Six ways we help. <em>One team that ships.</em></h2><p>From a first prototype to the system your business runs on, designed, built, secured and handed over by the same people.</p></div>
-        <div class="grid3">${list.map(svCardImg).join("")}</div>
-      </div>
-    </section>
-
-    <section class="sec sec--soft">
-      <div class="wrap">
-        <div class="head"><p class="eyebrow">Who we work with</p><h2>Built for the people who run the work.</h2><p>We work best with owners and small teams who know their problem well and need someone to build the answer properly.</p></div>
-        <div class="who">${who.map(([img, t, d, s]) => `<a class="card who__card" href="/services/${s}"><img src="/assets/people/${img}" alt="" /><div><h3>${t}</h3><p>${d}</p></div></a>`).join("")}</div>
-      </div>
-    </section>
-
-
-    ${QUOTE}
-
-    <section class="sec sec--navy">
-      <div class="wrap">
-        <div class="head head--c"><p class="eyebrow">How a project runs</p><h2>Clear from the first call. <em>No black box.</em></h2></div>
-        ${stepsBlock()}
+        ${rd?.testimonial ? `<figure class="bigq">
+          <blockquote>“${e(rd.testimonial.quote)}”</blockquote>
+          <figcaption><b>${e(rd.testimonial.author)}</b> · ${e(rd.testimonial.role)} · <a href="/case-studies/${rd.slug}">Read the case study →</a></figcaption>
+        </figure>` : ""}
+        <div class="how">
+          <div class="how__who">
+            <img src="/assets/about/ganesh.webp" alt="${e(founder.name)}" loading="lazy" />
+            <p class="eyebrow">Who you’ll work with</p>
+            <h2>You talk to the person <em>who builds it.</em></h2>
+            <p>${e(founder.name)} is a full-stack engineer and Certified Ethical Hacker. No account managers, no hand-offs: he’s on every call, from the first sketch to launch day.</p>
+            <a class="more" href="/about">About ${e(founder.name.split(" ")[0])} <i aria-hidden="true">→</i></a>
+          </div>
+          <ol class="how__steps">${STEPS.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+        </div>
       </div>
     </section>
 
     ${plansBlock()}
 
-    ${founderCard(founder)}
-
     <section class="sheet">
       <p class="eyebrow">Questions</p>
       <h2 class="big">What people ask us first.</h2>
-      ${faqBlock(DATA.faq.home)}
-      ${credit()}
+      ${faqBlock(DATA.faq.home.slice(0, 6))}
     </section>`;
   page({
     url: "/", title: "Aletheia AI | AI & Software Development Studio in Pune, India",
@@ -596,7 +592,7 @@ function buildHome() {
     jsonLd: [
       ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: NAME, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" }),
       ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
-      faqLd(DATA.faq.home),
+      faqLd(DATA.faq.home.slice(0, 6)),
     ],
   });
 }
