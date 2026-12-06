@@ -26,6 +26,7 @@ const SHOTS = {
   basera: ["basera.html", "shot-basera.webp", 1.25],
   cyber: ["cyber.html", "shot-cyber.webp", 1.25],
   hemo: ["hemo.html", "shot-hemo.webp", 1.25],
+  altitude: ["altitude.html", "shot-altitude.webp", 1.25],
   // flat screens for the "under the surface" panels and the case-study page
 };
 

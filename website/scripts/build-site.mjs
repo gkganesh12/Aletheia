@@ -83,7 +83,7 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
       <img class="logo logo--light" src="/assets/brand/logo-light.png" alt="" aria-hidden="true" width="826" height="160" />
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="/#work">Work</a>
+      <a href="/work">Work</a>
       <a href="/services">Services</a>
       <div class="nav__dd">
         <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">▾</i></button>
@@ -101,7 +101,7 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
   </header>
 
   <div class="menu" aria-hidden="true">
-    <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
+    <div><h4>Studio</h4><a href="/work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
     <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
     <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
     <div class="menu__foot"><a href="mailto:${MAIL}">${MAIL}</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
@@ -114,7 +114,7 @@ const footer = () => `<footer class="foot">
           <div class="foot__brand"><img src="/assets/brand/logo-light.png" alt="${NAME}" width="826" height="160" loading="lazy" /><p>A design and engineering studio in Pune, India. AI products, software and security, built properly and handed over in full.</p></div>
           <div class="foot__cols">
             <div><h4>Services</h4>${SERVICE_LINKS.map(([s, n]) => `<a href="/services/${s}">${n}</a>`).join("")}</div>
-            <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">All services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
+            <div><h4>Studio</h4><a href="/work">Work</a><a href="/services">All services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
             <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
             <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
             <div><h4>Elsewhere</h4>${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a href="mailto:${MAIL}">Email us</a></div>
@@ -458,6 +458,60 @@ const STEPS = [
 ];
 const stepsBlock = () => `<ol class="steps">${STEPS.map(([t, d]) => `<li class="card"><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
 
+/* every project shown on /work: [slug, name, what it does, service, status, link, link label, shot, stack] */
+const PROJECTS = [
+  ["curate", "The Curate Crate", "Storefront, checkout and admin for a gifting brand, on desktop and phone.", "full-stack", "Live", "https://the-curate-crate.vercel.app", "Open the store", "shot-curate.webp", ""],
+  ["altitude", "Altitude", "Club platform for ALTA School of Technology: events with free QR passes and door check-in, team sign-ups, leaderboards, learning tracks and an admin dashboard.", "full-stack", "Live", "https://altitude-gules.vercel.app", "Open the site", "shot-altitude.webp", "Next.js · Postgres · Clerk"],
+  ["insider", "Insider", "A real-time AI copilot for sales calls: a Mac overlay that listens to the call and suggests answers while you talk.", "ai-products", "Early access", "https://github.com/gkganesh12/insider-releases/releases/latest", "Download for Mac", "", "Electron · Deepgram · Claude"],
+  ["nanda", "NANDA Resolver", "Verified directory that resolves an AI agent’s handle to a cryptographically signed endpoint and capability list.", "ai-products", "Live demo", "https://nanda-resolver.onrender.com/", "Open the demo", "shot-nanda.webp", "Python · signed records"],
+  ["citeguard", "CiteGuard", "Checks AI-written legal documents for invented case citations and quotes, with deterministic checks against authoritative sources and a tamper-evident audit trail.", "ai-products", "Open source", "https://github.com/gkganesh12/CiteGuard", "View the code", "", "Python · 5 evaluators"],
+  ["signet", "Signet", "Free scanner for the EU Cyber Resilience Act: paste a GitHub link and see whether the law applies and which components to fix first.", "cybersecurity", "In build", "", "", "shot-signet.webp", "TypeScript"],
+  ["cyber", "CyberSentinel", "Security operations dashboard for small businesses, shown on sample data.", "cybersecurity", "Demo", "https://cyber-sentinel-sable.vercel.app", "Open the demo", "shot-cyber.webp", "TypeScript · React"],
+  ["xray", "X-Ray", "Shows why a multi-step AI or ranking system made each decision, not only what it did, so teams can debug it.", "data-ml", "Open source", "https://github.com/gkganesh12/X-Ray-Decision-Transparency-System", "View the code", "", "TypeScript"],
+  ["synth", "Synthetic Data Generator", "Creates realistic but private synthetic tables with differential privacy, for teams that can’t share real health or finance records.", "data-ml", "Live demo", "https://synthetic-data-generator-gk.streamlit.app/", "Open the demo", "", "Python · CTGAN · Opacus"],
+  ["oxide", "Oxide OS", "Agent-native microkernel written in Rust, with its own website.", "ai-products", "Live", "https://oxideos.systems", "Open the site", "shot-oxide.webp", "Rust"],
+  ["hemo", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric, with portals for donors, banks and hospitals.", "blockchain", "Open source", "https://github.com/gkganesh12/Hemolegder", "View the code", "shot-hemo.webp", "Hyperledger Fabric"],
+  ["nirvana", "Nirvana", "A layer on top of existing monitoring tools that cuts alert noise and makes sure critical alerts aren’t missed.", "full-stack", "Open source", "https://github.com/gkganesh12/Nirvana", "View the code", "shot-nirvana.webp", "TypeScript"],
+  ["inscrape", "Inscrape", "Python SDK for structured web data, published on PyPI.", "data-ml", "On PyPI", "https://pypi.org/project/inscrape/", "View on PyPI", "", "Python"],
+  ["codecraft", "CodeCraft CLI", "AI coding assistant for the terminal that follows a project’s own rules, published on npm.", "ai-products", "On npm", "https://www.npmjs.com/package/@gkganesh12/codecraft-cli", "View on npm", "", "TypeScript · Claude"],
+  ["gkstack", "GK-Stack", "An installable method for AI-assisted development with guardrails. Trialled on the Hono repo’s 4,579-test suite: 17 of 18 acceptance checks passed.", "ai-products", "Homebrew", "https://github.com/gkganesh12/gk-stack", "View the code", "", "Python · Homebrew"],
+  ["vibe", "Vibe Context", "VS Code and Cursor extension that records why code was written, so people and AI assistants keep the context.", "ai-products", "Open source", "https://github.com/gkganesh12/Gk-s-Vibe-context", "View the code", "", "TypeScript · VS Code API"],
+  ["manimaala", "ManiMaala", "Jewellery e-commerce store with accounts, cart, wishlist, orders and an admin side.", "full-stack", "Open source", "https://github.com/gkganesh12/ManiMaala-E-Com-Store", "View the code", "", "Next.js · NextAuth"],
+  ["health", "Health portal", "Health management app with sign-in, health resources and an enquiry system.", "full-stack", "Live", "https://healthcare-iota-red.vercel.app", "Open the site", "", "React · Node · MySQL"],
+  ["cook", "Cook", "Proof-of-work cards for builders and a monthly city leaderboard ranked on verifiable shipped work.", "full-stack", "In build", "", "", "shot-cook.webp", "Next.js · Postgres"],
+  ["basera", "Basera", "Student-housing finder for Pune, designed for phone first.", "full-stack", "Concept", "", "", "shot-basera.webp", "Astro"],
+];
+const projCard = ([slug, n, d, sv, st, url, lbl, shot, stack]) => {
+  const c = SV[sv] || {};
+  const top = shot
+    ? `<img src="/assets/work/${shot}" alt="${e(n)}: ${e(d)}" loading="lazy" />`
+    : `<div class="proj__plate" style="--c:${c.c};--ct:${c.ct}">${ico(sv)}<b>${e(n)}</b></div>`;
+  const body = `<div><h3>${e(n)}<span class="${tagFor(st)}">${e(st)}</span></h3><p>${e(d)}</p>${stack ? `<small>${e(stack)}</small>` : ""}${url ? `<span class="more">${e(lbl)} <i aria-hidden="true">↗</i></span>` : ""}</div>`;
+  return url
+    ? `<a class="card shot proj" href="${url}" target="_blank" rel="noopener" data-cat="${sv}">${top}${body}</a>`
+    : `<div class="card shot proj" data-cat="${sv}">${top}${body}</div>`;
+};
+
+function buildWork() {
+  const used = [...new Set(PROJECTS.map((p) => p[3]))];
+  const label = Object.fromEntries(SERVICE_LINKS);
+  page({
+    url: "/work", title: "Our Work: Products, Platforms and Tools We’ve Shipped",
+    desc: `${PROJECTS.length} projects built by Aletheia AI: live sites, AI tools, open-source packages on PyPI, npm and Homebrew, and security and data systems, with links you can open.`,
+    body: `${hero("Our work", "Things we’ve built. <em>Open them and look.</em>", `${PROJECTS.length} projects, from live platforms to published packages. Every link goes to the real thing: a running site, a download, or the code itself.`)}
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="filters"><button type="button" class="is-on" data-filter="*">All</button>${used.map((s) => `<button type="button" data-filter="${s}">${e(label[s] || s)}</button>`).join("")}</div>
+        <div class="work">${PROJECTS.map(projCard).join("")}</div>
+        <p class="nudge">Labels are literal: <b>Live</b> means people use it today, <b>Demo</b> runs on sample data, <b>In build</b> and <b>Concept</b> are not launched yet.</p>
+      </div>
+    </section>`,
+    trail: [["Work", "/work"]], priority: 0.9,
+    jsonLd: [ld({ "@type": "ItemList", name: "Projects", itemListElement: PROJECTS.map(([, n, d, , , u], i) => ({ "@type": "ListItem", position: i + 1, name: n, description: d, ...(u ? { url: u } : {}) })) })],
+  });
+}
+
 /* ───────────────────────── home ───────────────────────── */
 function buildHome() {
   const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
@@ -475,7 +529,7 @@ function buildHome() {
     ["shot-oxide.webp", "Oxide OS", "Agent-native microkernel in Rust, with its own website.", "Live", "https://oxideos.systems"],
     ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric.", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
     ["shot-cyber.webp", "CyberSentinel", "Security operations dashboard, shown on sample data.", "Demo", "https://cyber-sentinel-sable.vercel.app"],
-    ["shot-nirvana.webp", "Nirvana", "Identity and product design for an alert-management tool.", "Identity"],
+    ["shot-altitude.webp", "Altitude", "Club platform with QR event passes, leaderboards and admin.", "Live", "https://altitude-gules.vercel.app"],
   ];
   const founder = DATA.team[0];
   const body = `    <section class="hero" style="--img:url('/assets/people/whiteboard.webp')">
@@ -515,11 +569,12 @@ function buildHome() {
 
     <section class="sec" id="work">
       <div class="wrap">
-        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Everything here is our own work: live sites, published packages and running demos.</p></div>
+        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Six of ${PROJECTS.length} projects, all our own work: live sites, published packages and running demos.</p></div>
         <div class="work">${work.map(([img, n, d, t, u]) => {
           const inner = `<img src="/assets/work/${img}" alt="${e(n)}: ${e(d)}" /><div><h3>${e(n)}<span class="${tagFor(t)}">${e(t)}</span></h3><p>${e(d)}</p></div>`;
           return u ? `<a class="card shot" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card shot">${inner}</div>`;
         }).join("")}</div>
+        <div class="work__more"><a class="btn btn--ink" href="/work"><span>See all ${PROJECTS.length} projects</span><i aria-hidden="true">→</i></a></div>
         <p class="nudge">Have something like this in mind? <a href="/contact">Tell us about it <i aria-hidden="true">→</i></a></p>
       </div>
     </section>
@@ -919,7 +974,7 @@ function buildServices() {
           <ul class="checks">${lis(v.fit)}</ul>
           <p class="svrow__when">${e(v.when)}</p>
         </div>
-        <a class="card proof" href="${sUrl || "/#work"}"${sUrl ? ' target="_blank" rel="noopener"' : ""}><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><div><span class="${tagFor(sTag)}">${e(sTag)}</span><h3>${e(sName)}</h3><p>${e(sWhat)}. Built by our team.</p><span class="more">${sUrl ? "Open it" : "See more work"} <i aria-hidden="true">→</i></span></div></a>
+        <a class="card proof" href="${sUrl || "/work"}"${sUrl ? ' target="_blank" rel="noopener"' : ""}><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><div><span class="${tagFor(sTag)}">${e(sTag)}</span><h3>${e(sName)}</h3><p>${e(sWhat)}. Built by our team.</p><span class="more">${sUrl ? "Open it" : "See more work"} <i aria-hidden="true">→</i></span></div></a>
       </div>
     </section>
 
@@ -942,6 +997,15 @@ ${cases.length || reads.length ? `
       <nav class="related" aria-label="Related case studies and writing"><h2>Proof and further reading</h2>${cases.map((c) => `<a href="/case-studies/${c.slug}">Case study: ${e(c.title)}</a>`).join("")}${reads.map((r) => `<a href="/blog/${r.slug}">${e(r.title)}</a>`).join("")}</nav>
     </section>
 ` : ""}
+${(() => { const more = PROJECTS.filter((p) => p[3] === s.slug && p[7] !== shot).slice(0, 3); return more.length ? `
+    <section class="sec sec--soft">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">More of our work</p><h2>Built by us in this area.</h2></div>
+        <div class="work">${more.map(projCard).join("")}</div>
+        <div class="work__more"><a class="btn btn--ghost" href="/work"><span>See all our work</span><i aria-hidden="true">→</i></a></div>
+      </div>
+    </section>
+` : ""; })()}
     ${plansBlock("How this is priced.", "Agreed before we start.")}
 
     <section class="sec sec--soft">
@@ -1131,7 +1195,7 @@ function buildLegal() {
     body: `${hero("404", "Nothing here. <em>Nothing hidden, either.</em>", "That page doesn’t exist, or it moved. Try one of these instead.", "phero--night", "light")}
 
     <section class="sheet" data-tone="dark">
-      <div class="links"><a href="/">Home →</a><a href="/#work">Work →</a><a href="/services">Services →</a><a href="/blog">Blog →</a><a href="/contact">Contact →</a></div>
+      <div class="links"><a href="/">Home →</a><a href="/work">Work →</a><a href="/services">Services →</a><a href="/blog">Blog →</a><a href="/contact">Contact →</a></div>
     </section>`,
     tone: "light",
   });
@@ -1304,6 +1368,7 @@ export function build() {
     });
   }
   buildHome();
+  buildWork();
   buildAbout();
   buildServices();
   buildProducts();
