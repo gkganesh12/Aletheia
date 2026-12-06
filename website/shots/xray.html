@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shot · X-Ray</title>
+<link rel="stylesheet" href="shots.css" />
+</head>
+<body>
+<!-- X-Ray's example pipeline and what it records at each step, taken from the repo README. -->
+<div class="board" style="--mat: var(--marigold); --key: .26">
+  <div class="term" style="left: 80px; top: 140px; width: 980px; rotate: -2deg;">
+    <div class="win__bar"><i></i><i></i><i></i><span class="win__url">x-ray · decision trail</span></div>
+<pre style="font-size: 27px"><span class="c"># which step picked the wrong competitor?</span>
+<b>decision trail</b> · competitor-selection
+
+<span class="y">1</span>  keywords   <span class="c">LLM generates search terms</span>
+<span class="y">2</span>  search     <span class="c">API returns candidates</span>
+<span class="y">3</span>  filter     <span class="c">business rules applied</span>
+<span class="y">4</span>  rank       <span class="c">final choice made</span>
+
+<span class="g">✓ inputs and outputs, per step</span>
+<span class="g">✓ every candidate, pass or fail, and why</span>
+<span class="g">✓ the reasoning behind the final pick</span></pre>
+  </div>
+  <div class="info" style="right: 70px; bottom: 100px; width: 540px; rotate: 2.6deg;">
+    <h4>Decision transparency</h4>
+    <h3>See why the system chose, not just what.</h3>
+    <ul>
+      <li><span>SDK</span><div><b>TypeScript, typed steps</b>Drop into any pipeline</div></li>
+      <li><span>UI</span><div><b>Live dashboard</b>Search runs, expand each step</div></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

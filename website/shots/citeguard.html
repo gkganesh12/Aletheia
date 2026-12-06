@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shot · CiteGuard</title>
+<link rel="stylesheet" href="shots.css" />
+</head>
+<body>
+<!-- CiteGuard's architecture and its five evaluators, taken from the repo README. -->
+<div class="board" style="--mat: var(--night); --key: .1">
+  <div class="term" style="left: 80px; top: 130px; width: 900px; rotate: -2deg;">
+    <div class="win__bar"><i></i><i></i><i></i><span class="win__url">citeguard · architecture</span></div>
+<pre>Your AI tool <span class="p">──→</span> <b>CiteGuard API</b> <span class="p">──→</span> <span class="y">5 evaluators</span>
+                    <span class="p">│</span>                 <span class="p">│</span>
+                    <span class="p">▼</span>                 <span class="p">▼</span>
+               Audit log <span class="p">←────</span> <span class="r">Flags</span>
+           <span class="c">(SHA-256 chain)</span>       <span class="p">│</span>
+                                   <span class="p">▼</span>
+                            Review queue
+                                   <span class="p">│</span>
+                                   <span class="p">▼</span>
+                          <span class="g">Audit PDF export</span></pre>
+  </div>
+  <div class="info" style="right: 70px; top: 360px; width: 600px; rotate: 2.4deg;">
+    <h4>Every AI-written brief, checked</h4>
+    <h3>No AI in the checking loop.</h3>
+    <ul>
+      <li><span>1</span><div><b>Citation exists</b>Checked against CourtListener</div></li>
+      <li><span>2</span><div><b>Quote is real</b>Matched to the opinion text</div></li>
+      <li><span>3</span><div><b>Judge served there</b>FJC Biographical Directory</div></li>
+      <li><span>4</span><div><b>Format is right</b>Bluebook, 21st edition</div></li>
+      <li><span>5</span><div><b>Still good law</b>Not overruled since</div></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

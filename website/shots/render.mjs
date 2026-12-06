@@ -27,6 +27,16 @@ const SHOTS = {
   cyber: ["cyber.html", "shot-cyber.webp", 1.25],
   hemo: ["hemo.html", "shot-hemo.webp", 1.25],
   altitude: ["altitude.html", "shot-altitude.webp", 1.25],
+  insider: ["insider.html", "shot-insider.webp", 1.25],
+  manimaala: ["manimaala.html", "shot-manimaala.webp", 1.25],
+  health: ["health.html", "shot-health.webp", 1.25],
+  synth: ["synth.html", "shot-synth.webp", 1.25],
+  inscrape: ["inscrape.html", "shot-inscrape.webp", 1.25],
+  codecraft: ["codecraft.html", "shot-codecraft.webp", 1.25],
+  citeguard: ["citeguard.html", "shot-citeguard.webp", 1.25],
+  xray: ["xray.html", "shot-xray.webp", 1.25],
+  gkstack: ["gkstack.html", "shot-gkstack.webp", 1.25],
+  vibe: ["vibe.html", "shot-vibe.webp", 1.25],
   // flat screens for the "under the surface" panels and the case-study page
 };
 
