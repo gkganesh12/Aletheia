@@ -388,3 +388,12 @@ a:hover > .more i, .more:hover i { transform: translateX(3px); }
 .ph__pill span, .ph__pill a { white-space: nowrap; }
 .ph__pill small { font-size: inherit; }
 @media (max-width: 700px) { .ph__pill small { display: none; } }
+.ph__photo { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--soft); }
+.ph__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.ph__photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: .35rem .75rem; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--navy); font-size: .82rem; font-weight: 600; box-shadow: 0 4px 14px rgba(13, 27, 76, .15); }
+.ph__shot--1.ph__photo, .ph__shot--2.ph__photo { top: 9%; }
+.ph__shot--4, .ph__shot--5 { top: 30%; }
+.ph__shot--2.ph__photo figcaption { left: auto; right: 14px; }
+.ph__shot--1.ph__photo img { object-position: 30% 35%; }
+.ph__shot--1.ph__photo { transform: translateX(-6%); }
+@media (max-width: 700px) { .ph__photo figcaption { display: none; } }

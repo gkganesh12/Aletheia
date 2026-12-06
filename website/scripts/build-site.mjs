@@ -517,7 +517,13 @@ function buildWork() {
 function buildHome() {
   const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
   const P = (k) => PROJECTS.find((p) => p[0] === k);
-  const stage = [["curate", 1], ["insider", 2], ["altitude", 3], ["citeguard", 4], ["manimaala", 5]].map(([k, n]) => [P(k), n]);
+  // hero collage: our product in the middle, people we build for beside it, more products at the edges
+  const shotOf = (k) => `/assets/work/${P(k)[7]}`;
+  const stage = [
+    [shotOf("curate"), 4, ""], [shotOf("insider"), 5, ""],
+    ["/assets/people/home-office.webp", 1, "Founders"], ["/assets/people/tablet-kolkata.webp", 2, "Growing teams"],
+    [shotOf("altitude"), 3, ""],
+  ];
   const bento = ["altitude", "curate", "insider", "nanda", "citeguard", "synth"].map(P);
   const founder = DATA.team[0];
   const rd = DATA.cases.find((c) => c.slug === "rd-fitness-platform");
@@ -533,7 +539,7 @@ function buildHome() {
         <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
         <ul class="trust trust--dark">${TRUST}</ul>
       </div>
-      <div class="ph__stage" aria-hidden="true">${stage.map(([[, n, , , , , , shot], i]) => `<img class="ph__shot ph__shot--${i}" src="/assets/work/${shot}" alt="" />`).join("")}</div>
+      <div class="ph__stage" aria-hidden="true">${stage.map(([src, i, cap]) => cap ? `<figure class="ph__shot ph__shot--${i} ph__photo"><img src="${src}" alt="" /><figcaption>${cap}</figcaption></figure>` : `<img class="ph__shot ph__shot--${i}" src="${src}" alt="" />`).join("")}</div>
     </section>
 
     <section class="facts">
@@ -584,6 +590,7 @@ function buildHome() {
       <p class="eyebrow">Questions</p>
       <h2 class="big">What people ask us first.</h2>
       ${faqBlock(DATA.faq.home.slice(0, 6))}
+      ${credit()}
     </section>`;
   page({
     url: "/", title: "Aletheia AI | AI & Software Development Studio in Pune, India",
