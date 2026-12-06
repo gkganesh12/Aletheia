@@ -397,6 +397,7 @@ const SV_ORDER = ["mvp-development", "ai-products", "full-stack", "cybersecurity
 const SV_CREDITS = [["susnag", "3NtMpcAkwQc"], ["fotospk", "H9lg5Noj660"], ["tojo_09", "wnh0JfjOZ0w"], ["sweetlifediabetes", "TJTw4djEhGg"], ["austindistel", "wD1LRb9OeEo"], ["goodfacesagency", "p1E9zC5eSTE"], ["ravinepz", "Tt19B_r_5Sk"], ["mimithian", "5ZnS3wK6sUg"], ["apexvirtualeducation", "KNQUEQwTCY4"], ["silverkblack", "6qN9yEK5k9U"]];
 const credit = () => `<p class="credit">Photos of people at work are from Unsplash, by ${SV_CREDITS.map(([u, id]) => `<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">@${u}</a>`).join(", ")}. The people shown are not our clients. Product images are our own work.</p>`;
 const svCard = (s) => `<a class="card card--top" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">Learn more <i aria-hidden="true">→</i></span></a>`;
+const svCardImg = (s) => `<a class="card shot svc" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}"><img src="/assets/work/${SV[s.slug].shot[0]}" alt="" loading="lazy" /><div>${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">See how we do it <i aria-hidden="true">→</i></span></div></a>`;
 const tagFor = (label) => (/^live/i.test(label) ? "tag tag--green" : /concept|demo|build/i.test(label) ? "tag tag--warm" : "tag");
 
 const TRUST = ["Reply within one business day", "Fixed quote in writing before work starts", "You own the code and every account"].map((t) => `<li>${t}</li>`).join("");
@@ -516,21 +517,13 @@ function buildWork() {
 function buildHome() {
   const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
   const finder = [["mvp-development", "A first version of my product"], ["ai-products", "AI that works on our documents"], ["full-stack", "Software to replace spreadsheets"], ["cybersecurity", "A security audit"], ["data-ml", "Dashboards and forecasts"], ["blockchain", "Records nobody can alter"]];
-  const shipped = [["The Curate Crate", "Live store", "https://the-curate-crate.vercel.app"], ["NANDA Resolver", "Live demo", "https://nanda-resolver.onrender.com/"], ["Oxide OS", "Live site", "https://oxideos.systems"], ["Inscrape", "PyPI", "https://pypi.org/project/inscrape/"], ["CodeCraft CLI", "npm", "https://www.npmjs.com/package/@gkganesh12/codecraft-cli"], ["HemoLedger", "GitHub", "https://github.com/gkganesh12/Hemolegder"]];
   const who = [
     ["home-office.webp", "Founders", "Turn an idea into a product you can put in front of users and investors.", "mvp-development"],
     ["doctor.webp", "Clinics & healthcare", "Bookings, records and follow-ups that don’t fall through the cracks.", "full-stack"],
     ["shopkeeper.webp", "Shops & local business", "Orders, stock and payments out of notebooks and into one system.", "full-stack"],
     ["tablet-kolkata.webp", "Growing teams", "AI and automation that take repetitive work off your people.", "ai-products"],
   ];
-  const work = [
-    ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin for a gifting brand.", "Live", "https://the-curate-crate.vercel.app"],
-    ["shot-nanda.webp", "NANDA Resolver", "Verified directory that checks an AI agent’s signed record.", "Live demo", "https://nanda-resolver.onrender.com/"],
-    ["shot-oxide.webp", "Oxide OS", "Agent-native microkernel in Rust, with its own website.", "Live", "https://oxideos.systems"],
-    ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric.", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
-    ["shot-cyber.webp", "CyberSentinel", "Security operations dashboard, shown on sample data.", "Demo", "https://cyber-sentinel-sable.vercel.app"],
-    ["shot-altitude.webp", "Altitude", "Club platform with QR event passes, leaderboards and admin.", "Live", "https://altitude-gules.vercel.app"],
-  ];
+  const picks = ["curate", "altitude", "insider", "nanda", "citeguard", "synth", "cyber", "gkstack", "manimaala"].map((k) => PROJECTS.find((p) => p[0] === k));
   const founder = DATA.team[0];
   const body = `    <section class="hero" style="--img:url('/assets/people/whiteboard.webp')">
       <div class="hero__in">
@@ -546,17 +539,26 @@ function buildHome() {
       </div>
     </section>
 
-    <section class="strip">
+    <section class="reel" aria-label="Projects we have built">
+      <p class="reel__h">${PROJECTS.length} projects built and shipped. Open any of them.</p>
+      <div class="reel__track">${[0, 1].map((k) => `<div class="reel__set"${k ? ' aria-hidden="true"' : ""}>${PROJECTS.filter((p) => p[7]).map(([, n, , , st, u, , shot]) => `<a class="reel__item" href="${u || "/work"}"${u ? ' target="_blank" rel="noopener"' : ""}${k ? ' tabindex="-1"' : ""}><img src="/assets/work/${shot}" alt="${k ? "" : e(n)}" loading="lazy" /><span><b>${e(n)}</b><small class="${tagFor(st)}">${e(st)}</small></span></a>`).join("")}</div>`).join("")}</div>
+    </section>
+
+
+    <section class="sec" id="work">
       <div class="wrap">
-        <p>Built and shipped by our team</p>
-        <div class="strip__row">${shipped.map(([n, w, u]) => `<a href="${u}" target="_blank" rel="noopener">${n} <small>${w}</small></a>`).join("")}</div>
+        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Live platforms, AI tools and published packages, all built by us. Click any card to open the real thing.</p></div>
+        <div class="filters"><button type="button" class="is-on" data-filter="*">All</button>${[...new Set(picks.map((p) => p[3]))].map((sv) => `<button type="button" data-filter="${sv}">${e(Object.fromEntries(SERVICE_LINKS)[sv])}</button>`).join("")}</div>
+        <div class="work">${picks.map(projCard).join("")}</div>
+        <div class="work__more"><a class="btn btn--ink" href="/work"><span>See all ${PROJECTS.length} projects</span><i aria-hidden="true">→</i></a></div>
+        <p class="nudge">Have something like this in mind? <a href="/contact">Tell us about it <i aria-hidden="true">→</i></a></p>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
         <div class="head head--c"><p class="eyebrow">What we build</p><h2>Six ways we help. <em>One team that ships.</em></h2><p>From a first prototype to the system your business runs on, designed, built, secured and handed over by the same people.</p></div>
-        <div class="grid3">${list.map(svCard).join("")}</div>
+        <div class="grid3">${list.map(svCardImg).join("")}</div>
       </div>
     </section>
 
@@ -567,17 +569,6 @@ function buildHome() {
       </div>
     </section>
 
-    <section class="sec" id="work">
-      <div class="wrap">
-        <div class="head"><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2><p>Six of ${PROJECTS.length} projects, all our own work: live sites, published packages and running demos.</p></div>
-        <div class="work">${work.map(([img, n, d, t, u]) => {
-          const inner = `<img src="/assets/work/${img}" alt="${e(n)}: ${e(d)}" /><div><h3>${e(n)}<span class="${tagFor(t)}">${e(t)}</span></h3><p>${e(d)}</p></div>`;
-          return u ? `<a class="card shot" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card shot">${inner}</div>`;
-        }).join("")}</div>
-        <div class="work__more"><a class="btn btn--ink" href="/work"><span>See all ${PROJECTS.length} projects</span><i aria-hidden="true">→</i></a></div>
-        <p class="nudge">Have something like this in mind? <a href="/contact">Tell us about it <i aria-hidden="true">→</i></a></p>
-      </div>
-    </section>
 
     ${QUOTE}
 
