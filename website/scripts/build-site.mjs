@@ -394,8 +394,6 @@ const SV = {
   },
 };
 const SV_ORDER = ["mvp-development", "ai-products", "full-stack", "cybersecurity", "data-ml", "blockchain"];
-const SV_CREDITS = [["susnag", "3NtMpcAkwQc"], ["fotospk", "H9lg5Noj660"], ["tojo_09", "wnh0JfjOZ0w"], ["sweetlifediabetes", "TJTw4djEhGg"], ["austindistel", "wD1LRb9OeEo"], ["goodfacesagency", "p1E9zC5eSTE"], ["ravinepz", "Tt19B_r_5Sk"], ["mimithian", "5ZnS3wK6sUg"], ["apexvirtualeducation", "KNQUEQwTCY4"], ["silverkblack", "6qN9yEK5k9U"]];
-const credit = () => `<p class="credit">Photos of people at work are from Unsplash, by ${SV_CREDITS.map(([u, id]) => `<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">@${u}</a>`).join(", ")}. The people shown are not our clients. Product images are our own work.</p>`;
 const svCard = (s) => `<a class="card card--top" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">Learn more <i aria-hidden="true">→</i></span></a>`;
 const svCardImg = (s) => `<a class="card shot svc" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}"><img src="/assets/work/${SV[s.slug].shot[0]}" alt="" loading="lazy" /><div>${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">See how we do it <i aria-hidden="true">→</i></span></div></a>`;
 const tagFor = (label) => (/^live/i.test(label) ? "tag tag--green" : /concept|demo|build/i.test(label) ? "tag tag--warm" : "tag");
@@ -590,7 +588,6 @@ function buildHome() {
       <p class="eyebrow">Questions</p>
       <h2 class="big">What people ask us first.</h2>
       ${faqBlock(DATA.faq.home.slice(0, 6))}
-      ${credit()}
     </section>`;
   page({
     url: "/", title: "Aletheia AI | AI & Software Development Studio in Pune, India",
@@ -929,7 +926,6 @@ function buildServices() {
       <p class="eyebrow">Questions</p>
       <h2 class="big">Questions we get most.</h2>
       ${faqBlock(DATA.faq.home)}
-      ${credit()}
     </section>`,
     trail: [["Services", "/services"]], priority: 0.9,
     jsonLd: [
