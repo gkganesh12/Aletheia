@@ -618,30 +618,161 @@ ${section(c, i, { heading: "h2" }).replace(`<h2>${e(c.title)}</h2>`, `<h2>${e(c.
 }
 
 /* ───────────────────────── services ───────────────────────── */
+// The services overview is written for the visitor: their problem first, a real person in the scene,
+// then our real shipped work as proof. Scene photos are Unsplash (free licence), credited on the page;
+// the people in them are not Aletheia clients and are never captioned as if they were.
+const SV = {
+  "mvp-development": {
+    think: "I have an idea. I need a first version real people can use.",
+    title: "Turn an idea into a product people can use.",
+    fit: ["You're a founder with an idea and no tech team yet", "You need something live to show users or investors", "You don't want to rebuild it all in six months"],
+    when: "First version in under 6 weeks",
+    photo: ["whiteboard.webp", "A small team planning a product at a whiteboard", "Austin Distel"],
+    shot: ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin we built", "Live", "https://the-curate-crate.vercel.app"],
+    c: "var(--marigold)",
+  },
+  "ai-products": {
+    think: "We want AI to do real work here, not just a chatbot demo.",
+    title: "AI that does real work inside your business.",
+    fit: ["Your team spends hours reading, sorting or answering the same things", "You tried a chatbot and it made things up", "You need it to run on your own data, safely"],
+    when: "Prototype to production in under 4 weeks",
+    photo: ["desk-focus.webp", "A person working through documents at her desk", "Good Faces"],
+    shot: ["shot-nanda.webp", "NANDA Resolver", "A verified directory for AI agents we built", "Live demo", "https://nanda-resolver.onrender.com/"],
+    c: "var(--lilac)",
+  },
+  "full-stack": {
+    think: "Our business runs on spreadsheets, WhatsApp and memory.",
+    title: "Software that runs the business, not the other way round.",
+    fit: ["Orders, stock or bookings live in spreadsheets and chats", "You need a customer app, an admin panel, or both", "You want code your next developer can understand"],
+    when: "Web, mobile-ready, deployed and documented",
+    photo: ["shopkeeper.webp", "A shopkeeper at work in his store in Delhi", "ravinepz"],
+    shot: ["shot-basera.webp", "Basera", "Student housing finder for Pune, desktop and phone", "Concept"],
+    c: "var(--blush)",
+  },
+  cybersecurity: {
+    think: "We hold customer data. Could someone break in?",
+    title: "Find the holes before somebody else does.",
+    fit: ["You store customer, payment or health data", "A client or investor asked for a security audit", "You launched fast and never had it tested"],
+    when: "Led by a Certified Ethical Hacker",
+    photo: ["engineer.webp", "An engineer reviewing code on two screens", "Mimi Thian"],
+    shot: ["shot-cyber.webp", "CyberSentinel", "Security dashboard with posture score and alerts, on sample data", "Demo", "https://cyber-sentinel-sable.vercel.app"],
+    c: "var(--mint)",
+  },
+  "data-ml": {
+    think: "We have years of data and no answers from it.",
+    title: "Turn the data you already have into decisions.",
+    fit: ["Reports take a person a week to put together", "You want forecasts, not just last month's numbers", "Your data is scattered across tools that don't talk"],
+    when: "Pipelines to models, running in production",
+    photo: ["analytics.webp", "Someone reading charts on a laptop", "apexvirtualeducation"],
+    shot: ["pypi.webp", "Inscrape", "Our open-source scraping SDK, published on PyPI", "On PyPI", "https://pypi.org/project/inscrape/"],
+    c: "var(--paper-2)",
+  },
+  blockchain: {
+    think: "We need records nobody can quietly change.",
+    title: "Records that stay true, for everyone who relies on them.",
+    fit: ["Several parties share records and don't fully trust each other", "Audits or regulators need a tamper-proof trail", "You need smart contracts that are tested, not hoped"],
+    when: "Contracts, apps and the audit trail",
+    photo: ["clinic-tablet.webp", "A clinician showing a scan on a tablet", "silverkblack"],
+    shot: ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
+    c: "var(--cobalt)",
+  },
+};
+const SV_CREDITS = [["susnag", "3NtMpcAkwQc"], ["fotospk", "H9lg5Noj660"], ["tojo_09", "wnh0JfjOZ0w"], ["sweetlifediabetes", "TJTw4djEhGg"], ["austindistel", "wD1LRb9OeEo"], ["goodfacesagency", "p1E9zC5eSTE"], ["ravinepz", "Tt19B_r_5Sk"], ["mimithian", "5ZnS3wK6sUg"], ["apexvirtualeducation", "KNQUEQwTCY4"], ["silverkblack", "6qN9yEK5k9U"]];
+
 function buildServices() {
-  const rows = DATA.services.map((s, i) => `
-        <a class="post svc" href="/services/${s.slug}">
-          <span class="post__meta">0${i + 1}<b>${e(s.overline)}</b></span>
-          <h2>${e(s.name)}</h2>
-          <p>${e(s.description)}</p>
-          <span class="post__read">Details <i aria-hidden="true">→</i></span>
-        </a>`).join("");
+  const order = ["mvp-development", "ai-products", "full-stack", "cybersecurity", "data-ml", "blockchain"];
+  const list = order.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
+  const founder = DATA.team[0];
+
+  const picks = list.map((s, i) => `
+          <a class="sv-pick" href="#${s.slug}" style="--c:${SV[s.slug].c}">
+            <span class="sv-pick__n">0${i + 1}</span>
+            <q>${e(SV[s.slug].think)}</q>
+            <b>${e(s.name)} <i aria-hidden="true">↓</i></b>
+          </a>`).join("");
+
+  const rows = list.map((s, i) => {
+    const v = SV[s.slug];
+    const [shot, sName, sWhat, sTag, sUrl] = v.shot;
+    const proofTag = sUrl ? `<a href="${sUrl}" target="_blank" rel="noopener">${e(sTag)} ↗</a>` : `<span>${e(sTag)}</span>`;
+    return `
+      <article class="sv-row${i % 2 ? " sv-row--flip" : ""}" id="${s.slug}" style="--c:${v.c}">
+        <div class="sv-row__media">
+          <figure class="sv-scene"><img src="/assets/people/${v.photo[0]}" alt="${e(v.photo[1])}" /></figure>
+          <figure class="sv-shot"><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><figcaption><b>${e(sName)}</b><span>${e(sWhat)}</span>${proofTag}</figcaption></figure>
+        </div>
+        <div class="sv-row__txt">
+          <p class="sv-row__n">0${i + 1} · ${e(s.name)}</p>
+          <h2>${e(v.title)}</h2>
+          <div class="sv-fit"><h3>Right for you if</h3><ul>${lis(v.fit)}</ul></div>
+          <div class="sv-get"><h3>What you get</h3><div class="chips">${s.features.map((f) => `<span>${e(f.title)}</span>`).join("")}</div></div>
+          <p class="sv-when">${e(v.when)}</p>
+          <a class="btn btn--ink" href="/services/${s.slug}"><span>How it works</span><i aria-hidden="true">→</i></a>
+        </div>
+      </article>`;
+  }).join("");
+
   page({
     url: "/services", title: "AI, Software, Security & Data Services",
-    desc: "Six things Aletheia AI builds: AI products, MVPs and prototypes, full-stack software, cybersecurity audits, data and ML systems, and Web3. All shipped to production.",
-    body: `${hero("Services", "Six things we build, <em>and build properly.</em>", "From a first prototype to a system that runs your business. Pick the one that sounds like your problem.", "phero--cobalt", "light")}
-
-    <section class="sheet sheet--paper2" data-tone="dark">
-      <div class="posts">${rows}
+    desc: "What Aletheia AI builds, explained by the problem it solves: first products for founders, AI that does real work, business software, security audits, data and ML, and tamper-proof records.",
+    body: `    <section class="sv-hero" data-tone="dark">
+      <div class="sv-hero__txt">
+        <p class="eyebrow">[ Services ]</p>
+        <h1>You run the business. <em>We build what it runs on.</em></h1>
+        <p class="sv-hero__lede">Founders, clinics, shops and growing teams come to us with a problem, not a spec. We turn it into software that works, and you talk to the people who build it the whole way through.</p>
+        <div class="sv-hero__cta">
+          <a class="btn btn--ink" href="#fit"><span>Find what fits you</span><i aria-hidden="true">↓</i></a>
+          <a class="sv-hero__talk" href="/contact"><img src="/assets/about/ganesh.webp" alt="" />Talk to ${e(founder.name.split(" ")[0])}, our founder</a>
+        </div>
+      </div>
+      <div class="sv-hero__people" aria-hidden="true">
+        <figure class="sv-ph sv-ph--1"><img src="/assets/people/tablet-kolkata.webp" alt="" /><figcaption>For teams on the move</figcaption></figure>
+        <figure class="sv-ph sv-ph--2"><img src="/assets/people/market.webp" alt="" /><figcaption>For local businesses</figcaption></figure>
+        <figure class="sv-ph sv-ph--3"><img src="/assets/people/doctor.webp" alt="" /><figcaption>For clinics</figcaption></figure>
+        <figure class="sv-ph sv-ph--4"><img src="/assets/people/home-office.webp" alt="" /><figcaption>For founders</figcaption></figure>
       </div>
     </section>
 
-    <section class="sheet" data-tone="dark">
+    <section class="sheet sheet--night" id="fit" data-tone="light">
+      <p class="eyebrow">[ Sounds like you? ]</p>
+      <h2 class="big">Start with what’s <em>bothering you.</em></h2>
+      <div class="sv-picks__grid">${picks}
+      </div>
+    </section>
+
+    <section class="sheet sv-rows" data-tone="dark">${rows}
+    </section>
+
+    <section class="sheet sheet--paper2" data-tone="dark">
+      <p class="eyebrow">[ Working with us ]</p>
+      <h2 class="big">No black box. <em>You see it every week.</em></h2>
+      <ol class="sv-steps">
+        <li><span>01</span><h3>A real conversation</h3><p>You explain the problem in your own words. We ask the awkward questions early.</p></li>
+        <li><span>02</span><h3>A plan in writing</h3><p>What we’ll build, what we won’t, how long it takes and what it costs, before work starts.</p></li>
+        <li><span>03</span><h3>Something to click, often</h3><p>Short build cycles with working demos, so you steer while it’s still cheap to change.</p></li>
+        <li><span>04</span><h3>Live, then yours</h3><p>Deployed for real users. Code, docs and logins handed over, in your accounts.</p></li>
+      </ol>
+    </section>
+
+    <section class="sheet sv-founder" data-tone="dark">
+      <div class="founder">
+        <figure class="founder__pic"><img src="/assets/about/ganesh.webp" alt="${e(founder.name)}, ${e(founder.role)} of ${NAME}" /></figure>
+        <div class="founder__txt">
+          <p class="eyebrow">[ Who you’ll work with ]</p>
+          <h2>You talk to the person <em>who builds it.</em></h2>
+          <p>${e(founder.name)} started ${NAME} so businesses could get software built properly without a wall of account managers. He’s a full-stack engineer and Certified Ethical Hacker, and he reads every message that comes in.</p>
+          <a class="btn btn--ink" href="/contact"><span>Tell us what you need</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet--paper2" data-tone="dark">
       <p class="eyebrow">[ Good to know ]</p>
       <h2 class="big">Questions we get <em>most.</em></h2>
       ${faqBlock(DATA.faq.home)}
+      <p class="sv-credit">Scene photos from Unsplash by ${SV_CREDITS.map(([u, id]) => `<a href="https://unsplash.com/photos/${id}" target="_blank" rel="noopener">@${u}</a>`).join(", ")}. The people shown are not our clients. Product images are our own work.</p>
     </section>`,
-    tone: "light", trail: [["Services", "/services"]], priority: 0.9,
+    tone: "dark", trail: [["Services", "/services"]], priority: 0.9,
     jsonLd: [
       ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
       faqLd(DATA.faq.home),

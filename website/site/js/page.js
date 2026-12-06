@@ -20,11 +20,11 @@
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => { gsap.set('.progress i', { scaleY: self.progress }); tone(); } });
 
   document.fonts.ready.then(() => {
-    const h1 = $('.phero h1, .article h1');
+    const h1 = $('.phero h1, .article h1, .sv-hero h1');
     if (h1) {
       const lines = new SplitText(h1, { type: 'lines', mask: 'lines', linesClass: 'line' }).lines;
       gsap.from(lines, { yPercent: 112, duration: 1.1, ease: 'power4.out', stagger: 0.1, delay: 0.15 });
-      gsap.from('.phero .eyebrow, .phero__lede, .article .eyebrow, .article__lede, .back', { autoAlpha: 0, y: 14, duration: 0.9, ease: 'power2.out', stagger: 0.08, delay: 0.5 });
+      gsap.from('.phero .eyebrow, .phero__lede, .article .eyebrow, .article__lede, .back, .sv-hero .eyebrow, .sv-hero__lede, .sv-hero__cta', { autoAlpha: 0, y: 14, duration: 0.9, ease: 'power2.out', stagger: 0.08, delay: 0.5 });
     }
 
     // big statements and case headings rise line by line as their sheet arrives, tied to scroll
@@ -32,7 +32,7 @@
       const lines = new SplitText(el, { type: 'lines', mask: 'lines' }).lines;
       gsap.from(lines, { yPercent: 110, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 55%', scrub: 0.6 } });
     });
-    $$('.case__shot, .founder__pic').forEach((el) => {
+    $$('.case__shot, .founder__pic, .sv-shot').forEach((el) => {
       gsap.fromTo(el, { yPercent: 7 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
     });
 
@@ -58,4 +58,14 @@
       if (en.isIntersecting) timer = setInterval(() => { for (let i = 0; i < 3; i++) gsap.utils.random(cells).classList.toggle('on'); }, 420);
     }).observe(g);
   }
+})();
+
+// services overview: the hero photos fan in, and each scene photo drifts inside its frame as it passes
+(() => {
+  if (!document.querySelector('.sv-hero') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.from('.sv-ph', { autoAlpha: 0, y: 60, scale: .92, duration: 1.2, ease: 'power3.out', stagger: 0.12, delay: 0.3 });
+  document.querySelectorAll('.sv-scene img').forEach((img) => {
+    gsap.fromTo(img, { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+  });
+  gsap.from('.sv-pick', { y: 40, autoAlpha: 0, stagger: 0.07, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.sv-picks__grid', start: 'top 85%', once: true } });
 })();
