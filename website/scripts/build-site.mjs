@@ -302,11 +302,14 @@ ${scripts(["js/chrome.js", "js/app.js"])}
   if (!noindex) pages.push({ url, lastmod: stamp(url, fingerprint || body, lastmod), priority, images: imagesIn(out) });
 }
 
-const hero = (eyebrow, h1, lede, cls = "", tone = "", { img, cta } = {}) => `    <section class="phero${img ? " phero--photo" : ""}"${img ? ` style="--img:url('/assets/people/${img}')"` : ""}>
-      <p class="eyebrow">${eyebrow}</p>
-      <h1>${h1}</h1>
-      <p class="phero__lede">${lede}</p>${cta ? `
-      <div class="phero__cta">${cta}</div>` : ""}
+const hero = (eyebrow, h1, lede, cls = "", tone = "", { img, cta } = {}) => `    <section class="phero${img ? " phero--photo" : ""}">
+      <div class="phero__txt">
+        <p class="eyebrow">${eyebrow}</p>
+        <h1>${h1}</h1>
+        <p class="phero__lede">${lede}</p>${cta ? `
+        <div class="phero__cta">${cta}</div>` : ""}
+      </div>${img ? `
+      <figure class="phero__media"><img src="/assets/people/${img}" alt="" /></figure>` : ""}
     </section>`;
 
 const field = (label, name, kind = "text", { required = false, full = false, extra = "" } = {}) => {
@@ -455,7 +458,7 @@ const STEPS = [
   ["Something to click, every week", "Short build cycles with working demos, so you can steer while change is still cheap."],
   ["Live, then yours", "Deployed for real users. Code, documentation and logins handed over, in your own accounts."],
 ];
-const stepsBlock = () => `<ol class="steps">${STEPS.map(([t, d]) => `<li class="card"><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
+const stepsBlock = () => `<ol class="how__steps how__steps--4">${STEPS.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
 
 /* every project shown on /work: [slug, name, what it does, service, status, link, link label, shot, stack] */
 const PROJECTS = [
@@ -542,8 +545,8 @@ function buildHome() {
 
     <section class="facts">
       <div class="wrap facts__row">
-        <div><b>${PROJECTS.length}</b><span>projects built and shipped</span></div>
-        <div><b>&lt; 4 weeks</b><span>RD Fitness, design to production</span></div>
+        <div><b data-count="${PROJECTS.length}">${PROJECTS.length}</b><span>projects built and shipped</span></div>
+        <div><b data-count="4" data-pre="&lt; " data-post=" weeks">&lt; 4 weeks</b><span>RD Fitness, design to production</span></div>
         <div><b>3 registries</b><span>packages on PyPI, npm and Homebrew</span></div>
         <div><b>1 day</b><span>reply to every enquiry</span></div>
       </div>
@@ -702,7 +705,7 @@ function buildCareers() {
 /* ───────────────────────── contact ───────────────────────── */
 function buildContact() {
   const options = ["AI Product Engineering", "MVP & Rapid Prototyping", "Full-Stack Development", "Cybersecurity & Auditing", "Blockchain & Web3", "Data Engineering & ML", "Other"];
-  const body = `${hero("Contact", "Tell us what you’re <em>building.</em>", "Drop us a message and we’ll get back to you within 24 hours.", "phero--short")}
+  const body = `${hero("Contact", "Tell us what you’re <em>building.</em>", "Drop us a message and we’ll get back to you within one business day.", "phero--short")}
 
     <section class="sheet sheet--night" data-tone="light">
       <div class="contact">
@@ -911,9 +914,9 @@ function buildServices() {
       </div>
     </section>
 
-    <section class="sec sec--navy">
+    <section class="sec">
       <div class="wrap">
-        <div class="head head--c"><p class="eyebrow">Working with us</p><h2>No black box. <em>You see it every week.</em></h2></div>
+        <div class="head"><p class="eyebrow">Working with us</p><h2>No black box. <em>You see it every week.</em></h2></div>
         ${stepsBlock()}
       </div>
     </section>

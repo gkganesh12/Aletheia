@@ -241,3 +241,50 @@
 .brief { align-self: start; }
 .sheet > .btn, .founder__txt > .btn { justify-self: start; }
 .phero + .sheet--night { background: var(--deep); border-top: 1px solid rgba(169, 188, 255, .14); }
+
+/* ── light, product-led inner pages (matches the homepage) ── */
+.phero { color: var(--ink); padding: 9rem max(var(--gut), (100% - var(--wrap)) / 2) 4.5rem; border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(50% 60% at 15% 0%, rgba(18, 66, 251, .09), transparent 70%),
+    linear-gradient(rgba(13, 27, 76, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(13, 27, 76, .045) 1px, transparent 1px) 0 0 / 56px 56px,
+    #fff; }
+.phero > * { max-width: none; }
+.phero__txt { max-width: 46rem; display: grid; gap: 0; }
+.phero .eyebrow { color: var(--blue); }
+.phero h1 { color: var(--navy); font-size: clamp(2.3rem, 4.8vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; }
+.phero h1 em { color: var(--blue); }
+.phero__lede { color: var(--muted); }
+.phero__cta .btn--ghost { color: var(--navy); border-color: #cfd6e6; }
+.phero__cta .btn--ghost:hover { background: var(--soft); }
+.phero--photo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; background-color: #fff; padding-bottom: 4.5rem; }
+.phero__media { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -28px rgba(13, 27, 76, .35); }
+.phero__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.sheet--night, .phero + .sheet--night { background: var(--soft); color: var(--ink); border-top: 0; }
+.sheet--night h2, .sheet--night h3 { color: var(--navy); }
+.sheet--night .eyebrow { color: var(--blue); }
+.sheet--night em { color: var(--blue); }
+.sheet--night .cols { color: var(--muted); }
+.sheet--night .links a { background: #fff; border-color: var(--line); color: var(--navy); }
+.sheet--night .roles, .sheet--night .role { border-color: var(--line); }
+.sheet--night .chips span { background: #fff; border-color: var(--line); color: var(--ink); }
+.sheet--night .ticks li { color: var(--ink); }
+.contact__next, .contact__info { background: #fff; border: 1px solid var(--line); }
+.contact__next h2, .contact__info h2 { color: var(--blue); }
+.contact__next b { color: var(--navy); }
+.contact__next span { color: var(--muted); }
+.contact__info a, .contact__info p { color: var(--navy); }
+.topics li { background: #fff; border: 1px solid var(--line); }
+.topics span, .topics h3 a:hover { color: var(--blue); }
+.topics b { background: var(--blue-t); color: var(--blue); }
+.how__steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1060px) {
+  .phero--photo { grid-template-columns: 1fr; }
+  .how__steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .phero { padding-top: 7.5rem; padding-bottom: 3rem; }
+  .how__steps--4 { grid-template-columns: 1fr; }
+}
