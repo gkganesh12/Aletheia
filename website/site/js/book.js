@@ -10,7 +10,8 @@
 // filled in, so no request is lost. After activation FormSubmit offers a
 // random alias: put it in place of the address below to hide it.
 (() => {
-  const ENDPOINT = "https://formsubmit.co/ajax/info@aletheiaai.tech";
+  // Booking requests go to the formsubmit.io form (its field names below match that form).
+  const ENDPOINT = "https://formsubmit.io/f/1388bdf0-e657-4aab-823b-fca067c5f064";
   const TO = "info@aletheiaai.tech";
   const TZ_HOME = "Asia/Kolkata"; // working hours are set in India time
   const OPEN = 10, CLOSE = 19, STEP = 30, LEN = 30; // 10:00 to 19:00, 30-minute calls
@@ -186,28 +187,23 @@
     const when = `${fmt({ weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }, slot)} (${zone})`;
     const whenIST = new Intl.DateTimeFormat("en-IN", { timeZone: TZ_HOME, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(slot) + " IST";
     let sent = false;
-    if (ENDPOINT) {
+    if (ENDPOINT && !v._honey) {
+      const body = new URLSearchParams({
+        "Full name": v.name,
+        "Work email": v.email,
+        Company: v.company || "",
+        "Preferred time": `${whenIST} (visitor: ${when}; UTC ${slot.toISOString()})`,
+        "What would you like to cover?": v.note || "",
+        _formsubmit_id: "", // the form's honeypot: always empty from a person
+      });
       try {
-        const r = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `First call request: ${v.name}${v.company ? `, ${v.company}` : ""}`,
-            _template: "table",
-            _replyto: v.email,
-            _honey: v._honey || "",
-            Name: v.name,
-            Email: v.email,
-            Company: v.company || "",
-            "Requested time (India)": whenIST,
-            "Requested time (visitor)": when,
-            "Start (UTC)": slot.toISOString(),
-            "What they want AI to take over": v.note || "",
-          }),
-        });
-        const j = await r.json().catch(() => ({}));
-        sent = r.ok && String(j.success) === "true";
-      } catch { sent = false; }
+        // A plain form POST: the browser always sends it. It lets us read the reply only once the form
+        // allows this site (CORS); until then fetch throws after the request has already gone out.
+        const r = await fetch(ENDPOINT, { method: "POST", body, headers: { Accept: "application/json" } });
+        sent = r.ok;
+      } catch {
+        sent = navigator.onLine; // offline: nothing went out, so fall back to email below
+      }
     }
     if (v._honey) sent = true; // a bot filled the hidden field: pretend it worked, send nothing
     if (!sent) {
