@@ -294,21 +294,42 @@ a:hover > .more i, .more:hover i { transform: translateX(3px); }
 .reel__item small { white-space: nowrap; flex: none; }
 
 /* ── product-led homepage ─────────────────────────────── */
-.ph { position: relative; padding: 9.5rem var(--gut) 0; text-align: center; overflow: hidden;
+.ph { position: relative; padding: 9.5rem var(--gut) 0; overflow: hidden;
   background:
     radial-gradient(60% 50% at 50% 0%, rgba(18, 66, 251, .10), transparent 70%),
     linear-gradient(rgba(13, 27, 76, .045) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgba(13, 27, 76, .045) 1px, transparent 1px) 0 0 / 56px 56px,
     #fff; }
 .ph::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, #fff); pointer-events: none; z-index: 4; }
-.ph__txt { position: relative; z-index: 5; max-width: 52rem; margin: 0 auto; display: grid; justify-items: center; gap: 1.35rem; }
-.ph__pill { display: inline-flex; align-items: center; gap: .6rem; padding: .3rem .4rem .3rem .35rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: .86rem; color: var(--muted); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }
-.ph__pill span { padding: .15rem .55rem; border-radius: 999px; background: var(--blue-t); color: var(--blue); font-weight: 700; font-size: .75rem; }
-.ph__pill a { color: var(--navy); font-weight: 600; padding-right: .5rem; }
+.ph__top { position: relative; z-index: 5; max-width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; text-align: left; }
+.ph__txt { display: grid; justify-items: start; gap: 1.35rem; }
+.ph .trust { justify-content: flex-start; margin-inline: 0; }
+.ph__me { position: relative; margin: 0 0 2.5rem; justify-self: end; width: min(100%, 380px); }
+.ph__me > img { display: block; width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: 50% 18%; border-radius: 22px; box-shadow: 0 30px 60px -28px rgba(13, 27, 76, .45); }
+.ph__me figcaption { position: absolute; top: 14px; right: 14px; display: grid; gap: .1rem; width: fit-content; padding: .55rem .8rem; border-radius: 12px; background: rgba(255, 255, 255, .94); color: var(--navy); font-size: .82rem; line-height: 1.35; text-align: left; }
+.ph__me figcaption b { font-size: .95rem; }
+.ph__me figcaption span { color: var(--muted); }
+.ph__log { position: absolute; left: -30%; bottom: -2.5rem; width: 100%; display: grid; gap: .55rem; padding: 1rem 1.1rem; border-radius: 14px; background: #0d1b4c; color: #dfe6ff; font: .78rem/1.45 "JBMono", ui-monospace, Menlo, monospace; text-align: left; box-shadow: 0 24px 50px -20px rgba(13, 27, 76, .6); }
+.ph__log:hover { background: #12245f; }
+.ph__logh { display: flex; justify-content: space-between; gap: 1rem; color: #fff; font-weight: 600; }
+.ph__logh i, .ph__logf { font-style: normal; color: #9fb0e6; }
+.ph__log ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.ph__log li { display: flex; gap: .6rem; min-width: 0; }
+.ph__log li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph__log code { color: #ffd479; flex: none; }
+.ph__logf { font-family: "Inter", system-ui, sans-serif; font-size: .78rem; }
+@media (max-width: 1100px) { .ph__log { left: -14%; width: 110%; } }
+@media (max-width: 900px) {
+  .ph__top { grid-template-columns: 1fr; }
+  .ph__me { justify-self: stretch; width: 100%; margin: 0; display: grid; grid-template-columns: 76px 1fr; gap: .9rem; align-items: center; }
+  .ph__me > img { width: 76px; aspect-ratio: 1; border-radius: 16px; object-position: 50% 15%; box-shadow: none; }
+  .ph__me figcaption { position: static; max-width: none; padding: 0; background: none; }
+  .ph__log { position: static; grid-column: 1 / -1; width: auto; }
+}
 .ph h1 { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.03; letter-spacing: -.035em; color: var(--navy); }
 .ph h1 em { color: var(--blue); }
 .ph__lede { max-width: 38rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--muted); }
-.ph__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.ph__cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 .ph__cta .btn--ghost { color: var(--navy); border-color: #cfd6e6; }
 .ph__cta .btn--ghost:hover { background: var(--soft); }
 .trust--dark { color: var(--muted); }
@@ -372,7 +393,6 @@ a:hover > .more i, .more:hover i { transform: translateX(3px); }
 }
 @media (max-width: 700px) {
   .ph { padding-top: 7.5rem; }
-  .ph__pill { font-size: .8rem; }
   .ph__stage { height: 330px; margin-top: 2.4rem; }
   .ph__shot--3 { width: 88%; left: 6%; top: 0; }
   .ph__shot--1, .ph__shot--2 { width: 62%; top: 16%; }
@@ -384,9 +404,6 @@ a:hover > .more i, .more:hover i { transform: translateX(3px); }
   .head--row { flex-direction: column; align-items: start; }
   .how__steps { grid-template-columns: 1fr; }
 }
-.ph__pill span, .ph__pill a { white-space: nowrap; }
-.ph__pill small { font-size: inherit; }
-@media (max-width: 700px) { .ph__pill small { display: none; } }
 .ph__photo { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--soft); }
 .ph__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .ph__photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: .35rem .75rem; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--navy); font-size: .82rem; font-weight: 600; box-shadow: 0 4px 14px rgba(13, 27, 76, .15); }
@@ -404,6 +421,8 @@ a:hover > .more i, .more:hover i { transform: translateX(3px); }
   .ph__txt > :nth-child(3) { animation-delay: .16s; }
   .ph__txt > :nth-child(4) { animation-delay: .24s; }
   .ph__txt > :nth-child(5) { animation-delay: .32s; }
+  .ph__me { animation: phUp .9s cubic-bezier(.2, .7, .2, 1) .25s both; }
+  .ph__log { animation: phUp .9s cubic-bezier(.2, .7, .2, 1) .5s both; }
   .ph__shot { animation: phIn 1.1s cubic-bezier(.2, .7, .2, 1) both, phFloat 7s ease-in-out 1.4s infinite; }
   .ph__shot--3 { animation-delay: .35s, 1.5s; }
   .ph__shot--1 { --fx: 40%; animation-delay: .5s, 2.1s; }

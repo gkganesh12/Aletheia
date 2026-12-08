@@ -483,6 +483,13 @@ const PROJECTS = [
   ["cook", "Cook", "Proof-of-work cards for builders and a monthly city leaderboard ranked on verifiable shipped work.", "full-stack", "In build", "", "", "shot-cook.webp", "Next.js · Postgres"],
   ["basera", "Basera", "Student-housing finder for Pune, designed for phone first.", "full-stack", "Concept", "", "", "shot-basera.webp", "Astro"],
 ];
+// real commits from github.com/gkganesh12/gk-stack, newest first, as shown in the homepage hero (copied from git log, not written for the page)
+const HERO_COMMITS = [
+  ["96932dc", "docs: add Homebrew install route (gkganesh12/tap/gk-stack)"],
+  ["f04dc9e", "feat: publish-ready npm package with gk-stack installer CLI"],
+  ["f399ce5", "docs: README v2 — seven-layer table, pick-your-path nav, full v1.2 map"],
+  ["91f8294", "chore: add MIT LICENSE"],
+];
 // projects someone can open today: live, in demo, early access or published as open source
 const SHIPPED = PROJECTS.filter((p) => !["In build", "Concept"].includes(p[4])).length;
 const projCard = ([slug, n, d, sv, st, url, lbl, shot, stack]) => {
@@ -535,12 +542,22 @@ function buildHome() {
     return u ? `<a class="tile ${cls}" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile ${cls}">${inner}</div>`;
   };
   const body = `    <section class="ph">
-      <div class="ph__txt">
-        <p class="ph__pill"><span>${SHIPPED} shipped</span><small>Live sites, apps and packages</small><a href="/work">See them →</a></p>
-        <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
-        <p class="ph__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You deal directly with the engineer building it.</p>
-        <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
-        <ul class="trust trust--dark">${TRUST}</ul>
+      <div class="ph__top">
+        <div class="ph__txt">
+          <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
+          <p class="ph__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You work with ${e(founder.name.split(" ")[0])}, the engineer who builds it.</p>
+          <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to ${e(founder.name.split(" ")[0])}</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
+          <ul class="trust trust--dark">${TRUST}</ul>
+        </div>
+        <figure class="ph__me">
+          <img src="/assets/about/ganesh.webp" alt="${e(founder.name)}, founder of ${NAME}" width="837" height="1077" fetchpriority="high" />
+          <figcaption><b>${e(founder.name)}</b><span>Founder and engineer</span></figcaption>
+          <a class="ph__log" href="https://github.com/gkganesh12/gk-stack/commits/main" target="_blank" rel="noopener">
+            <span class="ph__logh">gk-stack, main branch <i>4 Jul 2026</i></span>
+            <ol>${HERO_COMMITS.map(([h, m]) => `<li><code>${h}</code><span>${e(m)}</span></li>`).join("")}</ol>
+            <span class="ph__logf">Real commits from our open-source toolkit, now on npm and Homebrew <i aria-hidden="true">↗</i></span>
+          </a>
+        </figure>
       </div>
       <div class="ph__stage" aria-hidden="true">${stage.map(([src, i, cap]) => cap ? `<figure class="ph__shot ph__shot--${i} ph__photo"><img src="${src}" alt="" /><figcaption>${cap}</figcaption></figure>` : `<img class="ph__shot ph__shot--${i}" src="${src}" alt="" />`).join("")}</div>
     </section>
