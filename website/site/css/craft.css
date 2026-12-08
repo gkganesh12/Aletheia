@@ -1,0 +1,79 @@
+/* "How we build": one system drawn as six stacked layers. Hover or focus a
+   layer to read its principle. Light, tinted, on the same 4-column grid as
+   the other sections. */
+
+#craft.craft {
+  position: relative;
+  z-index: 4;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.4);
+  background:
+    radial-gradient(55% 60% at 100% 0%, rgba(255, 74, 31, 0.05), transparent 70%),
+    #faf9f6;
+  --dim: #5a5a60;
+  --rule: rgba(12, 12, 13, 0.14);
+}
+
+/* "How we work" holds once it ends, so this section slides up over it. */
+#work.work { position: sticky; top: var(--hold, 0px); }
+#work::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #000; opacity: var(--cover, 0); pointer-events: none; }
+#work > * { transform: scale(calc(1 - var(--cover, 0) * 0.06)); transform-origin: 50% 100%; }
+
+/* Heading: same grid as services and "Where it pays". */
+.craft .head { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: end; }
+.craft .head h2 { grid-column: 1 / 3; font-size: clamp(2.4rem, 5vw, 4.8rem); text-wrap: balance; }
+.craft .lede { grid-column: 3 / 5; justify-self: start; padding-left: 24px; text-wrap: pretty; }
+
+/* Stack on the left two columns, panel on the right two, starting on the
+   lede's line. */
+.craft .stackwrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+.craft .layers { grid-column: 1 / 3; display: grid; gap: 14px; padding-right: 24px; perspective: 1400px; perspective-origin: 0% 40%; }
+.craft .say { grid-column: 3 / 5; padding-left: 24px; display: grid; }
+
+.craft .layers li {
+  position: relative;
+  z-index: calc(10 - var(--i));
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding: 0 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 22px 30px -20px rgba(12, 12, 13, 0.45), 0 2px 0 rgba(12, 12, 13, 0.04);
+  transform: rotateX(24deg) translateX(calc(var(--i) * 10px));
+  transform-origin: 50% 100%;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0, 1), background 0.3s, color 0.3s, border-color 0.3s;
+}
+.craft .layers li .no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--signal); }
+.craft .layers li b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.craft .layers li::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.35; transition: background 0.3s, opacity 0.3s; }
+.craft .layers li:hover:not(.on) { border-color: var(--ink); transform: rotateX(16deg) translateX(calc(var(--i) * 10px + 8px)); }
+.craft .layers li.on { z-index: 11; transform: rotateX(0deg) translateX(calc(var(--i) * 10px + 22px)) scale(1.02); background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.craft .layers li.on::after { background: var(--signal); border-color: var(--signal); opacity: 1; }
+.craft .layers li:last-child:not(.on) { border-color: rgba(255, 74, 31, 0.6); }
+
+.craft .say article { grid-area: 1 / 1; display: grid; align-content: start; gap: 14px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.45s, transform 0.45s, visibility 0.45s; }
+.craft .say article.on { opacity: 1; visibility: visible; transform: none; }
+.craft .say .ic { width: 40px; height: 40px; color: var(--signal); }
+.craft .say .no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--signal); }
+.craft .say h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); text-wrap: balance; }
+.craft .say article > p:not(.see) { color: var(--dim); font-size: 16px; }
+.craft .see { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 550; }
+.craft .see b { font: 500 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+
+@media (max-width: 900px) {
+  .craft .head, .craft .stackwrap { grid-template-columns: 1fr; }
+  .craft .head h2, .craft .lede, .craft .layers, .craft .say { grid-column: 1; padding: 0; }
+  .craft .say { margin-top: 32px; }
+  .craft .layers li { transform: none; margin-top: 6px; }
+  .craft .layers li.on { transform: translateX(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #work.work { position: relative; }
+  .craft .layers li, .craft .say article { transition: none; }
+}
