@@ -430,7 +430,7 @@ const PLANS = [
 const plansBlock = (h = "Ways to work together.", em = "No surprises on price.") => `<section class="sec" id="engage">
       <div class="wrap">
         <div class="head head--c"><p class="eyebrow">Pricing and engagement</p><h2>${h} <em>${em}</em></h2><p>Every project is quoted after a first conversation, because a booking app and an AI assistant don’t cost the same. You’ll always know the number before any work starts.</p></div>
-        <div class="plans">${PLANS.map(([t, m, d, pts, cta, pop]) => `<article class="card plan${pop ? " plan--pop" : ""}">${pop ? '<span class="plan__badge">Most common</span>' : ""}<h3>${t}</h3><p class="plan__meta">${m}</p><p>${d}</p><ul class="checks">${pts.map((x) => `<li>${e(x)}</li>`).join("")}</ul><a class="btn${pop ? "" : " btn--ghost"}" href="/contact"><span>${cta}</span><i aria-hidden="true">→</i></a></article>`).join("")}</div>
+        <div class="plans">${PLANS.map(([t, m, d, pts, cta, pop]) => `<article class="card plan${pop ? " plan--pop" : ""}"><h3>${t}</h3><p class="plan__meta">${m}</p><p>${d}</p><ul class="checks">${pts.map((x) => `<li>${e(x)}</li>`).join("")}</ul><a class="btn${pop ? "" : " btn--ghost"}" href="/contact"><span>${cta}</span><i aria-hidden="true">→</i></a></article>`).join("")}</div>
       </div>
     </section>`;
 
@@ -483,6 +483,8 @@ const PROJECTS = [
   ["cook", "Cook", "Proof-of-work cards for builders and a monthly city leaderboard ranked on verifiable shipped work.", "full-stack", "In build", "", "", "shot-cook.webp", "Next.js · Postgres"],
   ["basera", "Basera", "Student-housing finder for Pune, designed for phone first.", "full-stack", "Concept", "", "", "shot-basera.webp", "Astro"],
 ];
+// projects someone can open today: live, in demo, early access or published as open source
+const SHIPPED = PROJECTS.filter((p) => !["In build", "Concept"].includes(p[4])).length;
 const projCard = ([slug, n, d, sv, st, url, lbl, shot, stack]) => {
   const c = SV[sv] || {};
   const top = shot
@@ -534,7 +536,7 @@ function buildHome() {
   };
   const body = `    <section class="ph">
       <div class="ph__txt">
-        <p class="ph__pill"><span>${PROJECTS.length} projects</span><small>Live sites, apps and packages</small><a href="/work">See them →</a></p>
+        <p class="ph__pill"><span>${SHIPPED} shipped</span><small>Live sites, apps and packages</small><a href="/work">See them →</a></p>
         <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
         <p class="ph__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You deal directly with the engineer building it.</p>
         <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
@@ -545,7 +547,7 @@ function buildHome() {
 
     <section class="facts">
       <div class="wrap facts__row">
-        <div><b data-count="${PROJECTS.length}">${PROJECTS.length}</b><span>projects built and shipped</span></div>
+        <div><b data-count="${SHIPPED}">${SHIPPED}</b><span>projects out in the world: live, in demo or open source</span></div>
         <div><b data-count="4" data-pre="&lt; " data-post=" weeks">&lt; 4 weeks</b><span>RD Fitness, design to production</span></div>
         <div><b>3 registries</b><span>packages on PyPI, npm and Homebrew</span></div>
         <div><b>1 day</b><span>reply to every enquiry</span></div>
@@ -731,7 +733,7 @@ function buildContact() {
             <h2>What happens next</h2>
             <ol>
               <li><b>You send the brief.</b><span>Even a rough idea is enough to start.</span></li>
-              <li><b>We reply within 24 hours.</b><span>On business days. Urgent? Email us directly.</span></li>
+              <li><b>We reply within one business day.</b><span>Urgent? Email us directly.</span></li>
               <li><b>We set up a call.</b><span>And help you shape the scope from there.</span></li>
             </ol>
           </div>
@@ -751,7 +753,7 @@ function buildContact() {
     </section>`;
   page({
     url: "/contact", title: "Contact: start a project",
-    desc: "Tell Aletheia AI what you’re building. AI products, MVPs, websites, software, security or data: we reply within 24 hours.",
+    desc: "Tell Aletheia AI what you’re building. AI products, MVPs, websites, software, security or data: we reply within one business day.",
     body, trail: [["Contact", "/contact"]], priority: 0.8,
     jsonLd: [ld({ "@type": "ContactPage", url: `${SITE}/contact`, name: `Contact ${NAME}`, mainEntity: { "@id": `${SITE}/#organization` } }), faqLd(DATA.faq.contact)],
   });

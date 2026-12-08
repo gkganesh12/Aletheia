@@ -2,13 +2,25 @@
    (GSAP ScrollTrigger, scrubbed). On phones, or with reduced motion, it stays a native swipeable row. */
 (() => {
   const sec = document.querySelector('.hs');
-  if (!sec || !window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
+  if (!sec) return;
   const track = sec.querySelector('.hs__track');
   const view = sec.querySelector('.hs__view');
   const bar = sec.querySelector('.hs__bar i');
   const num = sec.querySelector('[data-hs-n]');
   const cards = [...track.querySelectorAll('.hs__card')];
+
+  // native row (phones, reduced motion, or no GSAP): the counter and bar follow the swipe
+  const sync = () => {
+    if (sec.classList.contains('hs--on')) return;
+    const max = view.scrollWidth - view.clientWidth;
+    const p = max > 0 ? view.scrollLeft / max : 0;
+    bar.style.transform = `scaleX(${p})`;
+    num.textContent = String(Math.min(cards.length, 1 + Math.round(p * (cards.length - 1)))).padStart(2, '0');
+  };
+  view.addEventListener('scroll', sync, { passive: true });
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
@@ -44,6 +56,6 @@
       gsap.from(c, { y: 60, opacity: 0.3, rotate: 2, ease: 'power2.out',
         scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left 95%', end: 'left 60%', scrub: true } });
     });
-    return () => { sec.classList.remove('hs--on'); gsap.set(track, { clearProps: 'x' }); };
+    return () => { sec.classList.remove('hs--on'); gsap.set(track, { clearProps: 'x' }); sync(); };
   });
 })();
