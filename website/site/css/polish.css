@@ -1,0 +1,51 @@
+/* Review pass on hero.html: one rhythm, one heading scale, one grid for
+   every section head, and a reveal so each section arrives instead of
+   just being there. Loaded last. */
+
+/* One vertical rhythm for every content section. */
+#build.sv, #work.sv, #craft.sv { padding-top: clamp(96px, 14vh, 150px); padding-bottom: clamp(96px, 14vh, 150px); }
+.sv .head { margin-bottom: clamp(48px, 8vh, 88px); row-gap: 20px; }
+
+/* One heading scale. The closing call keeps its larger size as the finale. */
+#build h2, #pays h2, #work .head h2, #craft .head h2, #promise .vow h2 { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 0.98; letter-spacing: -0.045em; }
+
+/* Every head on the same 4-column grid: title in columns 1-2, lede from column 3. */
+#build .head, #work .head { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; }
+#build .head h2, #work .head h2 { grid-column: 1 / 3; }
+#build .head .lede, #work .head .lede { grid-column: 3 / 5; justify-self: start; padding-left: 24px; max-width: 30em; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+
+/* Hero: clearer copy over the video. */
+.f1 .sub { color: rgba(243, 242, 238, 0.9); text-shadow: 0 1px 24px rgba(12, 12, 13, 0.6); }
+
+/* "How we build": the stack starts on the heading's edge. */
+.craft .layers { margin-left: 0; }
+
+/* Quieter labels were too faint: lift the dim text a step. */
+.sv[data-theme="ink"] { --dim: rgba(243, 242, 238, 0.68); }
+
+/* Section heads already rise in (hero.css); the eyebrow's mark now pops in after. */
+.sv .head .eb::before { transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.25s; }
+.sv .head.in .eb::before { transform: none; }
+
+@media (max-width: 900px) {
+  #build .head, #work .head { grid-template-columns: 1fr; }
+  #build .head h2, #work .head h2, #build .head .lede, #work .head .lede { grid-column: 1; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv .head .eb::before { transform: none; transition: none; }
+}
+
+/* Service cards open their own page: the number gives way to an arrow on
+   hover, and the card lifts. No label, the whole card is the link. */
+.s2 .card[href^="services/"] { cursor: pointer; }
+.s2 .card .go { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--signal); color: var(--ink); opacity: 0; transform: translate(-6px, 6px) scale(0.8); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0, 1); }
+.s2 .card .go .ar { width: 16px; height: 16px; transform: rotate(-45deg); }
+.s2 .card .n { transition: opacity 0.25s; }
+.s2 .card:hover .go, .s2 .card:focus-visible .go { opacity: 1; transform: none; }
+.s2 .card:hover .n, .s2 .card:focus-visible .n { opacity: 0; }
+.s2 .card:hover h3 { color: var(--signal); }
+.s2 .card h3 { transition: color 0.25s; }
+@media (hover: none) {
+  .s2 .card .go { opacity: 1; transform: none; width: 30px; height: 30px; background: rgba(255, 74, 31, 0.15); color: var(--signal); }
+  .s2 .card .n { opacity: 0; }
+}

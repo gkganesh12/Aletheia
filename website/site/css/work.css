@@ -1,0 +1,99 @@
+/* "How we work": option 5's week chart with option 7's road. As you scroll,
+   a vermilion road travels through the four stages, filling each bar as it
+   passes; each stage lights up when the road reaches it. */
+
+#work.work {
+  position: relative;
+  z-index: 3;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -24px 60px rgba(12, 12, 13, 0.12);
+  background:
+    radial-gradient(55% 60% at 0% 0%, rgba(255, 74, 31, 0.07), transparent 70%),
+    radial-gradient(45% 55% at 100% 100%, rgba(12, 12, 13, 0.05), transparent 70%),
+    #efece5;
+  --dim: #5a5a60;
+  --rule: rgba(12, 12, 13, 0.14);
+  --cols: 30;
+}
+
+.work .head { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: end; }
+.work .head h2 { grid-column: 1 / 4; font-size: clamp(2.4rem, 5vw, 4.8rem); text-wrap: balance; }
+.work .lede { grid-column: 4 / 5; justify-self: start; padding-left: 24px; font-size: clamp(0.95rem, 1.15vw, 1.1rem); text-wrap: pretty; }
+
+/* Chart grid: stage | weeks | what you leave with. */
+.work .chart { position: relative; border-top: 1px solid var(--ink); }
+.work .scale, .work .chart li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: center; }
+.work .lbl, .work .scale > p:first-child { grid-column: 1; padding-right: 24px; }
+.work .lane, .work .ticks { grid-column: 2 / 4; }
+.work .out, .work .scale > p:last-child { grid-column: 4; padding-left: 24px; }
+.work .scale { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.work .scale p { font: 500 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.work .ticks { position: relative; height: 11px; }
+.work .ticks span { position: absolute; left: calc(var(--w) / var(--cols) * 100%); font: 500 11.5px/1 var(--mono); color: var(--dim); transform: translateX(-50%); }
+.work .ticks span:first-child { transform: none; }
+
+.work .chart li { padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.work .lbl, .work .out { opacity: 0.35; transition: opacity 0.5s; }
+.work li.on .lbl, .work li.on .out { opacity: 1; }
+.work .lbl { display: grid; gap: 6px; }
+.work .lbl .no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--signal); }
+.work .lbl h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.work .lbl p { font-size: 14px; color: var(--dim); line-height: 1.4; }
+.work .out .lab { font: 500 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+.work .out p:not(.lab) { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+
+/* The lane: week grid, an outlined track, and the ink fill. */
+.work .lane { position: relative; height: 56px; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 7.5)); }
+.work .barx { position: absolute; top: 14px; bottom: 14px; left: calc(var(--s) / var(--cols) * 100%); width: calc((var(--e) - var(--s)) / var(--cols) * 100%); z-index: 1; border: 1px solid rgba(12, 12, 13, 0.28); background: #f7f5f0; overflow: hidden; }
+.work .barx i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: left; }
+.work li:last-child .barx { border-right: 0; background: linear-gradient(to right, #f7f5f0 60%, rgba(247, 245, 240, 0)); }
+.work li:last-child .barx i { background: linear-gradient(to right, var(--ink) 55%, rgba(12, 12, 13, 0)); }
+.work .pin { position: absolute; z-index: 2; top: 50%; left: calc(var(--s) / var(--cols) * 100%); width: 12px; height: 12px; border-radius: 50%; background: #efece5; border: 2px solid var(--signal); transform: translate(-50%, -50%); transition: background 0.35s, box-shadow 0.6s; }
+.work li.on .pin { background: var(--signal); box-shadow: 0 0 0 6px rgba(255, 74, 31, 0.18); }
+.work .len { position: absolute; z-index: 2; top: 50%; left: calc(var(--e) / var(--cols) * 100% + 12px); font: 500 11.5px/1 var(--mono); letter-spacing: 0.04em; white-space: nowrap; transform: translateY(-50%); }
+.work li:nth-child(n + 3) .len { left: calc(var(--s) / var(--cols) * 100% + 16px); transition: color 0.3s; }
+.work li:nth-child(n + 3).full .len { color: var(--paper); }
+
+/* The road, drawn over the lanes. */
+.work .road { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.work .road path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.work .road .bg { stroke: rgba(12, 12, 13, 0.25); stroke-width: 1.5; stroke-dasharray: 3 6; }
+.work .road .fg { stroke: var(--signal); stroke-width: 3; }
+
+.work .foot { margin-top: 18px; font-size: 13.5px; color: var(--dim); }
+
+/* Smaller screens: rows stack; no road, bars fill once as each row arrives. */
+@media (max-width: 900px) {
+  .work .head { grid-template-columns: 1fr; }
+  .work .head h2, .work .lede { grid-column: 1; padding-left: 0; }
+  .work .scale { grid-template-columns: 1fr; }
+  .work .scale p { display: none; }
+  .work .chart li { grid-template-columns: 1fr; gap: 16px; }
+  .work .lbl, .work .lane, .work .ticks, .work .out { grid-column: 1; padding: 0; }
+  .work .road { display: none; }
+  .work .barx i { transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.2s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work .lbl, .work .out { opacity: 1; }
+  .work .barx i { transform: none; }
+}
+
+/* ---------- Dark: alternates with the light "Where it pays" above ---------- */
+#work.work[data-theme="ink"] {
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(55% 60% at 0% 0%, rgba(255, 74, 31, 0.12), transparent 70%),
+    radial-gradient(45% 55% at 100% 100%, rgba(99, 102, 241, 0.06), transparent 70%),
+    var(--ink);
+  --dim: rgba(243, 242, 238, 0.6);
+  --rule: rgba(243, 242, 238, 0.13);
+}
+#work .chart { border-top-color: rgba(243, 242, 238, 0.5); }
+#work .barx { border-color: rgba(243, 242, 238, 0.3); background: var(--ink-2); }
+#work .barx i { background: var(--paper); }
+#work li:last-child .barx { background: linear-gradient(to right, var(--ink-2) 60%, rgba(23, 23, 26, 0)); }
+#work li:last-child .barx i { background: linear-gradient(to right, var(--paper) 55%, rgba(243, 242, 238, 0)); }
+#work .pin { background: var(--ink); }
+#work li:nth-child(n + 3).full .len { color: var(--ink); }
+#work .road .bg { stroke: rgba(243, 242, 238, 0.28); }

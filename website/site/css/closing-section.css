@@ -1,0 +1,81 @@
+/* Closing call to action (one big button) and the footer. Light, after
+   the dark "Our promise"; the footer is dark. */
+
+#contact.orb {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.4);
+  background:
+    radial-gradient(45% 55% at 50% 58%, rgba(255, 74, 31, 0.12), transparent 70%),
+    #faf9f6;
+  --dim: #5a5a60;
+  --rule: rgba(12, 12, 13, 0.14);
+}
+
+/* "Our promise" holds while this slides over it. */
+#promise.promise { position: sticky; top: var(--hold, 0px); }
+#promise::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: #000; opacity: var(--cover, 0); pointer-events: none; }
+#promise > .grid { transform: scale(calc(1 - var(--cover, 0) * 0.06)); transform-origin: 50% 100%; }
+
+.orb .head { grid-template-columns: 1fr; justify-items: center; margin-bottom: clamp(32px, 6vh, 56px); }
+.orb .head .eb { justify-content: center; }
+.orb .head h2 { font-size: clamp(2.8rem, 6.6vw, 6.2rem); text-wrap: balance; }
+.orb .head .lede { justify-self: center; max-width: 34em; text-align: center; text-wrap: pretty; }
+
+.orb .ball {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  width: clamp(180px, 22vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  box-shadow: 0 30px 60px -24px rgba(255, 74, 31, 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0, 1), background 0.3s, color 0.3s;
+}
+.orb .ball::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(255, 74, 31, 0.45); animation: orbPulse 2.6s ease-out infinite; pointer-events: none; }
+@keyframes orbPulse { 0% { transform: scale(0.92); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.orb .ball .ar { width: 22px; height: 22px; transition: transform 0.3s; }
+.orb .ball:hover { background: var(--ink); color: var(--paper); }
+.orb .ball:hover .ar { transform: translateX(4px); }
+.orb .alt { margin-top: 32px; font-size: 14px; color: var(--dim); }
+.orb .alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.orb .alt a:hover { color: var(--signal); }
+
+/* ---------- Footer ---------- */
+.ft { position: relative; z-index: 6; padding: clamp(56px, 9vh, 88px) var(--pad) 28px; background: var(--ink); color: var(--paper); font-family: "Geist", sans-serif; }
+.ft .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; row-gap: 32px; }
+.ft .brand .lg { font-size: 26px; }
+.ft .brand p { margin-top: 14px; max-width: 22em; font-size: 14px; line-height: 1.5; color: rgba(243, 242, 238, 0.6); }
+.ft .cols > div:not(.brand) { padding-left: 24px; }
+.ft .lab { font: 500 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+.ft ul { display: grid; gap: 10px; margin-top: 16px; font-size: 14.5px; }
+.ft ul a { color: rgba(243, 242, 238, 0.85); transition: color 0.2s; }
+.ft ul a:hover { color: var(--signal); }
+.ft .base { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(40px, 7vh, 72px); padding-top: 20px; border-top: 1px solid rgba(243, 242, 238, 0.13); font: 500 11.5px/1 var(--mono); letter-spacing: 0.04em; color: rgba(243, 242, 238, 0.55); }
+.ft .base span:last-child { display: flex; gap: 20px; }
+.ft .base a:hover { color: var(--signal); }
+
+@media (max-width: 900px) {
+  .ft .cols { grid-template-columns: 1fr 1fr; }
+  .ft .cols > div:not(.brand) { padding-left: 0; }
+  .ft .brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .ft .base { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) {
+  #promise.promise { position: relative; }
+  .orb .ball::before { animation: none; }
+}

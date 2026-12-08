@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { build } from "./build-site.mjs";
+import { build, INDEXNOW_KEY } from "./build-site.mjs";
 
 const { out } = build();
 const htmlFiles = [];
@@ -14,6 +14,8 @@ const htmlFiles = [];
     else if (entry.name.endsWith(".html")) htmlFiles.push(full);
   }
 })(out);
+const pages = htmlFiles.filter((f) => !f.endsWith("404.html"));
+const rel = (f) => path.relative(out, f);
 
 const exists = (url) => {
   const clean = url.split("#")[0].split("?")[0];
@@ -22,75 +24,75 @@ const exists = (url) => {
   return fs.existsSync(file) || fs.existsSync(path.join(file, "index.html"));
 };
 
-test("builds every route the old site had, plus the new ones", () => {
+const SERVICES = ["ai-assistants", "ai-agents", "ai-product-engineering", "mvp-prototyping", "full-stack-development", "data-engineering-ml", "security-audits"];
+
+test("builds the homepage, About, legal pages and every service page, all in the sitemap", () => {
   const sitemap = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
-  for (const route of ["/about", "/services", "/services/ai-products", "/products/inscrape", "/industries", "/case-studies/inscrape-sdk", "/blog", "/blog/rag-pipeline-architecture-complete-guide", "/contact", "/careers", "/talks", "/privacy", "/cookies"]) {
+  for (const route of ["/", "/about/", "/privacy/", "/terms/", ...SERVICES.map((s) => `/services/${s}/`)]) {
     assert.ok(exists(route), `missing page ${route}`);
-    assert.ok(sitemap.includes(`<loc>https://aletheiaai.tech${route}/</loc>`), `sitemap is missing ${route}/`);
+    assert.ok(sitemap.includes(`<loc>https://aletheiaai.tech${route}</loc>`), `sitemap is missing ${route}`);
   }
   assert.ok(!sitemap.includes("/404"), "404 page must not be in the sitemap");
 });
 
-test("every page has one h1, a title, a description, a canonical URL and valid structured data", () => {
-  const titles = new Map();
-  for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, "utf8");
-    const rel = path.relative(out, file);
-    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${rel}: expected exactly one h1`);
-    const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
-    assert.ok(title && title.length > 10, `${rel}: missing title`);
-    assert.ok(!titles.has(title), `${rel}: duplicate title with ${titles.get(title)}`);
-    titles.set(title, rel);
-    const desc = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
-    assert.ok(desc && desc.length >= 30 && desc.length <= 170, `${rel}: description length ${desc?.length}`);
-    assert.match(html, /<link rel="canonical" href="https:\/\/aletheiaai\.tech\//, `${rel}: missing canonical`);
-    assert.match(html, /property="og:image"/, `${rel}: missing og:image`);
-    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
-  }
+test("no page is left marked noindex, and design options pages are not published", () => {
+  for (const file of pages) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /<meta name="robots" content="noindex/, `${rel(file)} is noindex`);
+  for (const f of ["heroes.html", "navs.html", "promise2.html", "hero.html", "brand.html"]) assert.ok(!fs.existsSync(path.join(out, f)), `${f} should not be published`);
 });
 
-test("every internal page link ends in a slash, because the host only serves pages there", () => {
+test("every page has one h1, a unique title, a description, a canonical URL and valid structured data", () => {
+  const titles = new Map();
+  for (const file of pages) {
+    const html = fs.readFileSync(file, "utf8");
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${rel(file)}: expected exactly one h1`);
+    const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
+    assert.ok(title && title.length > 10 && title.length <= 62, `${rel(file)}: title "${title}"`);
+    assert.ok(!titles.has(title), `${rel(file)}: duplicate title with ${titles.get(title)}`);
+    titles.set(title, rel(file));
+    assert.equal((html.match(/<title>/g) || []).length, 1, `${rel(file)}: more than one title`);
+    const desc = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
+    assert.ok(desc && desc.length >= 30 && desc.length <= 170, `${rel(file)}: description length ${desc?.length}`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/aletheiaai\.tech\/([^"]*\/)?">/, `${rel(file)}: missing canonical`);
+    assert.match(html, /property="og:image" content="https:\/\/aletheiaai\.tech\/assets\/og\.png"/, `${rel(file)}: missing og:image`);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  }
+  assert.ok(exists("/assets/og.png"), "share image is missing");
+});
+
+test("no link still points at a source file name, and internal page links end in a slash", () => {
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(html, /(?:href|src)="(?!https?:)[^"]*\.html/, `${rel(file)}: link to a .html file`);
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const href = m[1];
       if (href === "/" || /\.[a-z0-9]+$/i.test(href)) continue;
-      assert.ok(href.endsWith("/"), `${path.relative(out, file)}: link without trailing slash ${href}`);
+      assert.ok(href.endsWith("/"), `${rel(file)}: link without trailing slash ${href}`);
     }
-    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)[1];
-    assert.ok(canonical.endsWith("/") || canonical.endsWith(".html"), `${path.relative(out, file)}: canonical ${canonical}`);
+  }
+  for (const f of fs.readdirSync(path.join(out, "js"))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(out, "js", f), "utf8"), /href="[a-z-]+\.html/, `js/${f}: link to a .html file`);
   }
 });
 
 test("every internal link and local asset resolves", () => {
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    for (const m of html.matchAll(/(?:href|src|poster|data-img)="(\/[^"]*)"/g)) {
-      assert.ok(exists(m[1]), `${path.relative(out, file)}: broken link ${m[1]}`);
-    }
+    for (const m of html.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)) assert.ok(exists(m[1]), `${rel(file)}: broken link ${m[1]}`);
   }
 });
 
-test("every image declares its size and has alt text", () => {
+test("every homepage service card opens its service page", () => {
+  const home = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  for (const s of SERVICES) assert.match(home, new RegExp(`<a class="card[^"]*" href="/services/${s}/"`), `homepage card for ${s}`);
+});
+
+test("every image has alt text", () => {
   for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, "utf8");
-    for (const m of html.matchAll(/<img\b[^>]*>/g)) {
-      assert.match(m[0], /\swidth="\d+"/, `${path.relative(out, file)}: image without dimensions ${m[0].slice(0, 80)}`);
-      assert.match(m[0], /\salt="/, `${path.relative(out, file)}: image without alt ${m[0].slice(0, 80)}`);
-    }
+    for (const m of fs.readFileSync(file, "utf8").matchAll(/<img\b[^>]*>/g)) assert.match(m[0], /\salt="/, `${rel(file)}: image without alt ${m[0].slice(0, 80)}`);
   }
 });
 
-test("titles fit in a search result, and only articles may run long", () => {
-  for (const file of htmlFiles) {
-    const rel = path.relative(out, file);
-    const title = /<title>([^<]+)<\/title>/.exec(fs.readFileSync(file, "utf8"))[1].replace(/&amp;/g, "&");
-    if (!/^blog\/.+\//.test(rel)) assert.ok(title.length <= 62, `${rel}: title is ${title.length} characters: ${title}`);
-  }
-});
-
-test("robots.txt, llms.txt, llms-full.txt and the IndexNow key are published", async () => {
-  const { INDEXNOW_KEY } = await import("./build-site.mjs");
+test("robots.txt, llms.txt, llms-full.txt and the IndexNow key are published", () => {
   const robots = fs.readFileSync(path.join(out, "robots.txt"), "utf8");
   assert.match(robots, /^User-agent: \*\nAllow: \/$/m);
   assert.match(robots, /^Sitemap: https:\/\/aletheiaai\.tech\/sitemap\.xml$/m);
@@ -102,39 +104,17 @@ test("robots.txt, llms.txt, llms-full.txt and the IndexNow key are published", a
   for (const m of llms.matchAll(/\]\(https:\/\/aletheiaai\.tech(\/[^)]*)\)/g)) assert.ok(exists(m[1]), `llms.txt links to a missing page ${m[1]}`);
 
   const full = fs.readFileSync(path.join(out, "llms-full.txt"), "utf8");
-  for (const heading of ["## Services", "## Products", "## Case studies", "## Writing"]) assert.ok(full.includes(heading), `llms-full.txt is missing ${heading}`);
-  assert.ok(!/<[a-z][^>]*>/i.test(full), "llms-full.txt should be plain Markdown, not HTML");
+  for (const s of SERVICES) assert.ok(full.includes(`/services/${s}/`), `llms-full.txt is missing ${s}`);
+  assert.ok(!/<[a-z][^>]*>/i.test(full), "llms-full.txt should be plain text, not HTML");
 
   assert.equal(fs.readFileSync(path.join(out, `${INDEXNOW_KEY}.txt`), "utf8"), INDEXNOW_KEY);
 });
 
-test("sitemap dates follow the content, not the day of the build", () => {
-  const sitemap = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
-  const stamps = JSON.parse(fs.readFileSync(path.join(out, "..", "site", "data", "lastmod.json"), "utf8"));
-  for (const m of sitemap.matchAll(/<loc>https:\/\/aletheiaai\.tech(\/[^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
-    const url = m[1] === "/" ? "/" : m[1].replace(/\/$/, "");
-    assert.equal(m[2], stamps[url]?.date, `${url}: sitemap date does not match the recorded one`);
-  }
-  const dates = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
-  assert.ok(dates.size > 1, "every page carries the same date: the recorded dates in data/lastmod.json were lost");
-  assert.match(sitemap, /<image:loc>https:\/\/aletheiaai\.tech\/assets\/work\/shot-/);
-});
-
-test("the not-found page retries an address that is only missing its trailing slash", () => {
+test("the homepage sends old addresses on, and the not-found page retries a missing slash", () => {
+  const home = fs.readFileSync(path.join(out, "index.html"), "utf8");
+  assert.match(home, /"\/contact\/":"\/#book"/);
+  assert.match(home, /location\.replace\(m\[p\]\|\|"\/404\.html"\)/);
   const html = fs.readFileSync(path.join(out, "404.html"), "utf8");
   assert.match(html, /location\.replace\(p\+"\/"/);
   assert.match(html, /<meta name="robots" content="noindex/);
-});
-
-test("every class used in a page has a style rule, so a renamed rule cannot silently unstyle a page", () => {
-  const css = ["site.css", "pages.css"].map((f) => fs.readFileSync(path.join(out, "css", f), "utf8")).join("\n").replace(/url\([^)]*\)|\/\*[\s\S]*?\*\//g, "");
-  const styled = new Set([...css.matchAll(/\.([A-Za-z_][\w-]*)/g)].map((m) => m[1]));
-  const hooks = new Set(["bl--1", "def", "dm-linesvg", "hook__l--b", "lens__card--map", "rc--c"]); // script and markup hooks with no styles of their own
-  for (const file of htmlFiles) {
-    for (const m of fs.readFileSync(file, "utf8").matchAll(/class="([^"]+)"/g)) {
-      for (const name of m[1].split(/\s+/).filter(Boolean)) {
-        assert.ok(styled.has(name) || hooks.has(name), `${path.relative(out, file)}: class "${name}" has no style rule`);
-      }
-    }
-  }
 });

@@ -1,456 +1,60 @@
 <!doctype html>
-<html lang="en" class="is-loading">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Aletheia AI — design &amp; engineering studio</title>
-  <meta name="description" content="Aletheia AI is a design and engineering studio in Pune. AI products, MVPs, websites, software, security, data and Web3." />
-  <link rel="icon" href="assets/brand/favicon.png" type="image/png" />
-  <link rel="preload" href="assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/Fraunces-Italic-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Aletheia — hero</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Caveat:wght@500&display=swap">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/heroes.css">
+  <link rel="stylesheet" href="css/navs.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/hero-intro.css">
+  <link rel="stylesheet" href="css/pays.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/craft.css">
+  <link rel="stylesheet" href="css/promise-section.css">
+  <link rel="stylesheet" href="css/pledge.css">
+  <link rel="stylesheet" href="css/closing-section.css">
+  <link rel="stylesheet" href="css/book.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/consent.css">
 </head>
 <body>
-
-  <!-- 00 · LOADER — block grid, 0→100, welcome -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__grid"></div>
-    <div class="loader__count"><span class="loader__num">0</span><sup>%</sup></div>
-    <div class="loader__words">
-      <span class="loader__w loader__w--1"><span>Welcome to</span></span>
-      <span class="loader__w loader__w--2"><span><em>Aletheia</em></span></span>
-    </div>
-    <div class="loader__meta">
-      <span>Design &amp; engineering studio</span>
-      <span>Pune, India</span>
-    </div>
+<!-- Chosen hero: option 01 with nav 05 (centred logo, links either side) and nav 03's rolling-text hover. -->
+<div class="frame f1 full nv">
+  <video autoplay muted loop playsinline poster="assets/media/hero-office.jpg"><source src="assets/media/hero-office.mp4" type="video/mp4"></video>
+  <nav class="nvb v5 roll" aria-label="Main"><ul class="links l"><li class="x" style="--i:0"><a href="#build" data-t="What we build"><span>What we build</span></a></li><li class="x" style="--i:1"><a href="#pays" data-t="Where it pays"><span>Where it pays</span></a></li></ul><a class="lg" href="#" aria-label="Aletheia, home"><span class="w"><b class="s" style="--i:0">a</b></span><span class="w"><b class="" style="--i:1">l</b></span><span class="w"><b class="" style="--i:2">ē</b></span><span class="w"><b class="" style="--i:3">t</b></span><span class="w"><b class="" style="--i:4">h</b></span><span class="w"><b class="" style="--i:5">e</b></span><span class="w"><b class="" style="--i:6">i</b></span><span class="w"><b class="" style="--i:7">a</b></span></a><div class="rside"><ul class="links"><li class="x" style="--i:0"><a href="#work" data-t="How we work"><span>How we work</span></a></li><li class="x" style="--i:1"><a href="about.html" data-t="About"><span>About</span></a></li></ul><a class="ghost x" href="#book" data-book style="--i:2"><span class="ri" data-t="Book a call"><span>Book a call</span></span></a></div></nav>
+  <div class="hero">
+    <p class="tag"><i></i>Custom AI systems for business</p>
+    <h1>Put AI to work<br>inside your business.</h1>
+    <p class="sub">Assistants, agents and AI features, built on your own data and run for you.</p>
+    <form class="cap" onsubmit="return false"><input type="email" placeholder="Work email" aria-label="Work email"><button type="button" class="b b-signal" data-book>Book a call <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
   </div>
-  <!-- visitors who skip the intro (already seen this session, or arriving on a section link) get a plain cover, not a stuck 0% -->
-  <script>try{if(location.hash.length>1||/[?&]skip\b/.test(location.search)||sessionStorage.getItem('aletheia-intro-seen'))document.documentElement.classList.add('no-intro')}catch(e){}</script>
+</div>
 
-  <!-- NAV -->
-  <header class="nav" data-tone="dark">
-    <a class="nav__brand" href="#top" aria-label="Aletheia AI, home">
-      <img class="logo logo--dark" src="assets/brand/logo.png" alt="Aletheia AI" width="826" height="160" />
-      <img class="logo logo--light" src="assets/brand/logo-light.png" alt="" aria-hidden="true" width="826" height="160" />
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#answers">Services</a>
-      <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">+</i></button>
-        <div class="nav__menu"><a href="blog.html">Blog</a><a href="case-studies.html">Case studies</a><a href="talks.html">Technical talks</a></div>
-      </div>
-      <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Company <i aria-hidden="true">+</i></button>
-        <div class="nav__menu"><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
-      </div>
-    </nav>
-    <div class="nav__end">
-      <a class="nav__cta" href="contact.html"><span>Start a project</span><i aria-hidden="true">↗</i></a>
-      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
-    </div>
-  </header>
+<section class="sv s2" id="build" data-theme="ink"><div class="head" data-speed="0.12"><p class="eb">What we build</p><h2>Services</h2><p class="lede">From a first prototype to a system your team runs every day.</p></div><div class="bento"><a class="card big" href="services/ai-assistants.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="n">01</span><div class="demo" aria-hidden="true"><p class="q">Is the pump at Site 4 still under warranty?</p><p class="a">Yes, until March 2027.<span>Source: warranty terms, clause 7.2, p. 14</span></p><p class="q">Who signed off the last service?</p><p class="a">Priya Shah, on 14 August.<span>Source: service log, Site 4, entry 238</span></p><em>Example</em></div><h3>AI assistants</h3><p>Answer questions from your documents, manuals and past tickets, with the source for every answer.</p><ul class="tags"><li>Knowledge search</li><li>Support assistants</li><li>Internal copilots</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card wide" href="services/ai-agents.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg><span class="n">02</span><ol class="steps" aria-hidden="true"><li class="d">Read invoice INV-2291</li><li class="d">Matched 2 of 3 lines to the order</li><li class="p">Line 3 sent to a person</li></ol><h3>AI agents & automation</h3><p>Carry routine work from start to finish, such as invoices, orders and reports, and hand exceptions to a person.</p><ul class="tags"><li>Workflow agents</li><li>Document processing</li><li>Approvals</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card " href="services/ai-product-engineering.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="n">03</span><h3>AI product engineering</h3><p>AI features built into the product your customers already use, from design to production.</p><ul class="tags"><li>LLM features</li><li>Multi-agent systems</li><li>RAG pipelines</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card " href="services/mvp-prototyping.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="n">04</span><h3>MVP & rapid prototyping</h3><p>Turn an idea into a working product fast, on clean foundations, so you test with real users instead of slides.</p><ul class="tags"><li>Scoping</li><li>Design</li><li>Launch</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card " href="services/full-stack-development.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="n">05</span><h3>Full-stack development</h3><p>Web apps, APIs and dashboards in the stack your product needs: React, Next.js, Node, Python.</p><ul class="tags"><li>Web apps</li><li>APIs</li><li>Dashboards</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card " href="services/data-engineering-ml.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg><span class="n">06</span><h3>Data engineering & ML</h3><p>Pipelines, forecasts and machine-learning models that run reliably on your own data.</p><ul class="tags"><li>Data pipelines</li><li>Forecasting</li><li>MLOps</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card " href="services/security-audits.html" data-speed="0.06" data-wide-only><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="n">07</span><h3>Security & audits</h3><p>Security reviews, penetration testing and secure architecture, led by a CEH-certified engineer.</p><ul class="tags"><li>Penetration testing</li><li>Audits</li><li>Secure design</li></ul><span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="card cta" href="#book" data-book data-speed="0.06" data-wide-only><h3>Not sure which you need?</h3><p>Tell us the problem. We will tell you what to build, or if not to.</p><span class="b b-signal">Book a call <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div></section>
+<section class="sv pays" id="pays" data-theme="paper" data-hscroll><div class="pin"><div class="head"><p class="eb">Where it pays</p><h2>Where AI pays back first.</h2><div class="side"><p class="lede">Start with work your team repeats every week. These six areas are where it adds up fastest.</p><div class="prog"><i></i><span>01 / 06</span></div></div></div><ol class="rail"><li tabindex="0"><img src="assets/media/fit-operations.jpg" alt="" decoding="async"><div class="cp"><span class="no">01 / 06</span><h3>Operations</h3><p>Orders, stock and suppliers, checked every hour instead of every week.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Track orders and flag the late ones</li><li>Check stock against demand</li><li>Chase suppliers by email</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Decide what to do about a delay</li><li>Agree terms with suppliers</li></ul></div></div></div></li><li tabindex="0"><img src="assets/media/fit-support.jpg" alt="" decoding="async"><div class="cp"><span class="no">02 / 06</span><h3>Customer support</h3><p>Answers in seconds, from your own manuals and past tickets.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Answer repeat questions</li><li>Draft replies with their sources</li><li>Route tickets to the right person</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Handle upset or complex customers</li><li>Approve refunds and exceptions</li></ul></div></div></div></li><li tabindex="0"><img src="assets/media/fit-finance.jpg" alt="" decoding="async"><div class="cp"><span class="no">03 / 06</span><h3>Finance</h3><p>Invoices matched and books reconciled without the month-end crunch.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Match invoices to purchase orders</li><li>Flag price and quantity mismatches</li><li>Prepare reconciliations</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Approve payments</li><li>Make the call on mismatches</li></ul></div></div></div></li><li tabindex="0"><img src="assets/media/fit-sales.jpg" alt="" decoding="async"><div class="cp"><span class="no">04 / 06</span><h3>Sales</h3><p>More time with customers, less time in the CRM.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Research leads before a call</li><li>Update the CRM after a call</li><li>Draft proposals from past wins</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Build the relationship</li><li>Set the price</li></ul></div></div></div></li><li tabindex="0"><img src="assets/media/fit-legal.jpg" alt="" decoding="async"><div class="cp"><span class="no">05 / 06</span><h3>Legal & compliance</h3><p>Every contract read, every clause easy to find.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Find clauses across all contracts</li><li>Check documents against policy</li><li>Summarise changes between versions</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Negotiate</li><li>Sign off on risk</li></ul></div></div></div></li><li tabindex="0"><img src="assets/media/fit-product.jpg" alt="" decoding="async"><div class="cp"><span class="no">06 / 06</span><h3>Product</h3><p>AI your customers use, inside the product they already pay for.</p><div class="more"><div class="more-in"><p class="lab">AI takes over</p><ul class="takes"><li>Search that understands questions</li><li>In-app assistants</li><li>Suggestions and summaries</li></ul><p class="lab k">Your people keep</p><ul class="keeps"><li>Decide what to build</li><li>Own the customer experience</li></ul></div></div></div></li></ol></div></section>
+<section class="sv work" id="work" data-theme="ink"><div class="head"><p class="eb">How we work</p><h2>From first question to daily running.</h2><p class="lede">Four stages, each ending in something you can use. Stop after any one and keep it all.</p></div><div class="chart" data-road><div class="scale"><p>Stage</p><div class="ticks"><span style="--w:0">0</span><span style="--w:4">4</span><span style="--w:8">8</span><span style="--w:12">12</span><span style="--w:16">16</span><span style="--w:20">20</span><span style="--w:24">24</span><span style="--w:28">28</span></div><p>Weeks, typical</p></div><svg class="road" aria-hidden="true"><path class="bg"/><path class="fg"/></svg><ol><li style="--s:0;--e:3"><div class="lbl"><span class="no">01</span><h3>Uncover</h3><p>Find where the value is, and where it isn't.</p></div><div class="lane"><div class="barx"><i></i></div><span class="pin"></span><span class="len">2–3 weeks</span></div><div class="out"><p class="lab">You leave with</p><p>An opportunity map, a ranked business case and a straight recommendation, including “don’t build this”.</p></div></li><li style="--s:3;--e:7"><div class="lbl"><span class="no">02</span><h3>Design</h3><p>See the risk before you spend the budget.</p></div><div class="lane"><div class="barx"><i></i></div><span class="pin"></span><span class="len">3–4 weeks</span></div><div class="out"><p class="lab">You leave with</p><p>A system design, a prototype on your real data, and a fixed scope for the build.</p></div></li><li style="--s:7;--e:23"><div class="lbl"><span class="no">03</span><h3>Build</h3><p>Built in the open, in short cycles.</p></div><div class="lane"><div class="barx"><i></i></div><span class="pin"></span><span class="len">8–16 weeks</span></div><div class="out"><p class="lab">You leave with</p><p>A production system connected to your tools, its test suite, documentation and a clean handover.</p></div></li><li style="--s:23;--e:30"><div class="lbl"><span class="no">04</span><h3>Run</h3><p>Stay until it is simply how the work is done.</p></div><div class="lane"><div class="barx"><i></i></div><span class="pin"></span><span class="len">Ongoing</span></div><div class="out"><p class="lab">You leave with</p><p>Monitoring, tuning and new features, or a planned handover to your team. You choose at the start.</p></div></li></ol></div><p class="foot">The build runs in short cycles, with working software at the end of each. Its length depends on what the design shows.</p></section>
+<section class="sv craft" id="craft" data-theme="paper"><div class="head"><p class="eb">How we build</p><h2>Built for the day it’s wrong.</h2></div><div class="stackwrap" data-stack><ol class="layers"><li class="on" style="--i:0" tabindex="0"><span class="no">01</span><b>The screen your team uses</b></li><li class="" style="--i:1" tabindex="0"><span class="no">02</span><b>Approvals and audit trail</b></li><li class="" style="--i:2" tabindex="0"><span class="no">03</span><b>Models, one per task</b></li><li class="" style="--i:3" tabindex="0"><span class="no">04</span><b>Your data and permissions</b></li><li class="" style="--i:4" tabindex="0"><span class="no">05</span><b>Tests from your own cases</b></li><li class="" style="--i:5" tabindex="0"><span class="no">06</span><b>Security around all of it</b></li></ol><div class="say"><article class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg><span class="no">01 / 06</span><h3>Start from the decision</h3><p>We design backwards from the task that has to improve. The screen people will actually use comes first; the model comes last.</p><p class="see"><b>You see it as</b>A working screen in week one</p></article><article class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6 1.3 0 2.5.4 3.5 1"/><path d="m14.5 16 2.5 2.5L21.5 14"/></svg><span class="no">02 / 06</span><h3>People keep authority</h3><p>Approval steps, actions you can undo and a full audit trail wherever the stakes are real. The system earns more freedom step by step.</p><p class="see"><b>You see it as</b>Approval steps and an audit log</p></article><article class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></svg><span class="no">03 / 06</span><h3>Models are replaceable parts</h3><p>We pick the model for each task and keep it swappable. When a better or cheaper one arrives, you change a part, not the system.</p><p class="see"><b>You see it as</b>A model switch, not a rebuild</p></article><article class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="no">04 / 06</span><h3>Your data stays yours</h3><p>Search respects the permissions you already have. Nothing crosses a line you have not drawn, and nothing trains anyone else’s model.</p><p class="see"><b>You see it as</b>Answers only from what each person may see</p></article><article class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/></svg><span class="no">05 / 06</span><h3>Proven on real cases</h3><p>Every system ships with tests built from your own examples and run on every change. Quality is a number you can watch, not a feeling.</p><p class="see"><b>You see it as</b>A test score on every release</p></article><article class=""><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="no">06 / 06</span><h3>Secure by design</h3><p>Least-privilege access, threat modelling and cost limits from the first diagram, led by a CEH-certified engineer.</p><p class="see"><b>You see it as</b>A threat model before the first line of code</p></article></div></div></section>
+<section class="sv promise" id="promise" data-theme="ink"><div class="greek" aria-hidden="true" data-speed="-0.08">ἀλήθεια</div><div class="grid pledge" data-entry><div class="l"><p class="eb">Our promise</p><h2>The name is a promise.</h2><p class="lede">The truth about what AI can do for you, then we build the part that is real.</p></div><div class="paper"><p class="ttl">Our promise to every client</p><ol><li><span class="no">§1</span><div><h3>We tell you when not to build.</h3><p>If the numbers don’t hold, or simpler software would do, you hear that first.</p></div></li><li><span class="no">§2</span><div><h3>You see it working, early.</h3><p>Working software on your own data in the first weeks, not a slide about it.</p></div></li><li><span class="no">§3</span><div><h3>You know what it costs, and why.</h3><p>Fixed scopes where the work is known. Stated assumptions where it isn’t.</p></div></li><li><span class="no">§4</span><div><h3>What we build is yours.</h3><p>Code, data, documentation and configuration. Nothing rented back to you.</p></div></li></ol><div class="sig"><span class="sign">Ganesh Khetawat</span><span class="who">Founder, Aletheia AI</span></div></div></div></section>
+<section class="sv orb" id="contact" data-theme="paper" data-magnet><div class="head"><p class="eb">Start here</p><h2>Bring the problem as it is.</h2><p class="lede">A first call with the engineer who would build it, not sales. A straight answer, even when it’s no.</p></div><a class="ball" href="#book" data-book><span>Book a call</span><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><p class="alt">Or write to <a href="mailto:info@aletheiaai.tech">info@aletheiaai.tech</a></p></section>
+<footer class="ft" id="end"><div class="cols"><div class="brand"><a class="lg" href="#" aria-label="Aletheia, home"><i>a</i>lētheia</a><p>Applied AI for businesses. Built in Pune, India, for teams anywhere.</p></div><div><p class="lab">Explore</p><ul><li><a href="#build">What we build</a></li><li><a href="#pays">Where it pays</a></li><li><a href="#work">How we work</a></li><li><a href="#craft">How we build</a></li><li><a href="#promise">Our promise</a></li></ul></div><div><p class="lab">Company</p><ul><li><a href="about.html">About</a></li><li><a href="#book" data-book>Book a call</a></li><li><a href="mailto:info@aletheiaai.tech">info@aletheiaai.tech</a></li><li>Pune, India</li></ul></div><div><p class="lab">Follow</p><ul><li><a href="https://www.linkedin.com/company/aletheiaaitech" rel="noopener">LinkedIn</a></li><li><a href="https://x.com/ai_aletheia" rel="noopener">X</a></li><li><a href="https://github.com/Aletheia-Ai-tech" rel="noopener">GitHub</a></li></ul></div></div><div class="base"><span>© 2026 Aletheia AI</span><span><a href="privacy.html">Privacy</a><a href="terms.html">Terms of service</a><a href="#cookies" data-cookies>Cookie settings</a></span></div></footer>
 
-  <div class="menu" aria-hidden="true">
-    <div><h4>Studio</h4><a href="#work">Work</a><a href="#answers">Services</a></div>
-    <div><h4>Resources</h4><a href="blog.html">Blog</a><a href="case-studies.html">Case studies</a><a href="talks.html">Technical talks</a></div>
-    <div><h4>Company</h4><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
-    <div class="menu__foot"><a href="mailto:info@aletheiaai.tech">info@aletheiaai.tech</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></div>
-  </div>
-
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
-
-  <main id="top">
-
-    <!-- 01 · STAGE — hero → question → answers, one pinned scene -->
-    <section class="stage" id="answers">
-      <div class="stage__pin">
-
-        <div class="hero__cards" aria-hidden="true">
-          <figure class="hc" data-depth=".9" data-name="Live demo" data-kind="a tampered record gets refused"><div class="hc__p"><div class="hc__in hc__in--live"><div class="demo demo--night" data-demo="sec"><div class="demo__bar"><i class="dot"></i>verify record</div><ul class="dm-checks"><li><span>signature</span><b class="ok">valid</b></li><li><span>issuer key</span><b class="ok">match</b></li><li><span>document hash</span><b class="bad">changed</b></li></ul><p class="dm-verdict">Rejected · tampered</p></div></div></div></figure>
-          <figure class="hc" data-depth=".5" data-name="The Curate Crate" data-kind="Storefront, checkout &amp; admin"><div class="hc__p"><div class="hc__in hc__in--shot"><img src="assets/work/shot-curate.webp" alt="" /></div></div></figure>
-          <figure class="hc" data-depth=".3" data-name="At the desk" data-kind="first wireframe"><div class="hc__p"><div class="art hc__in" style="--c:var(--paper-2); --pos:64% 52%;" data-shot="02 · sketch"><img src="assets/art/a02-sketch.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div></figure>
-          <figure class="hc" data-depth=".7" data-name="Live demo" data-kind="an assistant reads a contract"><div class="hc__p"><div class="hc__in hc__in--live"><div class="demo demo--night" data-demo="agent"><div class="demo__bar"><i class="dot"></i>assistant</div><div class="dm-body"><p class="dm-user" data-text="Summarise the 40-page vendor contract."></p><ul class="dm-ans"><li><b>3 risks found</b></li><li>Auto-renews, 60-day notice</li><li>Liability capped at fees</li><li>Data kept for 7 years</li></ul><div class="dm-chips"><span>p.4</span><span>p.12</span><span>p.31</span></div></div></div></div></div></figure>
-          <figure class="hc" data-depth="1" data-name="NANDA Resolver" data-kind="Verified agent directory"><div class="hc__p"><div class="hc__in hc__in--shot"><img src="assets/work/shot-nanda.webp" alt="" /></div></div></figure>
-          <figure class="hc" data-depth=".6" data-name="Inscrape" data-kind="Python SDK"><div class="hc__p"><div class="hc__in hc__in--code">
-<pre><b>from</b> inscrape <b>import</b> Inscrape
-
-client = Inscrape(<i>"sk_…"</i>)
-page = client.scrape(
-  <i>"https://example.com"</i>
-)
-<u>print</u>(page.content)</pre></div></div></figure>
-          <figure class="hc" data-depth=".8" data-name="Live demo" data-kind="a shop taking orders at 2 a.m."><div class="hc__p"><div class="hc__in hc__in--live"><div class="demo demo--night" data-demo="store"><div class="demo__bar"><span class="dm-clock">02:14</span><span>everyone’s asleep</span></div><ul class="dm-toasts"><li><b>New order</b><span>#1042</span></li><li><b>Payment received</b><span>₹2,299</span></li><li><b>Stock updated</b><span>4 left</span></li><li><b>Receipt sent</b><span>email</span></li></ul></div></div></div></figure>
-          <figure class="hc" data-depth=".4" data-name="Live demo" data-kind="a forecast drawing itself"><div class="hc__p"><div class="hc__in hc__in--live"><div class="demo demo--paper" data-demo="data"><div class="dm-plot"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="dm-grid" d="M0 20H200M0 50H200M0 80H200"/></svg><svg class="dm-linesvg" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="dm-line" d="M4 78 L52 58 L100 66 L148 38"/></svg><i class="dm-f" style="left:78.8%;top:33.2%"></i><i class="dm-f" style="left:83.6%;top:28.4%"></i><i class="dm-f" style="left:88.4%;top:23.6%"></i><i class="dm-f" style="left:93.2%;top:18.8%"></i><i class="dm-dot" style="left:98%;top:14%"></i></div><div class="dm-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="on">F</span></div><span class="dm-tag">forecast</span></div></div></div></figure>
-          <figure class="hc" data-depth="1" data-name="Live demo" data-kind="a sketch becoming a product"><div class="hc__p"><div class="hc__in hc__in--live"><div class="demo demo--paper" data-demo="mvp"><div class="dm-win"><div class="dm-top"><i></i><i></i><i></i></div><div class="dm-nav"></div><div class="dm-hero"></div><div class="dm-row"><i></i><i></i><i></i></div><div class="dm-btn"></div></div><span class="dm-stage">Week 1 · sketch</span></div></div></div></figure>
-          <figure class="hc" data-depth=".6" data-name="Oxide OS" data-kind="Agent-native kernel, Rust"><div class="hc__p"><div class="hc__in hc__in--shot"><img src="assets/work/shot-oxide.webp" alt="" /></div></div></figure>
-        </div>
-
-        <div class="hero__copy">
-          <h1 class="hook">
-            <span class="hook__l"><span>You’ve built</span></span>
-            <span class="hook__l"><span>the business.</span></span>
-            <span class="hook__l hook__l--b"><span>Let’s build <em>what’s next.<svg class="scribble" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15c52-9 108-12 166-8 42 3 61 10 108 7 48-3 86-11 138-5"/></svg></em></span></span>
-          </h1>
-        </div>
-
-        <div class="hero__meta">
-          <p>AI products · MVPs · Websites &amp; software<br />Security · Data &amp; ML · Web3</p>
-          <p class="hero__scroll"><span>Scroll</span><i></i></p>
-        </div>
-
-        <div class="wash" aria-hidden="true"></div>
-
-        <div class="answers__bgs" aria-hidden="true">
-          <i style="--c:var(--night)"></i><i style="--c:var(--leaf)"></i><i style="--c:var(--sindoor)"></i><i style="--c:var(--ink)"></i><i style="--c:#5a2bd6"></i><i style="--c:#0b3d91"></i>
-        </div>
-
-        <h2 class="question">
-          <span class="question__t">What could your business do with the <span class="chip"><span class="chip__bg"></span><span class="chip__t">right technology?</span></span></span>
-        </h2>
-
-        <div class="answers">
-          <div class="answers__track">
-
-            <article class="ans" data-i="1">
-              <header><span class="ans__n">01</span><span class="ans__s">AI products</span></header>
-              <h3>It could do the reading <em>for you.</em></h3>
-              <p>Assistants, agents and retrieval systems that read, sort and draft, so your people decide instead of dig.</p>
-              <figure class="ans__proof"><div class="demo demo--night" data-demo="agent"><div class="demo__bar"><i class="dot"></i>assistant</div><div class="dm-body"><p class="dm-user" data-text="Summarise the 40-page vendor contract."></p><ul class="dm-ans"><li><b>3 risks found</b></li><li>Auto-renews, 60-day notice</li><li>Liability capped at fees</li><li>Data kept for 7 years</li></ul><div class="dm-chips"><span>p.4</span><span>p.12</span><span>p.31</span></div></div></div><figcaption><a href="/services/ai-products">AI product engineering →</a></figcaption></figure>
-            </article>
-
-            <article class="ans" data-i="2">
-              <header><span class="ans__n">02</span><span class="ans__s">MVPs &amp; prototypes</span></header>
-              <h3>It could exist <em>by next month.</em></h3>
-              <p>A working first version in weeks, on a foundation you won’t have to throw away when it takes off.</p>
-              <figure class="ans__proof"><div class="demo demo--paper" data-demo="mvp"><div class="dm-win"><div class="dm-top"><i></i><i></i><i></i></div><div class="dm-nav"></div><div class="dm-hero"></div><div class="dm-row"><i></i><i></i><i></i></div><div class="dm-btn"></div></div><span class="dm-stage">Week 1 · sketch</span></div><figcaption>Shipped: <a href="#work">NANDA Resolver, proof of concept v0.1</a> · <a href="/services/mvp-development">MVP development →</a></figcaption></figure>
-            </article>
-
-            <article class="ans" data-i="3">
-              <header><span class="ans__n">03</span><span class="ans__s">Websites &amp; software</span></header>
-              <h3>It could sell <em>while you sleep.</em></h3>
-              <p>Storefronts, platforms and internal tools that look like you and still work at two in the morning.</p>
-              <figure class="ans__proof"><div class="demo demo--night" data-demo="store"><div class="demo__bar"><span class="dm-clock">02:14</span><span>everyone’s asleep</span></div><ul class="dm-toasts"><li><b>New order</b><span>#1042</span></li><li><b>Payment received</b><span>₹2,299</span></li><li><b>Stock updated</b><span>4 left</span></li><li><b>Receipt sent</b><span>email</span></li></ul></div><figcaption>Shipped: <a href="#work">The Curate Crate, storefront &amp; checkout</a> · <a href="/services/full-stack">Full-stack development →</a></figcaption></figure>
-            </article>
-
-            <article class="ans" data-i="4">
-              <header><span class="ans__n">04</span><span class="ans__s">Cybersecurity</span></header>
-              <h3>It could keep <em>its secrets.</em></h3>
-              <p>Audits, penetration tests and secure-by-design architecture, led by a Certified Ethical Hacker.</p>
-              <figure class="ans__proof"><div class="demo demo--night" data-demo="sec"><div class="demo__bar"><i class="dot"></i>verify record</div><ul class="dm-checks"><li><span>signature</span><b class="ok">valid</b></li><li><span>issuer key</span><b class="ok">match</b></li><li><span>document hash</span><b class="bad">changed</b></li></ul><p class="dm-verdict">Rejected · tampered</p></div><figcaption>From <a href="#under">NANDA Resolver: Ed25519 signature check</a> · <a href="/services/cybersecurity">Cybersecurity →</a></figcaption></figure>
-            </article>
-
-            <article class="ans" data-i="5">
-              <header><span class="ans__n">05</span><span class="ans__s">Data &amp; ML</span></header>
-              <h3>It could see Friday <em>coming.</em></h3>
-              <p>Pipelines, models and dashboards that turn what you already collect into what happens next.</p>
-              <figure class="ans__proof"><div class="demo demo--paper" data-demo="data"><div class="dm-plot"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="dm-grid" d="M0 20H200M0 50H200M0 80H200"/></svg><svg class="dm-linesvg" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="dm-line" d="M4 78 L52 58 L100 66 L148 38"/></svg><i class="dm-f" style="left:78.8%;top:33.2%"></i><i class="dm-f" style="left:83.6%;top:28.4%"></i><i class="dm-f" style="left:88.4%;top:23.6%"></i><i class="dm-f" style="left:93.2%;top:18.8%"></i><i class="dm-dot" style="left:98%;top:14%"></i></div><div class="dm-days"><span>M</span><span>T</span><span>W</span><span>T</span><span class="on">F</span></div><span class="dm-tag">forecast</span></div><figcaption>Shipped: <a href="/case-studies/inscrape-sdk">Inscrape, data SDK on PyPI</a> · <a href="/services/data-ml">Data &amp; ML →</a></figcaption></figure>
-            </article>
-
-            <article class="ans" data-i="6">
-              <header><span class="ans__n">06</span><span class="ans__s">Web3</span></header>
-              <h3>It could prove <em>it happened.</em></h3>
-              <p>Smart contracts and ledgers for records that have to be trusted by people who don’t trust each other.</p>
-              <figure class="ans__proof"><div class="demo demo--paper" data-demo="chain"><div class="dm-chain"><div class="dm-blk"><b>#1041</b><span>9f…2c</span></div><div class="dm-blk"><b>#1042</b><span>2c…a7</span></div><div class="dm-blk"><b>#1043</b><span>a7…e1</span></div><div class="dm-blk"><b>#1044</b><span>e1…5d</span></div></div><span class="dm-tag">each record seals the last</span></div><figcaption>Built to order. <a href="/services/blockchain">Blockchain &amp; Web3 →</a></figcaption></figure>
-            </article>
-
-            <a class="ans ans--end" href="#work" data-cursor="See the work">
-              <span>Don’t take<br />our word.</span>
-              <b>See the work <i>↓</i></b>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 02 · WORK — scroll image gallery -->
-    <section class="work" id="work">
-      <div class="work__title" aria-hidden="false">
-        <p class="eyebrow">[ Selected work ]</p>
-        <h2 class="work__h">Out in the world,<br /><em>not in a deck.</em></h2>
-        <p class="work__sub">Everything below is real: captures, code and marks from things we’ve built.</p>
-      </div>
-
-      <div class="work__tiles">
-        <a class="tile tile--a tile--shot" style="--c:var(--blush)" href="https://the-curate-crate.vercel.app" target="_blank" rel="noopener" data-lag=".5" data-cursor="Open live site">
-          <div class="tile__m"><img src="assets/work/shot-curate.webp" alt="The Curate Crate storefront on desktop and phone" /></div>
-          <div class="tile__c"><b>The Curate Crate</b><span>Storefront, checkout &amp; admin</span><i>Live ↗</i></div>
-        </a>
-        <a class="tile tile--b tile--shot" style="--c:var(--blush)" href="https://github.com/gkganesh12/Hemolegder" target="_blank" rel="noopener" data-lag="1.1" data-cursor="Open on GitHub">
-          <div class="tile__m"><img src="assets/work/shot-hemo.webp" alt="HemoLedger landing page and its donor, blood bank, hospital and regulator portals" /></div>
-          <div class="tile__c"><b>HemoLedger</b><span>Blood-bank traceability on Hyperledger Fabric</span><i>On GitHub ↗</i></div>
-        </a>
-        <a class="tile tile--d tile--shot" style="--c:var(--marigold)" href="https://nanda-resolver.onrender.com/" target="_blank" rel="noopener" data-lag="1.3" data-cursor="Open live demo">
-          <div class="tile__m"><img src="assets/work/shot-nanda.webp" alt="NANDA Resolver verifying an agent handle against its signed record" /></div>
-          <div class="tile__c"><b>NANDA Resolver</b><span>Verified agent directory</span><i>Live ↗</i></div>
-        </a>
-        <div class="tile tile--e tile--shot" style="--c:var(--paper-2)" data-lag=".6">
-          <div class="tile__m"><img src="assets/work/shot-nirvana.webp" alt="Nirvana identity: bird mark, wordmark, colours, app icon and an alert card" /></div>
-          <div class="tile__c"><b>Nirvana</b><span>Alert management · identity &amp; product</span></div>
-        </div>
-        <a class="tile tile--f tile--shot" style="--c:var(--sindoor)" href="https://oxideos.systems" target="_blank" rel="noopener" data-lag="1" data-cursor="Open live site">
-          <div class="tile__m"><img src="assets/work/shot-oxide.webp" alt="Oxide OS website and its serial console booting the kernel" /></div>
-          <div class="tile__c"><b>Oxide OS</b><span>Agent-native microkernel, Rust</span><i>Live ↗</i></div>
-        </a>
-        <a class="tile tile--g tile--code" href="https://pypi.org/project/inscrape/" target="_blank" rel="noopener" data-lag=".7" data-cursor="Open on PyPI">
-          <div class="tile__m">
-<pre><span class="c"># pip install inscrape</span>
-<b>from</b> inscrape <b>import</b> Inscrape
-
-client = Inscrape(<i>"sk_your_token_here"</i>)
-
-<span class="c"># Scrape any URL</span>
-result = client.scrape(<i>"https://example.com"</i>)
-<u>print</u>(result.content)
-
-<span class="c"># Get Markdown</span>
-md = client.markdown(<i>"https://example.com"</i>)</pre>
-          </div>
-          <div class="tile__c"><b>Inscrape</b><span>Python SDK</span><i>On PyPI ↗</i></div>
-        </a>
-        <a class="tile tile--h tile--code" href="https://github.com/gkganesh12/Privacy-Preserving-Synthetic-Data-Generator" target="_blank" rel="noopener" data-lag=".8" data-cursor="Open on GitHub">
-          <div class="tile__m">
-<pre><b>from</b> model_train <b>import</b> PrivacyPreservingCTGAN
-
-<span class="c"># CTGAN trained with DP-SGD (Opacus)</span>
-model = PrivacyPreservingCTGAN(
-  use_dp=<b>True</b>, epsilon=<b>1.0</b>, delta=<b>1e-5</b>
-)
-metrics = model.train(df)
-<u>print</u>(metrics[<i>"epsilon"</i>])  <span class="c"># privacy spent</span></pre>
-          </div>
-          <div class="tile__c"><b>Synthetic Data Generator</b><span>Private tabular data, differential privacy</span><i>On GitHub ↗</i></div>
-        </a>
-        <div class="tile tile--i tile--term" data-lag=".9">
-          <div class="tile__m">
-<pre><span class="c">$</span> npm i -g @gkganesh12/codecraft-cli
-<span class="c">$</span> codecraft init
-<span class="c">$</span> codecraft
-<b>›</b> /plan  <span class="c">scope the change</span>
-<b>›</b> /code  <span class="c">write inside the guard</span>
-<b>›</b> /verify <span class="c">check it against the rules</span><span class="caret"></span></pre>
-          </div>
-          <div class="tile__c"><b>CodeCraft CLI</b><span>AI governance for dev teams</span><i>On npm</i></div>
-        </div>
-        <div class="tile tile--j tile--shot" style="--c:var(--cobalt)" data-lag="1.1">
-          <div class="tile__m"><img src="assets/work/shot-cook.webp" alt="Cook landing page and a builder card scored on shipped work" /></div>
-          <div class="tile__c"><b>Cook</b><span>Proof-of-work cards for builders</span><i>In build</i></div>
-        </div>
-        <a class="tile tile--k tile--term" href="https://github.com/gkganesh12/gk-stack" target="_blank" rel="noopener" data-lag=".7" data-cursor="Open on GitHub">
-          <div class="tile__m">
-<pre><span class="c">$</span> brew install gkganesh12/tap/gk-stack
-<span class="c">$</span> gk-stack init
-<span class="c">$</span> claude -p "/ship"
-<u>Tests  1 failed</u> <span class="c">| 4579 passed</span>
-<b>›</b> Stopping here. I won’t commit
-  or push broken code.<span class="caret"></span></pre>
-          </div>
-          <div class="tile__c"><b>GK-Stack</b><span>Guardrails for AI-assisted development</span><i>On GitHub ↗</i></div>
-        </a>
-        <div class="tile tile--l tile--shot" style="--c:var(--night)" data-lag="1">
-          <div class="tile__m"><img src="assets/work/shot-signet.webp" alt="Signet scanner landing page with its printed benchmark run" /></div>
-          <div class="tile__c"><b>Signet</b><span>EU Cyber Resilience Act scanner</span><i>In build</i></div>
-        </div>
-        <a class="tile tile--m tile--code" href="https://github.com/gkganesh12/CiteGuard" target="_blank" rel="noopener" data-lag=".8" data-cursor="Open on GitHub">
-          <div class="tile__m">
-<pre><span class="c"># POST /api/v1/documents</span>
-{
-  "evaluator": <i>"citation_existence"</i>,
-  "severity": <u>"CRITICAL"</u>,
-  "confidence": <b>0.95</b>,
-  "explanation": <i>"Citation '123 F.3d 456
-    (9th Cir. 2019)' does not match any
-    opinion in CourtListener."</i>
-}</pre>
-          </div>
-          <div class="tile__c"><b>CiteGuard</b><span>Citation checks for AI-written legal drafts</span><i>On GitHub ↗</i></div>
-        </a>
-        <a class="tile tile--n tile--shot" style="--c:var(--mint)" href="https://cyber-sentinel-sable.vercel.app" target="_blank" rel="noopener" data-lag="1.2" data-cursor="Open demo">
-          <div class="tile__m"><img src="assets/work/shot-cyber.webp" alt="CyberSentinel security dashboard with posture score and alert feed, on sample data" /></div>
-          <div class="tile__c"><b>CyberSentinel</b><span>Security operations dashboard</span><i>Demo ↗</i></div>
-        </a>
-        <div class="tile tile--o tile--shot" style="--c:var(--leaf)" data-lag=".6">
-          <div class="tile__m"><img src="assets/work/shot-basera.webp" alt="Basera student housing finder on desktop and phone" /></div>
-          <div class="tile__c"><b>Basera</b><span>Student housing finder, Pune</span><i>Concept</i></div>
-        </div>
-        <div class="tile tile--p tile--term" data-lag=".9">
-          <div class="tile__m">
-<pre><b>you</b>    scan 10.10.10.5 and find vulnerabilities
-<b>agent</b>  runs nmap -sV -sC
-       <span class="c">→</span> finds Apache 2.4.49
-       <span class="c">→</span> looks up <u>CVE-2021-41773</u> <span class="c">(CVSS 9.8)</span>
-       <span class="c">→</span> stores finding in knowledge graph<span class="caret"></span></pre>
-          </div>
-          <div class="tile__c"><b>Oh-My-Machine</b><span>AI console for authorised security testing</span></div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- 03 · REEL — mask opens, galleries part -->
-    <section class="reel" id="reel">
-      <div class="reel__stage">
-        <div class="reel__grid" aria-hidden="true">
-          <div class="rc rc--lo"><div class="art" style="--c:var(--lilac);" data-shot="10 · loupe"><img src="assets/art/a10-loupe.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div>
-          <div class="rc rc--l"><div class="art" style="--c:var(--paper-2); --pos:52% 50%;" data-shot="05 · handover"><img src="assets/art/a05-handover.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div><div class="art" style="--c:var(--night); --t:var(--paper);" data-shot="06 · key"><img src="assets/art/a06-key.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div>
-          <div class="rc rc--c"></div>
-          <div class="rc rc--r"><div class="art" style="--c:var(--marigold);" data-shot="09 · stamp"><img src="assets/art/a09-stamp.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div><div class="art" style="--c:var(--paper-2);" data-shot="01 · uncover"><img src="assets/art/a01-uncover.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div>
-          <div class="rc rc--ro"><div class="art" style="--c:var(--paper-2); --pos:26% 50%;" data-shot="08 · abacus"><img src="assets/art/a08-abacus.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div>
-        </div>
-        <div class="reel__mask">
-          <video src="assets/video/reel.mp4" poster="assets/video/reel-poster.jpg" muted loop playsinline preload="metadata"></video>
-        </div>
-        <h2 class="reel__title"><span>Built to be used, <em>not just shown.</em></span></h2>
-        <p class="reel__note">The Uncovering · studio still-life series</p>
-      </div>
-    </section>
-
-    <!-- 04 · UNDER — split vignette: surface / underneath -->
-    <section class="under" id="under">
-      <div class="under__intro">
-        <p class="eyebrow">[ How we build ]</p>
-        <h2>Every surface has an <em>underneath.</em></h2>
-        <p class="under__lead"><span class="only-fine">Move your cursor.</span> The lens shows what’s running behind each screen. We design the part you see and engineer the part you don’t.</p>
-      </div>
-
-      <article class="panel" style="--bg:var(--blush)">
-        <div class="panel__txt">
-          <span class="label">Surface 01 · The Curate Crate</span>
-          <h3>A gift shop that feels <em>hand-wrapped.</em></h3>
-          <p>Underneath: products, stock, orders and accounts modelled so nothing gets lost between the cart and the courier.</p>
-        </div>
-        <div class="panel__surface"><img src="assets/work/cc-hero.webp" alt="The Curate Crate storefront" /></div>
-        <div class="lens"><div class="lens__card">
-          <header><i></i><i></i><i></i><span>prisma/schema.prisma</span></header>
-<pre><b>model</b> Product {
-  id        String  <u>@id</u>
-  name      String
-  slug      String  <u>@unique</u>
-  priceInr  Int
-  mrpInr    Int?
-  category  String
-  occasions String
-  featured  Boolean
-  stock     Int?
-  orderItems OrderItem[]
-  reviews    Review[]
-}</pre>
-        </div></div>
-      </article>
-
-      <article class="panel panel--flip" style="--bg:#ffe39a">
-        <div class="panel__txt">
-          <span class="label">Surface 02 · NANDA Resolver</span>
-          <h3>A handle you can type. <em>An answer you can trust.</em></h3>
-          <p>Underneath: every record is signed, canonicalised and checked. A tampered document is rejected, on screen, in real time.</p>
-        </div>
-        <div class="panel__surface"><img src="assets/work/nanda.webp" alt="NANDA Resolver interface" /></div>
-        <div class="lens"><div class="lens__card">
-          <header><i></i><i></i><i></i><span>nanda/crypto.py</span></header>
-<pre><b>def</b> verify_agent_facts(doc, key):
-  proof = doc.get(<i>"proof"</i>)
-  <b>if</b> proof[<i>"verificationKey"</i>] != key:
-    <b>raise</b> VerificationError(…)
-
-  body = copy.deepcopy(doc)
-  body.pop(<i>"proof"</i>, None)
-
-  <b>try</b>:
-    VerifyKey(pub).verify(
-      _digest(body), sig)
-  <b>except</b> BadSignatureError:
-    <b>raise</b> VerificationError(…)</pre>
-        </div></div>
-      </article>
-
-      <article class="panel panel--crafts" style="--bg:var(--paper)">
-        <p class="eyebrow">[ What we bring ]</p>
-        <ul class="crafts">
-          <li class="craft" data-img="assets/art/a02-sketch.webp" data-pos="62% 50%" data-shot="02 · sketch" data-c="var(--paper-2)">Brand &amp; interface design</li>
-          <li class="craft" data-img="assets/art/a10-loupe.webp" data-pos="50% 66%" data-shot="10 · loupe" data-c="var(--lilac)">AI systems</li>
-          <li class="craft" data-img="assets/art/a07-maquette.webp" data-pos="30% 55%" data-shot="07 · maquette" data-c="var(--marigold)">Full-stack engineering</li>
-          <li class="craft" data-img="assets/art/a06-key.webp" data-pos="50% 80%" data-shot="06 · key" data-c="var(--night)">Security review</li>
-          <li class="craft" data-img="assets/art/a08-abacus.webp" data-pos="28% 52%" data-shot="08 · abacus" data-c="var(--paper-2)">Data &amp; ML</li>
-        </ul>
-        <div class="lens lens--stack"><div class="lens__stack"><div class="lens__img"><div class="art" style="--c:var(--paper-2);" data-shot="05 · handover"><img src="assets/art/a05-handover.webp" alt="" onerror="this.parentNode.classList.add('is-missing')" /></div></div></div></div>
-      </article>
-    </section>
-
-    <!-- 05 · BELIEF — word swap -->
-    <section class="belief" id="belief">
-      <div class="belief__stage">
-        <p class="eyebrow">[ What we believe ]</p>
-        <div class="belief__big" aria-label="Design earns attention. Engineering earns trust.">
-          <div class="bl bl--1"><div class="swap"><span>Design</span><span>Engineering</span></div></div>
-          <div class="bl bl--2"><em>earns</em></div>
-          <div class="bl bl--3"><div class="swap"><span>attention.</span><span>trust.</span><i class="rule"></i></div></div>
-        </div>
-        <p class="belief__small">Most studios are good at one. You need both in the same room, arguing early, so the thing that looks right also works right. That’s the whole studio.</p>
-      </div>
-    </section>
-
-    <!-- 06 · NAME — horizontal scroll text -->
-    <section class="name" id="name">
-      <div class="name__intro">
-        <p>One last thing, <em>about the name.</em></p>
-      </div>
-      <div class="name__stage">
-        <div class="name__wrap">
-          <h2 class="name__text"><span class="hl">Aletheia</span> — truth, with nothing hidden.</h2>
-        </div>
-      </div>
-      <div class="name__outro">
-        <div class="def">
-          <p class="def__w">a·le·thei·a <span>/ ἀλήθεια /</span></p>
-          <p class="def__d"><i>noun, Greek.</i> Truth. Literally “un-hidden”: the state of a thing when nothing about it is concealed.</p>
-        </div>
-        <p class="def__p">It’s how we work. You see what we’re building, what it costs and what’s left, every week, without having to ask.</p>
-      </div>
-    </section>
-
-    <!-- 07 · START -->
-    <section class="start" id="start">
-      <div class="start__grid" aria-hidden="true"></div>
-      <div class="start__in">
-        <p class="eyebrow">[ Your turn ]</p>
-        <h2 class="start__h">Have a hard problem?<br /><em>Let’s build the answer.</em></h2>
-        <div class="start__row">
-          <a class="btn" href="/contact" data-cursor="Say hello"><span>Start a project</span><i>↗</i></a>
-          <a class="start__mail" href="mailto:info@aletheiaai.tech">info@aletheiaai.tech</a>
-        </div>
-      </div>
-      <footer class="foot">
-        <div class="foot__cols">
-          <div><h4>Studio</h4><a href="#work">Work</a><a href="#answers">Services</a><a href="#under">How we build</a><a href="#name">The name</a></div>
-          <div><h4>Resources</h4><a href="blog.html">Blog</a><a href="case-studies.html">Case studies</a><a href="talks.html">Technical talks</a></div>
-          <div><h4>Company</h4><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
-          <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></div>
-          <div><h4>Elsewhere</h4><a href="https://www.linkedin.com/company/aletheiaaitech" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Aletheia-Ai-tech" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/ai_aletheia" target="_blank" rel="noopener">X</a><p>Pune, India</p></div>
-        </div>
-        <div class="foot__base"><span>© 2026 Aletheia AI</span><span>Design &amp; engineering, nothing hidden.</span></div>
-        <div class="foot__word" aria-hidden="true">Aletheia</div>
-      </footer>
-    </section>
-
-  </main>
-
-
-
-
-  <div class="cookie" role="dialog" aria-label="Cookies" hidden>
-    <p>We use two analytics cookies to see which pages get read. Nothing else, no ads. <a href="cookies.html">Details</a></p>
-    <div class="cookie__row"><button type="button" data-cookie="accept">That’s fine</button><button type="button" data-cookie="decline">No thanks</button></div>
-  </div>
-
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/SplitText.min.js"></script>
-  <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="js/chrome.js"></script>
-  <script src="js/main.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/services.js"></script>
+<script src="js/hero-page.js"></script>
+<script src="js/pays.js"></script>
+<script src="js/work.js"></script>
+<script src="js/craft.js"></script>
+<script src="js/promise-section.js"></script>
+<script src="js/closing-section.js"></script>
+<script src="js/book.js"></script>
+<script src="js/consent.js"></script>
 </body>
 </html>

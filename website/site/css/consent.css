@@ -1,0 +1,30 @@
+/* Cookie choices: a small card bottom-left. Reject and Accept look equal. */
+.ck { position: fixed; z-index: 90; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); width: min(400px, calc(100vw - 24px)); font-family: "Geist", system-ui, sans-serif; color: var(--paper, #f3f2ee); opacity: 0; transform: translateY(24px); transition: opacity 0.45s, transform 0.55s cubic-bezier(0.2, 0.7, 0, 1); pointer-events: none; }
+.ck.on { opacity: 1; transform: none; pointer-events: auto; }
+.ck-main { display: grid; gap: 12px; padding: 20px 20px 18px; border-radius: 16px; background: rgba(23, 23, 26, 0.94); border: 1px solid rgba(243, 242, 238, 0.12); backdrop-filter: blur(14px); box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.6); }
+.ck-t { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.ck-t::before { content: ""; width: 7px; height: 7px; background: var(--signal, #ff4a1f); }
+.ck-p { font-size: 13.5px; line-height: 1.5; color: rgba(243, 242, 238, 0.7); }
+.ck-p a { color: var(--paper, #f3f2ee); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--signal, #ff4a1f); }
+.ck-more { display: grid; border-top: 1px solid rgba(243, 242, 238, 0.12); }
+.ck-more[hidden] { display: none; }
+.ck-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(243, 242, 238, 0.12); cursor: pointer; }
+.ck-row span { display: grid; gap: 3px; }
+.ck-row b { font-size: 14px; font-weight: 600; }
+.ck-row em { font-style: normal; font-size: 12.5px; color: rgba(243, 242, 238, 0.6); }
+.ck-row input { appearance: none; flex: none; position: relative; width: 40px; height: 24px; border-radius: 999px; background: rgba(243, 242, 238, 0.2); cursor: pointer; transition: background 0.25s; }
+.ck-row input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0, 1); }
+.ck-row input:checked { background: var(--signal, #ff4a1f); }
+.ck-row input:checked::after { transform: translateX(16px); }
+.ck-row input:disabled { opacity: 0.55; cursor: default; }
+.ck-row input:focus-visible { outline: 2px solid var(--paper, #f3f2ee); outline-offset: 2px; }
+.ck-acts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 2px; }
+.ck-acts button { height: 40px; padding: 0 14px; border-radius: 999px; font: 600 14px/1 "Geist", sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.ck-acts button[hidden] { display: none; }
+.ck-no, .ck-yes { background: var(--paper, #f3f2ee); color: var(--ink, #0c0c0d); border: 1px solid var(--paper, #f3f2ee); }
+.ck-no:hover, .ck-yes:hover { background: var(--signal, #ff4a1f); border-color: var(--signal, #ff4a1f); }
+.ck-choose, .ck-save { background: none; color: var(--paper, #f3f2ee); border: 1px solid rgba(243, 242, 238, 0.3); }
+.ck-choose:hover, .ck-save:hover { border-color: var(--paper, #f3f2ee); }
+.ck-more:not([hidden]) ~ .ck-acts { grid-template-columns: 1fr 1fr; }
+.ck-more:not([hidden]) ~ .ck-acts .ck-save { grid-column: 1 / -1; background: var(--signal, #ff4a1f); border-color: var(--signal, #ff4a1f); color: var(--ink, #0c0c0d); }
+@media (prefers-reduced-motion: reduce) { .ck { transition: none; } }

@@ -1,0 +1,46 @@
+{
+  "/": {
+    "fp": "e21ef0d8",
+    "date": "2026-12-08"
+  },
+  "/about/": {
+    "fp": "f996b134",
+    "date": "2026-12-08"
+  },
+  "/privacy/": {
+    "fp": "75a87545",
+    "date": "2026-12-08"
+  },
+  "/services/ai-agents/": {
+    "fp": "83e83334",
+    "date": "2026-12-08"
+  },
+  "/services/ai-assistants/": {
+    "fp": "52f3af72",
+    "date": "2026-12-08"
+  },
+  "/services/ai-product-engineering/": {
+    "fp": "4c64489d",
+    "date": "2026-12-08"
+  },
+  "/services/data-engineering-ml/": {
+    "fp": "ae60e6d1",
+    "date": "2026-12-08"
+  },
+  "/services/full-stack-development/": {
+    "fp": "ab9ce0f0",
+    "date": "2026-12-08"
+  },
+  "/services/mvp-prototyping/": {
+    "fp": "31062817",
+    "date": "2026-12-08"
+  },
+  "/services/security-audits/": {
+    "fp": "04f11580",
+    "date": "2026-12-08"
+  },
+  "/terms/": {
+    "fp": "538b29e2",
+    "date": "2026-12-08"
+  }
+}
