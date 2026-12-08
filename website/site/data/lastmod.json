@@ -1,11 +1,11 @@
 {
   "/": {
-    "hash": "45c3ee95d0c5",
-    "date": "2026-10-30"
+    "hash": "ae91bdceed24",
+    "date": "2026-12-08"
   },
   "/about": {
-    "hash": "9ac91c03e840",
-    "date": "2026-10-03"
+    "hash": "a99f86306263",
+    "date": "2026-12-06"
   },
   "/blog": {
     "hash": "0b5d13f5d9fb",
@@ -108,87 +108,91 @@
     "date": "2026-03-14"
   },
   "/careers": {
-    "hash": "9878653747d4",
-    "date": "2026-10-03"
+    "hash": "6542def53d1c",
+    "date": "2026-12-06"
   },
   "/case-studies": {
-    "hash": "701d10c16557",
-    "date": "2026-10-30"
+    "hash": "27dc0a9c6cb2",
+    "date": "2026-12-06"
   },
   "/case-studies/codecraft-cli": {
-    "hash": "9faf650f32c1",
-    "date": "2026-10-30"
+    "hash": "9188adf5dfea",
+    "date": "2026-12-06"
   },
   "/case-studies/inscrape-sdk": {
-    "hash": "538f1d9239fa",
-    "date": "2026-10-30"
+    "hash": "7e497c7ed5aa",
+    "date": "2026-12-06"
   },
   "/case-studies/rd-fitness-platform": {
-    "hash": "5254f570deea",
-    "date": "2026-10-30"
+    "hash": "d5264730f34d",
+    "date": "2026-12-06"
   },
   "/contact": {
-    "hash": "d97d5cba1d89",
-    "date": "2026-10-03"
+    "hash": "2c026865b0ff",
+    "date": "2026-12-08"
   },
   "/cookies": {
-    "hash": "392b854472e1",
-    "date": "2026-10-03"
+    "hash": "5bacd685a915",
+    "date": "2026-12-06"
   },
   "/industries": {
-    "hash": "8d4877ced976",
-    "date": "2026-10-30"
+    "hash": "b522948dfef7",
+    "date": "2026-12-06"
   },
   "/privacy": {
-    "hash": "92edb4359ac3",
-    "date": "2026-10-03"
+    "hash": "1055d9ba1825",
+    "date": "2026-12-06"
   },
   "/products": {
-    "hash": "71a2571171d1",
-    "date": "2026-10-03"
+    "hash": "8a9bf90fc6d0",
+    "date": "2026-12-06"
   },
   "/products/inscrape": {
-    "hash": "b35afc3746d5",
-    "date": "2026-10-03"
+    "hash": "1b10c7d429c0",
+    "date": "2026-12-06"
   },
   "/products/nirvana": {
-    "hash": "ec5b593bf544",
-    "date": "2026-10-03"
+    "hash": "2eb0f32da4da",
+    "date": "2026-12-06"
   },
   "/products/swarmscope": {
-    "hash": "f357490db624",
-    "date": "2026-10-03"
+    "hash": "e5b1b9dfdbdf",
+    "date": "2026-12-06"
   },
   "/services": {
-    "hash": "e60c63adec19",
-    "date": "2026-10-30"
+    "hash": "dd4842fe471a",
+    "date": "2026-12-08"
   },
   "/services/ai-products": {
-    "hash": "b973ebe8294f",
-    "date": "2026-10-30"
+    "hash": "e91d8d0a6940",
+    "date": "2026-12-08"
   },
   "/services/blockchain": {
-    "hash": "8afd6a12d01d",
-    "date": "2026-10-03"
+    "hash": "6792e098d7d9",
+    "date": "2026-12-08"
   },
   "/services/cybersecurity": {
-    "hash": "0fa1ab3111aa",
-    "date": "2026-10-03"
+    "hash": "0d5017df88ba",
+    "date": "2026-12-08"
   },
   "/services/data-ml": {
-    "hash": "52d5fc83e0b8",
-    "date": "2026-10-30"
+    "hash": "2f0e476970cc",
+    "date": "2026-12-08"
   },
   "/services/full-stack": {
-    "hash": "b004f4664e15",
-    "date": "2026-10-03"
+    "hash": "428b98537b47",
+    "date": "2026-12-08"
   },
   "/services/mvp-development": {
-    "hash": "1aeed550232c",
-    "date": "2026-10-03"
+    "hash": "9e52e2d380b1",
+    "date": "2026-12-08"
   },
   "/talks": {
-    "hash": "d5798a77436b",
-    "date": "2026-10-03"
+    "hash": "892c044bd603",
+    "date": "2026-12-06"
+  },
+  "/work": {
+    "hash": "82c2e0e81ad5",
+    "date": "2026-12-06"
   }
 }

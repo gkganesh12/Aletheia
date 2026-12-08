@@ -62,7 +62,7 @@
   const filters = $$('.filters button');
   filters.forEach((b) => b.addEventListener('click', () => {
     filters.forEach((o) => o.classList.toggle('is-on', o === b));
-    $$('.post').forEach((p) => { p.hidden = b.dataset.filter !== '*' && p.dataset.cat !== b.dataset.filter; });
+    $$('[data-cat]').forEach((p) => { p.hidden = b.dataset.filter !== '*' && p.dataset.cat !== b.dataset.filter; });
     relayout();
   }));
 

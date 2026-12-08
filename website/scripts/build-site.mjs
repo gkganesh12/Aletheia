@@ -2,8 +2,8 @@
 //
 //   node scripts/build-site.mjs
 //
-// Source lives in website/site: the hand-written homepage (index.html), css/, js/, assets/
-// and data/content.json. Every other page is generated here, so the nav, menus, footer,
+// Source lives in website/site: css/, js/, assets/ and data/content.json. Every page,
+// the homepage included, is generated here, so the nav, menus, footer,
 // cookie notice and all search metadata stay identical across the site. No dependencies.
 import fs from "node:fs";
 import path from "node:path";
@@ -83,56 +83,58 @@ const nav = (tone = "dark") => `<a class="skip" href="#top">Skip to content</a>
       <img class="logo logo--light" src="/assets/brand/logo-light.png" alt="" aria-hidden="true" width="826" height="160" />
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="/#work">Work</a>
+      <a href="/work">Work</a>
       <a href="/services">Services</a>
       <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">+</i></button>
+        <button type="button" aria-haspopup="true">Resources <i aria-hidden="true">▾</i></button>
         <div class="nav__menu"><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
       </div>
       <div class="nav__dd">
-        <button type="button" aria-haspopup="true">Company <i aria-hidden="true">+</i></button>
+        <button type="button" aria-haspopup="true">Company <i aria-hidden="true">▾</i></button>
         <div class="nav__menu"><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
       </div>
     </nav>
     <div class="nav__end">
-      <a class="nav__cta" href="/contact"><span>Start a project</span><i aria-hidden="true">↗</i></a>
+      <a class="nav__cta" href="/contact"><span>Talk to an engineer</span><b>Talk to us</b><i aria-hidden="true">→</i></a>
       <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </header>
 
   <div class="menu" aria-hidden="true">
-    <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
+    <div><h4>Studio</h4><a href="/work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
     <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
     <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
     <div class="menu__foot"><a href="mailto:${MAIL}">${MAIL}</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
   </div>`;
 
+const SERVICE_LINKS = [["mvp-development", "MVPs & prototypes"], ["ai-products", "AI products"], ["full-stack", "Web & business software"], ["cybersecurity", "Security audits"], ["data-ml", "Data & ML"], ["blockchain", "Blockchain & Web3"]];
+
 const footer = () => `<footer class="foot">
-        <div class="foot__cols">
-          <div><h4>Studio</h4><a href="/#work">Work</a><a href="/services">Services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
-          <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
-          <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
-          <div><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></div>
-          <div><h4>Elsewhere</h4>${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<p>Pune, India</p></div>
+        <div class="foot__top">
+          <div class="foot__brand"><img src="/assets/brand/logo-light.png" alt="${NAME}" width="826" height="160" loading="lazy" /><p>A design and engineering studio in Pune, India. AI products, software and security, built properly and handed over in full.</p></div>
+          <div class="foot__cols">
+            <div><h4>Services</h4>${SERVICE_LINKS.map(([s, n]) => `<a href="/services/${s}">${n}</a>`).join("")}</div>
+            <div><h4>Studio</h4><a href="/work">Work</a><a href="/services">All services</a><a href="/products">Products</a><a href="/industries">Industries</a></div>
+            <div><h4>Resources</h4><a href="/blog">Blog</a><a href="/case-studies">Case studies</a><a href="/talks">Technical talks</a></div>
+            <div><h4>Company</h4><a href="/about">About us</a><a href="/careers">Careers</a><a href="/contact">Contact</a></div>
+            <div><h4>Elsewhere</h4>${Object.entries(SOCIAL).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join("")}<a href="mailto:${MAIL}">Email us</a></div>
+          </div>
         </div>
-        <div class="foot__base"><span>© ${new Date().getFullYear()} ${NAME}</span><span>Design &amp; engineering, nothing hidden.</span></div>
-        <div class="foot__word" aria-hidden="true">Aletheia</div>
+        <div class="foot__base"><span>© ${new Date().getFullYear()} ${NAME} · Pune, India</span><span><a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a></span></div>
       </footer>`;
 
 const COOKIE = `<div class="cookie" role="dialog" aria-label="Cookies" hidden>
     <p>We use two analytics cookies to see which pages get read. Nothing else, no ads. <a href="/cookies">Details</a></p>
-    <div class="cookie__row"><button type="button" data-cookie="accept">That’s fine</button><button type="button" data-cookie="decline">No thanks</button></div>
+    <div class="cookie__row"><button type="button" data-cookie="decline">No thanks</button><button type="button" data-cookie="accept">Accept</button></div>
   </div>`;
 
-const start = (h = "Have a hard problem?<br /><em>Let’s build the answer.</em>") => `<section class="start" id="start" data-tone="light">
-      <div class="start__grid" aria-hidden="true"></div>
+const start = (h = "Have something to build? <em>Let’s talk it through.</em>") => `<section class="start" id="start">
       <div class="start__in">
-        <p class="eyebrow">[ Your turn ]</p>
+        <p class="eyebrow">Get started</p>
         <h2 class="start__h">${h}</h2>
-        <div class="start__row">
-          <a class="btn" href="/contact"><span>Start a project</span><i>↗</i></a>
-          <a class="start__mail" href="mailto:${MAIL}">${MAIL}</a>
-        </div>
+        <p class="start__p">Tell us what you’re building. You’ll hear back within one business day, and the first call is free, with the engineer who would build it.</p>
+        <ul class="trust trust--light">${TRUST}</ul>
+        <div class="start__row"><a class="btn btn--light" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="start__mail" href="mailto:${MAIL}">${MAIL}</a></div>
       </div>
       ${footer()}
     </section>`;
@@ -171,7 +173,7 @@ const faqLd = (items) => ld({
 /** Search results cut descriptions at about 160 characters; trim on a word so ours end cleanly. */
 const clip = (text, max = 158) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:.]$/, "")}…`);
 
-function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], article, noindex, inner = true }) {
+function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], article, noindex }) {
   const desc = clip(rawDesc);
   // results cut titles near 60 characters, so the studio name is left off when a title has no room for it
   const full = url === "/" || `${title} | ${NAME}`.length > 60 ? title : `${title} | ${NAME}`;
@@ -187,7 +189,7 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <meta name="author" content="${NAME}" />${VERIFY.google ? `
   <meta name="google-site-verification" content="${e(VERIFY.google)}" />` : ""}${VERIFY.bing ? `
   <meta name="msvalidate.01" content="${e(VERIFY.bing)}" />` : ""}
-  <meta name="theme-color" content="#f5f0e6" />
+  <meta name="theme-color" content="#081233" />
   <meta property="og:site_name" content="${NAME}" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="${type}" />
@@ -209,16 +211,15 @@ function head({ url, title, desc: rawDesc, type = "website", jsonLd = [], articl
   <link rel="icon" href="/assets/brand/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/brand/favicon.png" />
   <link rel="alternate" type="application/rss+xml" title="${NAME} blog" href="/blog/feed.xml" />
-  <link rel="preload" href="/assets/fonts/BricolageGrotesque-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/Fraunces-Italic-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="${asset("css/site.css")}" />${inner ? `
-  <link rel="stylesheet" href="${asset("css/pages.css")}" />` : ""}
+  <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="${asset("css/site.css")}" />
+  <link rel="stylesheet" href="${asset("css/pages.css")}" />
 ${jsonLd.map((j) => `  <script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>`;
 }
 
 const scripts = (names) => names.map((n) => `  <script src="${asset(n)}" defer></script>`).join("\n");
-const VENDOR = ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/vendor/SplitText.min.js"];
 
 /* ───────────────────────── addresses ─────────────────────────
    The host serves a page only at its trailing-slash address (/about/). Without the slash it falls
@@ -272,16 +273,16 @@ function write(url, html) {
   fs.writeFileSync(file, file.endsWith(".html") ? withSlashes(html) : html);
 }
 
-function page({ url, title, desc, body, tone = "dark", cls = "", type, jsonLd = [], article, trail, lastmod, fingerprint, priority = 0.7, noindex = false, cta }) {
+function page({ url, title, desc, body: raw, tone = "dark", cls = "", type, jsonLd = [], article, trail, lastmod, fingerprint, priority = 0.7, noindex = false, cta }) {
+  // labels were written as "[ Label ]" for the old design; the new one shows them plain
+  const body = raw.replace(/(class="eyebrow"[^>]*>)\[ ([\s\S]*?) \]/g, "$1$2");
   const all = [ld(ORG), ...(trail ? [crumbs(trail)] : []), ...jsonLd];
   const html = `<!doctype html>
 <html lang="en">
-${head({ url, title, desc, type, jsonLd: all, article, noindex })}
+${url === "/" ? head({ url, title, desc, type, jsonLd: all, article, noindex }).replace("<head>", `<head>\n  ${guard("/")}`) : head({ url, title, desc, type, jsonLd: all, article, noindex })}
 <body class="page ${cls}">
 
   ${nav(tone)}
-
-  <div class="progress" aria-hidden="true"><i></i></div>
 
   <main id="top">
 ${body}
@@ -291,7 +292,7 @@ ${body}
 
   ${COOKIE}
 
-${scripts([...VENDOR, "assets/vendor/lenis.min.js", "js/chrome.js", "js/page.js"])}
+${scripts(["js/chrome.js", "js/app.js", ...(url === "/" ? ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "js/hscroll.js"] : [])])}
 </body>
 </html>
 `;
@@ -301,10 +302,14 @@ ${scripts([...VENDOR, "assets/vendor/lenis.min.js", "js/chrome.js", "js/page.js"
   if (!noindex) pages.push({ url, lastmod: stamp(url, fingerprint || body, lastmod), priority, images: imagesIn(out) });
 }
 
-const hero = (eyebrow, h1, lede, cls = "", tone = "dark") => `    <section class="phero ${cls}" data-tone="${tone}">
-      <p class="eyebrow">[ ${eyebrow} ]</p>
-      <h1>${h1}</h1>
-      <p class="phero__lede">${lede}</p>
+const hero = (eyebrow, h1, lede, cls = "", tone = "", { img, cta } = {}) => `    <section class="phero${img ? " phero--photo" : ""}">
+      <div class="phero__txt">
+        <p class="eyebrow">${eyebrow}</p>
+        <h1>${h1}</h1>
+        <p class="phero__lede">${lede}</p>${cta ? `
+        <div class="phero__cta">${cta}</div>` : ""}
+      </div>${img ? `
+      <figure class="phero__media"><img src="/assets/people/${img}" alt="" /></figure>` : ""}
     </section>`;
 
 const field = (label, name, kind = "text", { required = false, full = false, extra = "" } = {}) => {
@@ -322,32 +327,306 @@ const faqBlock = (items) => `<div class="roles">${items.map((f) => `
       </div>`;
 
 /* ───────────────────────── home ───────────────────────── */
+/* Line icons, drawn on a 24px grid, for service cards. */
+const ICON = {
+  "mvp-development": '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1.5-4.5 5.5-8.5 13-9-.5 7.5-4.5 11.5-9 13z"/><circle cx="14.5" cy="9.5" r="1.6"/>',
+  "ai-products": '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  "full-stack": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  cybersecurity: '<path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  "data-ml": '<path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  blockchain: '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h3.5a2 2 0 0 1 2 2V13"/>',
+};
+const ico = (slug) => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[slug]}</svg></span>`;
+
+// The services, written for the visitor: their problem first, a real person in the scene, our shipped work as proof.
+// Scene photos are Unsplash (free licence), credited on the page; the people in them are not Aletheia clients.
+const SV = {
+  "mvp-development": {
+    c: "#1242fb", ct: "#e9eeff", short: "A working first version in weeks, on a codebase you can keep growing.",
+    think: "I have an idea. I need a first version real people can use.",
+    title: "Turn an idea into a product people can use.",
+    fit: ["You’re a founder with an idea and no tech team yet", "You need something live to show users or investors", "You don’t want to rebuild it all in six months"],
+    when: "First version in under 6 weeks",
+    photo: ["whiteboard.webp", "A small team planning a product at a whiteboard"],
+    shot: ["shot-curate.webp", "The Curate Crate", "Storefront, checkout and admin", "Live", "https://the-curate-crate.vercel.app"],
+  },
+  "ai-products": {
+    c: "#7c3aed", ct: "#f1eafe", short: "Assistants, agents and retrieval systems that work on your own data, with guardrails.",
+    think: "We want AI to do real work here, not just a chatbot demo.",
+    title: "AI that does real work inside your business.",
+    fit: ["Your team spends hours reading, sorting or answering the same things", "You tried a chatbot and it made things up", "You need it to run on your own data, safely"],
+    when: "Prototype to production in under 4 weeks",
+    photo: ["desk-focus.webp", "A person working through documents at her desk"],
+    shot: ["shot-nanda.webp", "NANDA Resolver", "Verified directory for AI agents", "Live demo", "https://nanda-resolver.onrender.com/"],
+  },
+  "full-stack": {
+    c: "#0d9488", ct: "#e3f6f4", short: "Customer apps, admin panels and internal tools that replace spreadsheets and chats.",
+    think: "Our business runs on spreadsheets, WhatsApp and memory.",
+    title: "Software that runs the business, not the other way round.",
+    fit: ["Orders, stock or bookings live in spreadsheets and chats", "You need a customer app, an admin panel, or both", "You want code your next developer can understand"],
+    when: "Web, mobile-ready, deployed and documented",
+    photo: ["shopkeeper.webp", "A shopkeeper at work in his store in Delhi"],
+    shot: ["shot-basera.webp", "Basera", "Student housing finder for Pune", "Concept"],
+  },
+  cybersecurity: {
+    c: "#dc2626", ct: "#fdecec", short: "Penetration tests and security reviews for web, API and cloud, with fixes you can act on.",
+    think: "We hold customer data. Could someone break in?",
+    title: "Find the holes before somebody else does.",
+    fit: ["You store customer, payment or health data", "A client or investor asked for a security audit", "You launched fast and never had it tested"],
+    when: "Led by a Certified Ethical Hacker",
+    photo: ["engineer.webp", "An engineer reviewing code on two screens"],
+    shot: ["shot-cyber.webp", "CyberSentinel", "Security dashboard, on sample data", "Demo", "https://cyber-sentinel-sable.vercel.app"],
+  },
+  "data-ml": {
+    c: "#d97706", ct: "#fef3e2", short: "Pipelines, dashboards and models that turn the data you already have into decisions.",
+    think: "We have years of data and no answers from it.",
+    title: "Turn the data you already have into decisions.",
+    fit: ["Reports take a person a week to put together", "You want forecasts, not just last month’s numbers", "Your data is scattered across tools that don’t talk"],
+    when: "Pipelines to models, running in production",
+    photo: ["analytics.webp", "Someone reading charts on a laptop"],
+    shot: ["pypi.webp", "Inscrape", "Open-source scraping SDK on PyPI", "On PyPI", "https://pypi.org/project/inscrape/"],
+  },
+  blockchain: {
+    c: "#4f46e5", ct: "#eceafe", short: "Smart contracts and shared ledgers for records several parties must be able to trust.",
+    think: "We need records nobody can quietly change.",
+    title: "Records that stay true, for everyone who relies on them.",
+    fit: ["Several parties share records and don’t fully trust each other", "Audits or regulators need a tamper-proof trail", "You need smart contracts that are tested, not hoped"],
+    when: "Contracts, apps and the audit trail",
+    photo: ["clinic-tablet.webp", "A clinician showing a scan on a tablet"],
+    shot: ["shot-hemo.webp", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric", "On GitHub", "https://github.com/gkganesh12/Hemolegder"],
+  },
+};
+const SV_ORDER = ["mvp-development", "ai-products", "full-stack", "cybersecurity", "data-ml", "blockchain"];
+const svCard = (s) => `<a class="card card--top" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">Learn more <i aria-hidden="true">→</i></span></a>`;
+const svCardImg = (s) => `<a class="card shot svc" href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}"><img src="/assets/work/${SV[s.slug].shot[0]}" alt="" loading="lazy" /><div>${ico(s.slug)}<h3>${e(s.name)}</h3><p>${e(SV[s.slug].short)}</p><span class="more">See how we do it <i aria-hidden="true">→</i></span></div></a>`;
+const tagFor = (label) => (/^live/i.test(label) ? "tag tag--green" : /concept|demo|build/i.test(label) ? "tag tag--warm" : "tag");
+
+const TRUST = ["Reply within one business day", "Fixed quote in writing before work starts", "You own the code and every account"].map((t) => `<li>${t}</li>`).join("");
+
+const QUOTE = (() => {
+  const c = DATA.cases.find((x) => x.slug === "rd-fitness-platform");
+  if (!c?.testimonial) return "";
+  const t = c.testimonial;
+  return `<section class="sec sec--soft">
+      <div class="wrap quote">
+        <figure class="quote__card">
+          <blockquote>“${e(t.quote)}”</blockquote>
+          <figcaption><b>${e(t.author)}</b><span>${e(t.role)}</span></figcaption>
+        </figure>
+        <div class="quote__facts">
+          <p class="eyebrow">Client result</p>
+          ${c.results.slice(0, 2).map((r) => `<div><b>${e(r.value)}</b><span>${e(r.label)}</span></div>`).join("")}
+          <a class="more" href="/case-studies/${c.slug}">Read the RD Fitness case study <i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    </section>`;
+})();
+
+const PLANS = [
+  ["First call", "Free · 30 minutes", "Tell us the problem. We’ll say honestly whether we’re the right fit, what we’d build first and roughly how long it takes.", ["No preparation needed", "A straight answer, even if it’s “don’t build this yet”"], "Book the first call"],
+  ["Fixed-scope build", "Quoted in writing", "MVPs, AI tools, websites and internal software. One agreed price for one agreed scope, with a working demo every week.", ["Typically 3 to 8 weeks", "Code, docs and logins handed over at launch"], "Get a quote", true],
+  ["Ongoing partner", "Monthly", "Once you’re live: new features, security reviews and support, from the same engineer who built it.", ["No lock-in, stop any month", "Same person who knows your code"], "Ask about support"],
+];
+const plansBlock = (h = "Ways to work together.", em = "No surprises on price.") => `<section class="sec" id="engage">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">Pricing and engagement</p><h2>${h} <em>${em}</em></h2><p>Every project is quoted after a first conversation, because a booking app and an AI assistant don’t cost the same. You’ll always know the number before any work starts.</p></div>
+        <div class="plans">${PLANS.map(([t, m, d, pts, cta, pop]) => `<article class="card plan${pop ? " plan--pop" : ""}"><h3>${t}</h3><p class="plan__meta">${m}</p><p>${d}</p><ul class="checks">${pts.map((x) => `<li>${e(x)}</li>`).join("")}</ul><a class="btn${pop ? "" : " btn--ghost"}" href="/contact"><span>${cta}</span><i aria-hidden="true">→</i></a></article>`).join("")}</div>
+      </div>
+    </section>`;
+
+const founderCard = (f) => `<section class="sec sec--soft">
+      <div class="wrap founder">
+        <figure class="founder__pic"><img src="/assets/about/ganesh.webp" alt="${e(f.name)}, ${e(f.role)} of ${NAME}" loading="lazy" /></figure>
+        <div class="founder__txt">
+          <p class="eyebrow">Who you’ll work with</p>
+          <h2>You talk to the person <em>who builds it.</em></h2>
+          <p>No account managers and no hand-offs. ${e(f.name)} is a full-stack engineer and Certified Ethical Hacker who has shipped products to PyPI, npm and production. He’s on every call, from the first sketch to launch day.</p>
+          <ul class="checks">
+            <li>Production-grade code that you own, in your own repository</li>
+            <li>Security reviewed before launch, not after an incident</li>
+            <li>AI grounded in your data, with guardrails and logs</li>
+            <li>Documentation and handover, so any developer can carry it on</li>
+          </ul>
+          <div class="founder__cta"><a class="btn" href="/contact"><span>Talk to ${e(f.name.split(" ")[0])}</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="https://www.linkedin.com/in/ganeshkhetawat/" target="_blank" rel="noopener"><span>LinkedIn</span><i aria-hidden="true">↗</i></a></div>
+        </div>
+      </div>
+    </section>`;
+
+const STEPS = [
+  ["A real conversation", "You explain the problem in your own words. We ask the awkward questions early, so nothing surprises you later."],
+  ["A plan in writing", "What we’ll build, what we won’t, how long it takes and what it costs, agreed before any work starts."],
+  ["Something to click, every week", "Short build cycles with working demos, so you can steer while change is still cheap."],
+  ["Live, then yours", "Deployed for real users. Code, documentation and logins handed over, in your own accounts."],
+];
+const stepsBlock = () => `<ol class="how__steps how__steps--4">${STEPS.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>`;
+
+/* every project shown on /work: [slug, name, what it does, service, status, link, link label, shot, stack] */
+const PROJECTS = [
+  ["curate", "The Curate Crate", "Storefront, checkout and admin for a gifting brand, on desktop and phone.", "full-stack", "Live", "https://the-curate-crate.vercel.app", "Open the store", "shot-curate.webp", ""],
+  ["altitude", "Altitude", "Club platform for ALTA School of Technology: events with free QR passes and door check-in, team sign-ups, leaderboards, learning tracks and an admin dashboard.", "full-stack", "Live", "https://altitude-gules.vercel.app", "Open the site", "shot-altitude.webp", "Next.js · Postgres · Clerk"],
+  ["insider", "Insider", "A real-time AI copilot for sales calls: a Mac overlay that listens to the call and suggests answers while you talk.", "ai-products", "Early access", "https://github.com/gkganesh12/insider-releases/releases/latest", "Download for Mac", "shot-insider.webp", "Electron · Deepgram · Claude"],
+  ["nanda", "NANDA Resolver", "Verified directory that resolves an AI agent’s handle to a cryptographically signed endpoint and capability list.", "ai-products", "Live demo", "https://nanda-resolver.onrender.com/", "Open the demo", "shot-nanda.webp", "Python · signed records"],
+  ["citeguard", "CiteGuard", "Checks AI-written legal documents for invented case citations and quotes, with deterministic checks against authoritative sources and a tamper-evident audit trail.", "ai-products", "Open source", "https://github.com/gkganesh12/CiteGuard", "View the code", "shot-citeguard.webp", "Python · 5 evaluators"],
+  ["signet", "Signet", "Free scanner for the EU Cyber Resilience Act: paste a GitHub link and see whether the law applies and which components to fix first.", "cybersecurity", "In build", "", "", "shot-signet.webp", "TypeScript"],
+  ["cyber", "CyberSentinel", "Security operations dashboard for small businesses, shown on sample data.", "cybersecurity", "Demo", "https://cyber-sentinel-sable.vercel.app", "Open the demo", "shot-cyber.webp", "TypeScript · React"],
+  ["xray", "X-Ray", "Shows why a multi-step AI or ranking system made each decision, not only what it did, so teams can debug it.", "data-ml", "Open source", "https://github.com/gkganesh12/X-Ray-Decision-Transparency-System", "View the code", "shot-xray.webp", "TypeScript"],
+  ["synth", "Synthetic Data Generator", "Creates realistic but private synthetic tables with differential privacy, for teams that can’t share real health or finance records.", "data-ml", "Live demo", "https://synthetic-data-generator-gk.streamlit.app/", "Open the demo", "shot-synth.webp", "Python · CTGAN · Opacus"],
+  ["oxide", "Oxide OS", "Agent-native microkernel written in Rust, with its own website.", "ai-products", "Live", "https://oxideos.systems", "Open the site", "shot-oxide.webp", "Rust"],
+  ["hemo", "HemoLedger", "Blood-bank traceability on Hyperledger Fabric, with portals for donors, banks and hospitals.", "blockchain", "Open source", "https://github.com/gkganesh12/Hemolegder", "View the code", "shot-hemo.webp", "Hyperledger Fabric"],
+  ["nirvana", "Nirvana", "A layer on top of existing monitoring tools that cuts alert noise and makes sure critical alerts aren’t missed.", "full-stack", "Open source", "https://github.com/gkganesh12/Nirvana", "View the code", "shot-nirvana.webp", "TypeScript"],
+  ["inscrape", "Inscrape", "Python SDK for structured web data, published on PyPI.", "data-ml", "On PyPI", "https://pypi.org/project/inscrape/", "View on PyPI", "shot-inscrape.webp", "Python"],
+  ["codecraft", "CodeCraft CLI", "AI coding assistant for the terminal that follows a project’s own rules, published on npm.", "ai-products", "On npm", "https://www.npmjs.com/package/@gkganesh12/codecraft-cli", "View on npm", "shot-codecraft.webp", "TypeScript · Claude"],
+  ["gkstack", "GK-Stack", "An installable method for AI-assisted development with guardrails. Trialled on the Hono repo’s 4,579-test suite: 17 of 18 acceptance checks passed.", "ai-products", "Homebrew", "https://github.com/gkganesh12/gk-stack", "View the code", "shot-gkstack.webp", "Python · Homebrew"],
+  ["vibe", "Vibe Context", "VS Code and Cursor extension that records why code was written, so people and AI assistants keep the context.", "ai-products", "Open source", "https://github.com/gkganesh12/Gk-s-Vibe-context", "View the code", "shot-vibe.webp", "TypeScript · VS Code API"],
+  ["manimaala", "ManiMaala", "Jewellery e-commerce store with accounts, cart, wishlist, orders and an admin side.", "full-stack", "Open source", "https://github.com/gkganesh12/ManiMaala-E-Com-Store", "View the code", "shot-manimaala.webp", "Next.js · NextAuth"],
+  ["health", "Health portal", "Health management app with sign-in, health resources and an enquiry system.", "full-stack", "Live", "https://healthcare-iota-red.vercel.app", "Open the site", "shot-health.webp", "React · Node · MySQL"],
+  ["cook", "Cook", "Proof-of-work cards for builders and a monthly city leaderboard ranked on verifiable shipped work.", "full-stack", "In build", "", "", "shot-cook.webp", "Next.js · Postgres"],
+  ["basera", "Basera", "Student-housing finder for Pune, designed for phone first.", "full-stack", "Concept", "", "", "shot-basera.webp", "Astro"],
+];
+// real commits from github.com/gkganesh12/gk-stack, newest first, as shown in the homepage hero (copied from git log, not written for the page)
+const HERO_COMMITS = [
+  ["96932dc", "docs: add Homebrew install route (gkganesh12/tap/gk-stack)"],
+  ["f04dc9e", "feat: publish-ready npm package with gk-stack installer CLI"],
+  ["f399ce5", "docs: README v2 — seven-layer table, pick-your-path nav, full v1.2 map"],
+  ["91f8294", "chore: add MIT LICENSE"],
+];
+// projects someone can open today: live, in demo, early access or published as open source
+const SHIPPED = PROJECTS.filter((p) => !["In build", "Concept"].includes(p[4])).length;
+const projCard = ([slug, n, d, sv, st, url, lbl, shot, stack]) => {
+  const c = SV[sv] || {};
+  const top = shot
+    ? `<img src="/assets/work/${shot}" alt="${e(n)}: ${e(d)}" loading="lazy" />`
+    : `<div class="proj__plate" style="--c:${c.c};--ct:${c.ct}">${ico(sv)}<b>${e(n)}</b></div>`;
+  const body = `<div><h3>${e(n)}<span class="${tagFor(st)}">${e(st)}</span></h3><p>${e(d)}</p>${stack ? `<small>${e(stack)}</small>` : ""}${url ? `<span class="more">${e(lbl)} <i aria-hidden="true">↗</i></span>` : ""}</div>`;
+  return url
+    ? `<a class="card shot proj" href="${url}" target="_blank" rel="noopener" data-cat="${sv}">${top}${body}</a>`
+    : `<div class="card shot proj" data-cat="${sv}">${top}${body}</div>`;
+};
+
+function buildWork() {
+  const used = [...new Set(PROJECTS.map((p) => p[3]))];
+  const label = Object.fromEntries(SERVICE_LINKS);
+  page({
+    url: "/work", title: "Our Work: Products, Platforms and Tools We’ve Shipped",
+    desc: `${PROJECTS.length} projects built by Aletheia AI: live sites, AI tools, open-source packages on PyPI, npm and Homebrew, and security and data systems, with links you can open.`,
+    body: `${hero("Our work", "Things we’ve built. <em>Open them and look.</em>", `${PROJECTS.length} projects, from live platforms to published packages. Every link goes to the real thing: a running site, a download, or the code itself.`)}
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="filters"><button type="button" class="is-on" data-filter="*">All</button>${used.map((s) => `<button type="button" data-filter="${s}">${e(label[s] || s)}</button>`).join("")}</div>
+        <div class="work">${PROJECTS.map(projCard).join("")}</div>
+        <p class="nudge">Labels are literal: <b>Live</b> means people use it today, <b>Demo</b> runs on sample data, <b>In build</b> and <b>Concept</b> are not launched yet.</p>
+      </div>
+    </section>`,
+    trail: [["Work", "/work"]], priority: 0.9,
+    jsonLd: [ld({ "@type": "ItemList", name: "Projects", itemListElement: PROJECTS.map(([, n, d, , , u], i) => ({ "@type": "ListItem", position: i + 1, name: n, description: d, ...(u ? { url: u } : {}) })) })],
+  });
+}
+
+/* ───────────────────────── home ───────────────────────── */
 function buildHome() {
-  let html = fs.readFileSync(path.join(SRC, "index.html"), "utf8");
-  const lastmod = stamp("/", html);
-  const swap = (re, to) => {
-    if (!re.test(html)) throw new Error(`home: pattern not found: ${re}`);
-    html = html.replace(re, to);
-  };
-  const title = "Aletheia AI | AI & Software Development Studio in Pune, India";
-  const desc = "Aletheia AI is a design and engineering studio in Pune, India. We build AI products, MVPs, websites and software, and run security audits, for teams anywhere.";
-  const jsonLd = [
-    ld(ORG),
-    ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: NAME, description: desc, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" }),
-    ld({
-      "@type": "ItemList", name: "Services",
-      itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })),
-    }),
+  const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
+  const P = (k) => PROJECTS.find((p) => p[0] === k);
+  // hero collage: our product in the middle, people we build for beside it, more products at the edges
+  const shotOf = (k) => `/assets/work/${P(k)[7]}`;
+  const stage = [
+    [shotOf("curate"), 4, ""], [shotOf("insider"), 5, ""],
+    ["/assets/people/home-office.webp", 1, "Founders"], ["/assets/people/tablet-kolkata.webp", 2, "Growing teams"],
+    [shotOf("altitude"), 3, ""],
   ];
-  swap(/<head>[\s\S]*?<\/head>/, head({ url: "/", title, desc, jsonLd, inner: false }).replace("<head>", `<head>\n  ${guard("/")}`));
-  swap(/<header class="nav"[\s\S]*?<\/header>(\s*<div class="menu"[\s\S]*?\n {2}<\/div>)?/, nav());
-  swap(/<footer class="foot">[\s\S]*?<\/footer>/, footer());
-  swap(/<div class="cookie"[\s\S]*?\n {2}<\/div>/, COOKIE);
-  swap(/( *<script src="[^"]+"><\/script>\n)+/, `${scripts([...VENDOR, "assets/vendor/DrawSVGPlugin.min.js", "assets/vendor/lenis.min.js", "js/chrome.js", "js/main.js"])}\n`);
-  html = html.replace(/(src|poster|data-img)="assets\//g, '$1="/assets/');
-  const out = sizeImages(html, { lazyAfter: '<section class="work"' });
-  write("/", out);
-  pages.push({ url: "/", lastmod, priority: 1, images: imagesIn(out) });
+  const reel = ["altitude", "curate", "insider", "nanda", "citeguard", "synth", "cyber", "gkstack", "manimaala", "oxide"].map(P);
+  const founder = DATA.team[0];
+  const rd = DATA.cases.find((c) => c.slug === "rd-fitness-platform");
+  const tile = ([, n, d, , st, u, , shot], cls = "") => {
+    const inner = `<img src="/assets/work/${shot}" alt="${e(n)}: ${e(d)}" loading="lazy" /><div class="tile__cap"><h3>${e(n)}<span class="${tagFor(st)}">${e(st)}</span></h3><p>${e(d)}</p></div>`;
+    return u ? `<a class="tile ${cls}" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="tile ${cls}">${inner}</div>`;
+  };
+  const body = `    <section class="ph">
+      <div class="ph__top">
+        <div class="ph__txt">
+          <h1>Your idea, built and live <em>in weeks, not quarters.</em></h1>
+          <p class="ph__lede">We design and build MVPs, AI tools and business software for founders and growing teams, then hand over the code, the logins and the documentation. You work with ${e(founder.name.split(" ")[0])}, the engineer who builds it.</p>
+          <div class="ph__cta"><a class="btn" href="/contact"><span>Talk to ${e(founder.name.split(" ")[0])}</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#work"><span>See what we’ve shipped</span></a></div>
+          <ul class="trust trust--dark">${TRUST}</ul>
+        </div>
+        <figure class="ph__me">
+          <img src="/assets/about/ganesh.webp" alt="${e(founder.name)}, founder of ${NAME}" width="837" height="1077" fetchpriority="high" />
+          <figcaption><b>${e(founder.name)}</b><span>Founder and engineer</span></figcaption>
+          <a class="ph__log" href="https://github.com/gkganesh12/gk-stack/commits/main" target="_blank" rel="noopener">
+            <span class="ph__logh">gk-stack, main branch <i>4 Jul 2026</i></span>
+            <ol>${HERO_COMMITS.map(([h, m]) => `<li><code>${h}</code><span>${e(m)}</span></li>`).join("")}</ol>
+            <span class="ph__logf">Real commits from our open-source toolkit, now on npm and Homebrew <i aria-hidden="true">↗</i></span>
+          </a>
+        </figure>
+      </div>
+      <div class="ph__stage" aria-hidden="true">${stage.map(([src, i, cap]) => cap ? `<figure class="ph__shot ph__shot--${i} ph__photo"><img src="${src}" alt="" /><figcaption>${cap}</figcaption></figure>` : `<img class="ph__shot ph__shot--${i}" src="${src}" alt="" />`).join("")}</div>
+    </section>
+
+    <section class="facts">
+      <div class="wrap facts__row">
+        <div><b data-count="${SHIPPED}">${SHIPPED}</b><span>projects out in the world: live, in demo or open source</span></div>
+        <div><b data-count="4" data-pre="&lt; " data-post=" weeks">&lt; 4 weeks</b><span>RD Fitness, design to production</span></div>
+        <div><b>3 registries</b><span>packages on PyPI, npm and Homebrew</span></div>
+        <div><b>1 day</b><span>reply to every enquiry</span></div>
+      </div>
+    </section>
+
+    <section class="hs" id="work">
+      <div class="hs__pin">
+        <div class="hs__head">
+          <div><p class="eyebrow">Selected work</p><h2>Real products, <em>out in the world.</em></h2></div>
+          <div class="hs__meta"><span class="hs__count"><b data-hs-n>01</b> / ${String(reel.length).padStart(2, "0")}</span><a class="more" href="/work">See all ${PROJECTS.length} projects <i aria-hidden="true">→</i></a></div>
+        </div>
+        <div class="hs__view">
+          <div class="hs__track">${reel.map((p, i) => tile(p, `hs__card${i === 0 ? " hs__card--wide" : ""}`)).join("")}<a class="hs__end" href="/work"><span>${PROJECTS.length}</span><b>See every project</b><i aria-hidden="true">→</i></a></div>
+        </div>
+        <div class="hs__bar" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <section class="sec sec--soft">
+      <div class="wrap svwrap">
+        <div class="head" style="margin:0"><p class="eyebrow">What we build</p><h2>Six ways we help. <em>One team that ships.</em></h2><p>From a first prototype to the system your business runs on, designed, built, secured and handed over by the same people.</p><a class="btn btn--ink" href="/services"><span>All services</span><i aria-hidden="true">→</i></a></div>
+        <ul class="svlist">${list.map((s) => `<li><a href="/services/${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}">${ico(s.slug)}<span><b>${e(s.name)}</b><small>${e(SV[s.slug].short)}</small></span><i aria-hidden="true">→</i></a></li>`).join("")}</ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        ${rd?.testimonial ? `<figure class="bigq">
+          <blockquote>“${e(rd.testimonial.quote)}”</blockquote>
+          <figcaption><b>${e(rd.testimonial.author)}</b> · ${e(rd.testimonial.role)} · <a href="/case-studies/${rd.slug}">Read the case study →</a></figcaption>
+        </figure>` : ""}
+        <div class="how">
+          <div class="how__who">
+            <img src="/assets/about/ganesh.webp" alt="${e(founder.name)}" loading="lazy" />
+            <p class="eyebrow">Who you’ll work with</p>
+            <h2>You talk to the person <em>who builds it.</em></h2>
+            <p>${e(founder.name)} is a full-stack engineer and Certified Ethical Hacker. No account managers, no hand-offs: he’s on every call, from the first sketch to launch day.</p>
+            <a class="more" href="/about">About ${e(founder.name.split(" ")[0])} <i aria-hidden="true">→</i></a>
+          </div>
+          <ol class="how__steps">${STEPS.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+        </div>
+      </div>
+    </section>
+
+    ${plansBlock()}
+
+    <section class="sheet">
+      <p class="eyebrow">Questions</p>
+      <h2 class="big">What people ask us first.</h2>
+      ${faqBlock(DATA.faq.home.slice(0, 6))}
+    </section>`;
+  page({
+    url: "/", title: "Aletheia AI | AI & Software Development Studio in Pune, India",
+    desc: "Aletheia AI is a design and engineering studio in Pune, India. We build AI products, MVPs, websites and software, and run security audits, for teams anywhere.",
+    body, priority: 1,
+    jsonLd: [
+      ld({ "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: NAME, publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" }),
+      ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
+      faqLd(DATA.faq.home.slice(0, 6)),
+    ],
+  });
 }
 
 /* ───────────────────────── about ───────────────────────── */
@@ -451,7 +730,7 @@ function buildCareers() {
 /* ───────────────────────── contact ───────────────────────── */
 function buildContact() {
   const options = ["AI Product Engineering", "MVP & Rapid Prototyping", "Full-Stack Development", "Cybersecurity & Auditing", "Blockchain & Web3", "Data Engineering & ML", "Other"];
-  const body = `${hero("Contact", "Tell us what you’re <em>building.</em>", "Drop us a message and we’ll get back to you within 24 hours.", "phero--short")}
+  const body = `${hero("Contact", "Tell us what you’re <em>building.</em>", "Drop us a message and we’ll get back to you within one business day.", "phero--short")}
 
     <section class="sheet sheet--night" data-tone="light">
       <div class="contact">
@@ -471,7 +750,7 @@ function buildContact() {
             <h2>What happens next</h2>
             <ol>
               <li><b>You send the brief.</b><span>Even a rough idea is enough to start.</span></li>
-              <li><b>We reply within 24 hours.</b><span>On business days. Urgent? Email us directly.</span></li>
+              <li><b>We reply within one business day.</b><span>Urgent? Email us directly.</span></li>
               <li><b>We set up a call.</b><span>And help you shape the scope from there.</span></li>
             </ol>
           </div>
@@ -491,7 +770,7 @@ function buildContact() {
     </section>`;
   page({
     url: "/contact", title: "Contact: start a project",
-    desc: "Tell Aletheia AI what you’re building. AI products, MVPs, websites, software, security or data: we reply within 24 hours.",
+    desc: "Tell Aletheia AI what you’re building. AI products, MVPs, websites, software, security or data: we reply within one business day.",
     body, trail: [["Contact", "/contact"]], priority: 0.8,
     jsonLd: [ld({ "@type": "ContactPage", url: `${SITE}/contact`, name: `Contact ${NAME}`, mainEntity: { "@id": `${SITE}/#organization` } }), faqLd(DATA.faq.contact)],
   });
@@ -619,29 +898,64 @@ ${section(c, i, { heading: "h2" }).replace(`<h2>${e(c.title)}</h2>`, `<h2>${e(c.
 
 /* ───────────────────────── services ───────────────────────── */
 function buildServices() {
-  const rows = DATA.services.map((s, i) => `
-        <a class="post svc" href="/services/${s.slug}">
-          <span class="post__meta">0${i + 1}<b>${e(s.overline)}</b></span>
-          <h2>${e(s.name)}</h2>
-          <p>${e(s.description)}</p>
-          <span class="post__read">Details <i aria-hidden="true">→</i></span>
-        </a>`).join("");
+  const list = SV_ORDER.map((slug) => DATA.services.find((s) => s.slug === slug)).filter(Boolean);
+  const founder = DATA.team[0];
+
+  const rows = list.map((s, i) => {
+    const v = SV[s.slug];
+    const [shot, sName, sWhat, sTag, sUrl] = v.shot;
+    const tag = `<span class="${tagFor(sTag)}">${e(sTag)}</span>`;
+    return `
+        <article class="svrow${i % 2 ? " svrow--flip" : ""}" id="${s.slug}">
+          <div class="svrow__media">
+            <figure class="svrow__photo"><img src="/assets/people/${v.photo[0]}" alt="${e(v.photo[1])}" /></figure>
+            <figure class="svrow__shot"><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><figcaption><span><b>${e(sName)}</b> · ${e(sWhat)}</span>${sUrl ? `<a href="${sUrl}" target="_blank" rel="noopener">${tag}</a>` : tag}</figcaption></figure>
+          </div>
+          <div class="svrow__txt" style="--c:${v.c};--ct:${v.ct}">
+            ${ico(s.slug)}
+            <p class="eyebrow">${e(s.name)}</p>
+            <h2>${e(v.title)}</h2>
+            <p>${e(v.short)}</p>
+            <div><h3>Right for you if</h3><ul class="checks">${lis(v.fit)}</ul></div>
+            <div class="svrow__meta"><a class="btn btn--ink" href="/services/${s.slug}"><span>How it works</span><i aria-hidden="true">→</i></a><span class="svrow__when">${e(v.when)}</span></div>
+          </div>
+        </article>`;
+  }).join("");
+
   page({
     url: "/services", title: "AI, Software, Security & Data Services",
-    desc: "Six things Aletheia AI builds: AI products, MVPs and prototypes, full-stack software, cybersecurity audits, data and ML systems, and Web3. All shipped to production.",
-    body: `${hero("Services", "Six things we build, <em>and build properly.</em>", "From a first prototype to a system that runs your business. Pick the one that sounds like your problem.", "phero--cobalt", "light")}
+    desc: "What Aletheia AI builds, explained by the problem it solves: first products for founders, AI that does real work, business software, security audits, data and ML, and tamper-proof records.",
+    body: `${hero("Services", "You run the business. <em>We build what it runs on.</em>", "Founders, clinics, shops and growing teams come to us with a problem, not a spec. We turn it into software that works, and you talk to the people who build it the whole way through.", "", "", { img: "tablet-kolkata.webp", cta: `<a class="btn" href="#fit"><span>Find what fits you</span><i aria-hidden="true">↓</i></a><a class="btn btn--ghost" href="/contact"><span>Talk to us</span></a>` })}
 
-    <section class="sheet sheet--paper2" data-tone="dark">
-      <div class="posts">${rows}
+    <section class="sec sec--soft" id="fit">
+      <div class="wrap">
+        <div class="head head--c"><p class="eyebrow">Sounds like you?</p><h2>Start with what’s bothering you.</h2><p>Pick the sentence closest to your situation and we’ll show you how we’d help.</p></div>
+        <div class="grid3">${list.map((s) => `<a class="card card--top pick" href="#${s.slug}" style="--c:${SV[s.slug].c};--ct:${SV[s.slug].ct}"><q>${e(SV[s.slug].think)}</q><span class="more">${e(s.name)} <i aria-hidden="true">↓</i></span></a>`).join("")}</div>
       </div>
     </section>
 
-    <section class="sheet" data-tone="dark">
-      <p class="eyebrow">[ Good to know ]</p>
-      <h2 class="big">Questions we get <em>most.</em></h2>
+    <section class="sec">
+      <div class="wrap">${rows}
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Working with us</p><h2>No black box. <em>You see it every week.</em></h2></div>
+        ${stepsBlock()}
+      </div>
+    </section>
+
+    ${plansBlock("How working with us is priced.", "Agreed before we start.")}
+
+    ${founderCard(founder)}
+
+    <section class="sheet">
+      <p class="eyebrow">Questions</p>
+      <h2 class="big">Questions we get most.</h2>
       ${faqBlock(DATA.faq.home)}
     </section>`,
-    tone: "light", trail: [["Services", "/services"]], priority: 0.9,
+    trail: [["Services", "/services"]], priority: 0.9,
     jsonLd: [
       ld({ "@type": "ItemList", name: "Services", itemListElement: DATA.services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })) }),
       faqLd(DATA.faq.home),
@@ -659,38 +973,66 @@ function buildServices() {
   };
   const posts = [...DATA.blog].sort((a, b) => b.date.localeCompare(a.date));
 
-  DATA.services.forEach((s) => {
-    const others = DATA.services.filter((o) => o.slug !== s.slug);
+  list.forEach((s) => {
+    const v = SV[s.slug];
+    const others = list.filter((o) => o.slug !== s.slug);
     const cases = DATA.cases.filter((c) => c.service === s.name);
     const reads = posts.filter((p) => SERVICE_FOR[p.category]?.[0] === s.slug).slice(0, 3);
+    const [shot, sName, sWhat, sTag, sUrl] = v.shot;
     page({
       url: `/services/${s.slug}`, title: seo[s.slug]?.[0] || `${s.name}: ${s.headline}`,
       desc: seo[s.slug]?.[1] || s.description,
-      body: `${hero(e(s.name), e(s.headline), e(s.description), "phero--cobalt", "light")}
+      body: `${hero(e(s.name), e(v.title), e(s.description), "", "", { img: v.photo[0], cta: `<a class="btn" href="/contact"><span>Talk to an engineer</span><i aria-hidden="true">→</i></a><a class="btn btn--ghost" href="#how"><span>How it works</span></a>` })}
 
-    <section class="sheet" data-tone="dark">
-      <h2 class="eyebrow">[ What’s included ]</h2>
+    <section class="sec">
+      <div class="wrap split">
+        <div class="head" style="margin:0">
+          <p class="eyebrow">Is this you?</p>
+          <h2>Right for you if…</h2>
+          <ul class="checks">${lis(v.fit)}</ul>
+          <p class="svrow__when">${e(v.when)}</p>
+        </div>
+        <a class="card proof" href="${sUrl || "/work"}"${sUrl ? ' target="_blank" rel="noopener"' : ""}><img src="/assets/work/${shot}" alt="${e(sName)}: ${e(sWhat)}" /><div><span class="${tagFor(sTag)}">${e(sTag)}</span><h3>${e(sName)}</h3><p>${e(sWhat)}. Built by our team.</p><span class="more">${sUrl ? "Open it" : "See more work"} <i aria-hidden="true">→</i></span></div></a>
+      </div>
+    </section>
+
+${s.slug === "mvp-development" ? QUOTE.replace("sec sec--soft", "sec") : ""}
+    <section class="sheet sheet--paper2">
+      <p class="eyebrow">What you get</p>
+      <h2 class="big">Everything it takes to run it for real.</h2>
       <div class="values values--auto">${s.features.map((f, i) => `<article class="value"><span>0${i + 1}</span><h3>${e(f.title)}</h3><p>${e(f.description)}</p></article>`).join("")}</div>
     </section>
 
-    <section class="sheet sheet--paper2 case" data-tone="dark">
-      <h2 class="eyebrow">[ How it goes ]</h2>
+    <section class="sheet case" id="how">
+      <p class="eyebrow">How it goes</p>
+      <h2 class="big">From first call to <em>live and handed over.</em></h2>
       <ol class="case__phases">${s.process.map((p) => `<li><b>${e(p.title)}</b><span>${e(p.description)}</span></li>`).join("")}</ol>
       <div class="case__results">${s.stats.map((r) => `<div><b>${e((r.prefix || "") + r.value + (r.suffix || ""))}</b><span>${e(r.label)}</span></div>`).join("")}</div>
       <div class="chips">${s.technologies.map((t) => `<span>${e(t)}</span>`).join("")}</div>
     </section>
-
 ${cases.length || reads.length ? `
-    <section class="sheet" data-tone="dark">
+    <section class="sheet sheet--paper2">
       <nav class="related" aria-label="Related case studies and writing"><h2>Proof and further reading</h2>${cases.map((c) => `<a href="/case-studies/${c.slug}">Case study: ${e(c.title)}</a>`).join("")}${reads.map((r) => `<a href="/blog/${r.slug}">${e(r.title)}</a>`).join("")}</nav>
     </section>
 ` : ""}
-    <section class="sheet sheet--night" data-tone="light">
-      <p class="eyebrow">[ Also from the studio ]</p>
-      <ol class="topics">${others.map((o, i) => `<li><span>0${i + 1}</span><h3><a href="/services/${o.slug}">${e(o.name)}</a></h3><b>Service</b></li>`).join("")}</ol>
-      <div class="links"><a href="/case-studies">See the case studies →</a><a href="/contact">Talk to us →</a></div>
+${(() => { const more = PROJECTS.filter((p) => p[3] === s.slug && p[7] !== shot).slice(0, 3); return more.length ? `
+    <section class="sec sec--soft">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">More of our work</p><h2>Built by us in this area.</h2></div>
+        <div class="work">${more.map(projCard).join("")}</div>
+        <div class="work__more"><a class="btn btn--ghost" href="/work"><span>See all our work</span><i aria-hidden="true">→</i></a></div>
+      </div>
+    </section>
+` : ""; })()}
+    ${plansBlock("How this is priced.", "Agreed before we start.")}
+
+    <section class="sec sec--soft">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Also from the studio</p><h2>Other ways we can help.</h2></div>
+        <div class="grid3">${others.map(svCard).join("")}</div>
+      </div>
     </section>`,
-      tone: "light", trail: [["Services", "/services"], [s.name, `/services/${s.slug}`]], priority: 0.8,
+      trail: [["Services", "/services"], [s.name, `/services/${s.slug}`]], priority: 0.8,
       jsonLd: [ld({
         "@type": "Service", name: s.name, serviceType: s.name, description: s.description, url: `${SITE}/services/${s.slug}`,
         provider: { "@id": `${SITE}/#organization` }, areaServed: "Worldwide",
@@ -871,7 +1213,7 @@ function buildLegal() {
     body: `${hero("404", "Nothing here. <em>Nothing hidden, either.</em>", "That page doesn’t exist, or it moved. Try one of these instead.", "phero--night", "light")}
 
     <section class="sheet" data-tone="dark">
-      <div class="links"><a href="/">Home →</a><a href="/#work">Work →</a><a href="/services">Services →</a><a href="/blog">Blog →</a><a href="/contact">Contact →</a></div>
+      <div class="links"><a href="/">Home →</a><a href="/work">Work →</a><a href="/services">Services →</a><a href="/blog">Blog →</a><a href="/contact">Contact →</a></div>
     </section>`,
     tone: "light",
   });
@@ -1044,6 +1386,7 @@ export function build() {
     });
   }
   buildHome();
+  buildWork();
   buildAbout();
   buildServices();
   buildProducts();

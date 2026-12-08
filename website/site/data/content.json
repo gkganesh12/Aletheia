@@ -582,7 +582,7 @@
    "name": "AI Product Engineering",
    "overline": "Build Intelligence",
    "headline": "AI Products Built for the Real World",
-   "description": "We design and build AI-powered products from the ground up — LLM applications, multi-agent systems, RAG pipelines, computer vision and NLP. Not proof-of-concepts that look good in demos. Production systems that handle real users, real data and real edge cases. Our own products (Inscrape, Nirvana, SwarmScope) are the proof.",
+   "description": "We design and build AI-powered products from the ground up — LLM applications, multi-agent systems, RAG pipelines, computer vision and NLP. Not proof-of-concepts that look good in demos. Production systems that handle real users, real data and real edge cases. Our own tools, like the Inscrape SDK and the NANDA Resolver, are where we prove the approach first.",
    "features": [
     {
      "title": "LLM Application Development",
@@ -590,7 +590,7 @@
     },
     {
      "title": "Multi-Agent Systems",
-     "description": "Architectures where specialised AI agents collaborate to handle complex workflows. We built SwarmScope with 5,000+ concurrent agents — we know how to make multi-agent systems work at scale."
+     "description": "Architectures where specialised AI agents collaborate to handle complex workflows. Each agent has a narrow job, clear limits and a log of what it did, so the whole system stays predictable."
     },
     {
      "title": "RAG Pipelines",
@@ -637,10 +637,6 @@
     {
      "value": "3",
      "label": "AI products shipped to production"
-    },
-    {
-     "value": "5,000+",
-     "label": "Concurrent agents in SwarmScope"
     },
     {
      "value": "< 4 weeks",
@@ -953,7 +949,7 @@
    "name": "Data Engineering & ML",
    "overline": "Data Infrastructure",
    "headline": "Clean Data In. Intelligent Decisions Out.",
-   "description": "AI is only as good as the data that feeds it. We build the pipelines, processing systems and ML infrastructure that transform raw data into intelligent applications. From data ingestion and transformation to model training and deployment — reliable, monitored and scalable. Our own products are proof: SwarmScope's GraphRAG extracts entity graphs from unstructured text.",
+   "description": "AI is only as good as the data that feeds it. We build the pipelines, processing systems and ML infrastructure that transform raw data into intelligent applications. From data ingestion and transformation to model training and deployment — reliable, monitored and scalable.",
    "features": [
     {
      "title": "Data Pipelines",
@@ -1005,10 +1001,6 @@
     }
    ],
    "stats": [
-    {
-     "value": "GraphRAG",
-     "label": "Entity extraction pipeline (SwarmScope)"
-    },
     {
      "value": "Production",
      "label": "All ML systems deployed live"
@@ -1555,8 +1547,24 @@
  "faq": {
   "home": [
    {
+    "question": "How much does a project cost?",
+    "answer": "It depends on what you need, so we quote every project after a free first call. You get one fixed price for an agreed scope, in writing, before any work starts. If the scope changes, we agree the new price with you first. No surprise invoices."
+   },
+   {
+    "question": "How long does it take?",
+    "answer": "Most first versions go live in 3 to 8 weeks. An AI prototype can be in your hands in under 4 weeks, and an MVP in under 6. You see a working demo every week, so you always know where things stand."
+   },
+   {
+    "question": "Who owns the code?",
+    "answer": "You do. The code lives in your repository and runs in your own cloud and accounts from day one. At launch we hand over the documentation and every login, so any developer can carry it on."
+   },
+   {
+    "question": "Will you sign an NDA?",
+    "answer": "Yes. If you’d rather not share details before an NDA is in place, tell us on the first message and we’ll sign one before the call."
+   },
+   {
     "question": "What does Aletheia AI do?",
-    "answer": "We are an AI engineering studio. We build our own products — Inscrape, Nirvana and SwarmScope — and we build for clients. If you need an MVP shipped, an AI product built, a full-stack platform engineered, a security audit or a blockchain application — we can take it from idea to production."
+    "answer": "We are an AI engineering studio. We build our own products — Inscrape and Nirvana — and we build for clients. If you need an MVP shipped, an AI product built, a full-stack platform engineered, a security audit or a blockchain application — we can take it from idea to production."
    },
    {
     "question": "What kind of projects can you build?",
@@ -1582,15 +1590,15 @@
   "contact": [
    {
     "question": "What is the best way to get in touch?",
-    "answer": "The fastest way is to fill out the contact form on this page. We will respond within 24 hours on business days. For urgent inquiries, email us directly at info@aletheiaai.tech."
+    "answer": "The fastest way is to fill out the contact form on this page. We reply within one business day. For urgent inquiries, email us directly at info@aletheiaai.tech."
    },
    {
     "question": "Can I schedule a demo or discuss a project?",
-    "answer": "Absolutely. Submit a contact form request and let us know what you are looking for — whether it is a product demo for Inscrape, Nirvana or SwarmScope, or a conversation about a custom build. We will set up a call."
+    "answer": "Absolutely. Submit a contact form request and let us know what you are looking for — whether it is a product demo for Inscrape or Nirvana, or a conversation about a custom build. We will set up a call."
    },
    {
     "question": "Do you offer free trials for your products?",
-    "answer": "Yes. All three products have free tiers — Inscrape (100 requests/month), Nirvana (1,000 alerts/month) and SwarmScope (3 simulations/month). No credit card required to get started."
+    "answer": "Yes. Both products have free tiers — Inscrape (100 requests/month) and Nirvana (1,000 alerts/month). No credit card required to get started."
    },
    {
     "question": "What information should I include in my inquiry?",
