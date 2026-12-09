@@ -49,3 +49,9 @@
   .s2 .card .go { opacity: 1; transform: none; width: 30px; height: 30px; background: rgba(255, 74, 31, 0.15); color: var(--signal); }
   .s2 .card .n { opacity: 0; }
 }
+
+/* Hold-and-cover joins: the covered section is scaled and darkened on every scroll frame. Give both
+   jobs to the graphics card so the browser doesn't repaint the whole section each frame (that left
+   stale tiles of "How we build" over "Our promise" and made the scroll judder). */
+#build > *, #pays > .pin, #work > *, #craft > *, #promise > .grid { will-change: transform; }
+#build::after, #pays::after, #work::after, #craft::after, #promise::after { will-change: opacity; }
