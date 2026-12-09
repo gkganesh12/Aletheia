@@ -23,8 +23,8 @@ body { background: var(--ink); }
 .pg[data-theme="paper"] { background: radial-gradient(55% 60% at 100% 0%, rgba(255, 74, 31, 0.05), transparent 70%), #faf9f6; color: var(--ink); --dim: #5a5a60; --rule: rgba(12, 12, 13, 0.13); }
 .pg + .pg { border-radius: 28px 28px 0 0; box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.4); }
 .pg.held { position: sticky; top: var(--hold, 0px); }
-.pg.held::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: #000; opacity: var(--cover, 0); pointer-events: none; }
-.pg.held > * { transform: scale(calc(1 - var(--cover, 0) * 0.06)); transform-origin: 50% 100%; }
+.pg.held::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: #000; opacity: var(--cover, 0); pointer-events: none; will-change: opacity; }
+.pg.held > * { transform: scale(calc(1 - var(--cover, 0) * 0.06)); transform-origin: 50% 100%; will-change: transform; }
 .pg + .ft, main + .ft { z-index: 20; }
 
 .pg .eb { display: flex; align-items: center; gap: 10px; font: 500 11.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }

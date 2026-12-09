@@ -27,7 +27,7 @@
 /* Stack on the left two columns, panel on the right two, starting on the
    lede's line. */
 .craft .stackwrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
-.craft .layers { grid-column: 1 / 3; display: grid; gap: 14px; padding-right: 24px; perspective: 1400px; perspective-origin: 0% 40%; }
+.craft .layers { grid-column: 1 / 3; display: grid; gap: 14px; padding-right: 24px; }
 .craft .say { grid-column: 3 / 5; padding-left: 24px; display: grid; }
 
 .craft .layers li {
@@ -42,7 +42,9 @@
   border: 1px solid var(--rule);
   border-radius: 10px;
   box-shadow: 0 22px 30px -20px rgba(12, 12, 13, 0.45), 0 2px 0 rgba(12, 12, 13, 0.04);
-  transform: rotateX(24deg) translateX(calc(var(--i) * 10px));
+  /* A 2D tilt (cards squashed toward their bottom edge), not a 3D rotate: 3D cards inside a section
+     that scales as it is covered made Chrome redraw them every scroll frame and leave stale tiles. */
+  transform: translateX(calc(var(--i) * 10px)) scaleY(0.9);
   transform-origin: 50% 100%;
   cursor: pointer;
   outline: none;
@@ -51,8 +53,8 @@
 .craft .layers li .no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--signal); }
 .craft .layers li b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .craft .layers li::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.35; transition: background 0.3s, opacity 0.3s; }
-.craft .layers li:hover:not(.on) { border-color: var(--ink); transform: rotateX(16deg) translateX(calc(var(--i) * 10px + 8px)); }
-.craft .layers li.on { z-index: 11; transform: rotateX(0deg) translateX(calc(var(--i) * 10px + 22px)) scale(1.02); background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.craft .layers li:hover:not(.on) { border-color: var(--ink); transform: translateX(calc(var(--i) * 10px + 8px)) scaleY(0.95); }
+.craft .layers li.on { z-index: 11; transform: translateX(calc(var(--i) * 10px + 22px)) scale(1.02); background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .craft .layers li.on::after { background: var(--signal); border-color: var(--signal); opacity: 1; }
 .craft .layers li:last-child:not(.on) { border-color: rgba(255, 74, 31, 0.6); }
 
