@@ -4,6 +4,20 @@
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wide = matchMedia("(min-width: 901px)");
 
+// While the page scrolls, things slide under a resting cursor and the browser
+// treats that as hovering them: cards lift, the closing button turns dark,
+// "How we build" switches layers. html.scrolling turns hover off until the
+// scroll pauses (css/polish.css).
+(() => {
+  const root = document.documentElement;
+  let idle;
+  addEventListener("scroll", () => {
+    root.classList.add("scrolling");
+    clearTimeout(idle);
+    idle = setTimeout(() => root.classList.remove("scrolling"), 180);
+  }, { passive: true });
+})();
+
 // Hero headline: split into words so they can rise one after another, then
 // one light sweep passes across it (css/hero-intro.css).
 (() => {

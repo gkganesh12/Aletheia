@@ -40,14 +40,14 @@
 .s2 .card { --x: 50%; --y: 50%; position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 230px; padding: 24px; border: 1px solid var(--rule); background: radial-gradient(420px circle at var(--x) var(--y), rgba(255, 74, 31, 0.13), transparent 45%), var(--card); transition: border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0, 1); }
 .s2 .card:hover { border-color: rgba(255, 74, 31, 0.6); transform: translateY(-4px); }
 .s2 .card .ic { color: var(--signal); }
-.s2 .card .n { position: absolute; top: 26px; right: 24px; }
+.s2 .card .n { position: absolute; top: 24px; right: 24px; display: block; height: auto; padding: 0; line-height: 26px; } /* reset the nav bar's .n rule (heroes.css) */
 .s2 .card h3 { margin-top: auto; padding-right: 34px; }
 .s2 .card p { color: var(--dim); font-size: 15px; }
 .s2 .big { grid-column: span 2; grid-row: span 2; }
 .s2 .wide { grid-column: span 2; }
 .s2 .big h3 { font-size: 1.8rem; }
-.s2 .demo { position: relative; margin: 8px 0 4px; padding: 18px; border: 1px solid var(--rule); background: rgba(243, 242, 238, 0.03); font-size: 14.5px; }
-.s2 .demo .q { justify-self: end; margin-left: auto; width: fit-content; max-width: 85%; padding: 10px 14px; background: var(--paper); color: var(--ink); font-weight: 550; }
+.s2 .demo { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 8px 0 12px; padding: 18px; border: 1px solid var(--rule); background: rgba(243, 242, 238, 0.03); font-size: 14.5px; }
+.s2 .demo .q { align-self: flex-end; justify-self: end; margin-left: auto; width: fit-content; max-width: 85%; padding: 10px 14px; background: var(--paper); color: var(--ink); font-weight: 550; }
 .s2 .demo .a { margin-top: 12px; max-width: 85%; padding: 12px 14px; border-left: 2px solid var(--signal); background: rgba(243, 242, 238, 0.06); font-weight: 600; }
 .s2 .demo .a + .q { margin-top: 16px; }
 .s2 .demo .a span { display: block; margin-top: 6px; font: 500 11px/1.4 var(--mono); color: var(--dim); font-weight: 500; }

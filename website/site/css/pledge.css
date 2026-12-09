@@ -15,8 +15,8 @@
 .pledge ol { list-style: none; margin: 0; padding: 0; }
 .pledge .paper li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: clamp(12px, 1.8vh, 18px) 0; border-bottom: 1px solid rgba(12, 12, 13, 0.1); }
 .pledge .paper .no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.04em; color: var(--signal); }
-.pledge .paper h3 { font-size: clamp(1.1rem, 1.35vw, 1.3rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); }
-.pledge .paper p { margin-top: 5px; font-size: 14.5px; line-height: 1.5; color: #55555b; }
+.pledge .paper h3 { margin: 0; font-size: clamp(1.1rem, 1.35vw, 1.3rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.2; color: var(--ink); }
+.pledge .paper p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #55555b; }
 .pledge .sig { display: grid; justify-items: start; gap: 0; margin-top: clamp(14px, 2.2vh, 24px); padding-left: 44px; }
 .pledge .sign { font: 500 clamp(2rem, 2.8vw, 2.6rem)/1 "Caveat", cursive; color: var(--ink); transform: rotate(-3deg); transform-origin: left; clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.5s; }
 .pledge .who { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(12, 12, 13, 0.25); width: min(260px, 100%); font: 500 11.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #6a6a70; }

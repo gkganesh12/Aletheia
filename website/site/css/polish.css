@@ -55,3 +55,11 @@
    stale tiles of "How we build" over "Our promise" and made the scroll judder). */
 #build > *, #pays > .pin, #work > *, #craft > *, #promise > .grid { will-change: transform; }
 #build::after, #pays::after, #work::after, #craft::after, #promise::after { will-change: opacity; }
+
+/* No hover while the page is scrolling (js/hero-page.js sets the class). */
+html.scrolling .s2 .card, html.scrolling #craft .layers, html.scrolling .orb .ball, html.scrolling #pays .rail { pointer-events: none; }
+
+/* The base reset (heroes.css) leaves h3 out, so every section heading kept
+   the browser's 1em margins and opened gaps the grid gaps never meant. Any
+   rule that sets a margin on purpose still wins over this one. */
+:where(.sv) h3 { margin: 0; }

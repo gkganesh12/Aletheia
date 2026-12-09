@@ -8,7 +8,12 @@
   const ball = sec.querySelector(".ball");
 
   if (fine && !calm) {
+    let lx = -1, ly = -1;
     sec.addEventListener("mousemove", (e) => {
+      // Ignore the move the browser reports when the page scrolls under a
+      // still cursor: only a real mouse move pulls the button.
+      if (e.clientX === lx && e.clientY === ly) return;
+      lx = e.clientX; ly = e.clientY;
       const r = ball.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
@@ -16,6 +21,7 @@
       ball.style.transform = `translate(${dx * pull * 0.35}px, ${dy * pull * 0.35}px) scale(${1 + pull * 0.06})`;
     });
     sec.addEventListener("mouseleave", () => (ball.style.transform = ""));
+    addEventListener("scroll", () => (ball.style.transform = ""), { passive: true });
   }
 
   const prev = sec.previousElementSibling;

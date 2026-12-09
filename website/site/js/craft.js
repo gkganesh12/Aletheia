@@ -10,10 +10,21 @@
     views.forEach((v, n) => v.classList.toggle("on", n === i));
   };
   layers.forEach((l, i) => {
-    l.addEventListener("mouseenter", () => show(i));
     l.addEventListener("focus", () => show(i));
     l.addEventListener("click", () => show(i));
   });
+  // Hover selects a layer only when the mouse itself moves. While the page
+  // scrolls under a resting cursor, the browser reports the pointer entering
+  // each layer it passes; reacting to that flicked the selection back and
+  // forth as the next section slid over this one.
+  let lx = -1, ly = -1;
+  addEventListener("pointermove", (e) => {
+    const moved = e.clientX !== lx || e.clientY !== ly;
+    lx = e.clientX; ly = e.clientY;
+    if (!moved || e.pointerType === "touch") return;
+    const li = e.target.closest && e.target.closest("#craft .layers li");
+    if (li) show(layers.indexOf(li));
+  }, { passive: true });
 
   const prev = sec.previousElementSibling;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;

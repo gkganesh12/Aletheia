@@ -69,10 +69,12 @@
     cover();
     if (!wide.matches || calm) return;
     const r = chart.getBoundingClientRect();
-    // Starts when the chart's top passes 80% of the screen, ends when its
-    // bottom passes 70%.
+    // Starts when the chart's top passes 80% of the screen. Ends when its
+    // bottom passes 70%, or earlier if the section is held in place before
+    // the chart gets that high, so the last stage always fills in full.
     const start = innerHeight * 0.8;
-    const end = innerHeight * 0.7;
+    const below = section.getBoundingClientRect().bottom - r.bottom;
+    const end = Math.max(innerHeight * 0.7, innerHeight - below + 40);
     const p = Math.min(1, Math.max(0, (start - r.top) / (r.height + start - end)));
     apply(p * total);
   }

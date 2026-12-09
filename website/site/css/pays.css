@@ -42,7 +42,7 @@
 
 .pays .cp { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 26px 26px 28px; }
 .pays .cp .no { display: block; font: 600 11.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--signal); }
-.pays .cp h3 { margin-top: 10px; font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.pays .cp h3 { margin: 10px 0 8px; font-size: clamp(1.4rem, 2vw, 1.75rem); }
 .pays .cp > p { margin-top: 10px; min-height: 3em; font-size: 14.5px; line-height: 1.5; color: rgba(243, 242, 238, 0.78); }
 
 /* Detail folds open on hover or focus. */
