@@ -1,46 +1,46 @@
 {
   "/": {
-    "fp": "69a836b9",
-    "date": "2026-12-09"
+    "fp": "073fed4b",
+    "date": "2026-12-18"
   },
   "/about/": {
-    "fp": "f996b134",
-    "date": "2026-12-08"
+    "fp": "a59420a5",
+    "date": "2026-12-18"
   },
   "/privacy/": {
-    "fp": "75a87545",
-    "date": "2026-12-08"
+    "fp": "95210f16",
+    "date": "2026-12-18"
   },
   "/services/ai-agents/": {
-    "fp": "83e83334",
-    "date": "2026-12-08"
+    "fp": "5d4a12d4",
+    "date": "2026-12-18"
   },
   "/services/ai-assistants/": {
-    "fp": "52f3af72",
-    "date": "2026-12-08"
+    "fp": "46dd7078",
+    "date": "2026-12-18"
   },
   "/services/ai-product-engineering/": {
-    "fp": "4c64489d",
-    "date": "2026-12-08"
+    "fp": "1af92aa6",
+    "date": "2026-12-18"
   },
   "/services/data-engineering-ml/": {
-    "fp": "ae60e6d1",
-    "date": "2026-12-08"
+    "fp": "3c83b12c",
+    "date": "2026-12-18"
   },
   "/services/full-stack-development/": {
-    "fp": "ab9ce0f0",
-    "date": "2026-12-08"
+    "fp": "03b4b336",
+    "date": "2026-12-18"
   },
   "/services/mvp-prototyping/": {
-    "fp": "31062817",
-    "date": "2026-12-08"
+    "fp": "5285a39d",
+    "date": "2026-12-18"
   },
   "/services/security-audits/": {
-    "fp": "04f11580",
-    "date": "2026-12-08"
+    "fp": "bb73d004",
+    "date": "2026-12-18"
   },
   "/terms/": {
-    "fp": "538b29e2",
-    "date": "2026-12-08"
+    "fp": "72f161fe",
+    "date": "2026-12-18"
   }
 }
