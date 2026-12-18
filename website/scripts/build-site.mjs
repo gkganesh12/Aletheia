@@ -23,6 +23,7 @@ const MAIL = "info@aletheiaai.tech";
 const TODAY = new Date().toISOString().slice(0, 10);
 const SOCIAL = [
   "https://www.linkedin.com/company/aletheiaaitech",
+  "https://www.instagram.com/getaletheiaai/",
   "https://x.com/ai_aletheia",
   "https://github.com/Aletheia-Ai-tech",
 ];
