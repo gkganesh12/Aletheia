@@ -8,7 +8,7 @@ We build AI systems, websites, and digital products—and we’re looking for pe
 • Developers: show us something you’ve built, from a useful tool to a working application.
 • Designers: share the thinking behind your interfaces, visual work, or product experiences.
 
-Interested? Send your CV and portfolio or GitHub to info@aletheiaai.tech. Include the role you’re applying for and a short note about a project you’re proud of.
+Interested? Send your CV and portfolio or GitHub to support@aletheiaai.tech. Include the role you’re applying for and a short note about a project you’re proud of.
 
 Know someone who would enjoy building with us? Share this with them.
 

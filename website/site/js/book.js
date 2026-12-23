@@ -3,8 +3,8 @@
 // the problem. Any element with [data-book] opens it.
 //
 // Where the request goes: FormSubmit (formsubmit.co), a free form-to-email
-// service, emails each request to info@ straight from the page. The very
-// first request sends FormSubmit's one-time activation email to info@;
+// service, emails each request to support@ straight from the page. The very
+// first request sends FormSubmit's one-time activation email to support@;
 // until that link is clicked, and if the service is ever unreachable, the
 // page falls back to opening the visitor's email app with the request
 // filled in, so no request is lost. After activation FormSubmit offers a
@@ -12,7 +12,7 @@
 (() => {
   // Booking requests go to the formsubmit.io form (its field names below match that form).
   const ENDPOINT = "https://formsubmit.io/f/1388bdf0-e657-4aab-823b-fca067c5f064";
-  const TO = "info@aletheiaai.tech";
+  const TO = "support@aletheiaai.tech";
   const TZ_HOME = "Asia/Kolkata"; // working hours are set in India time
   const OPEN = 10, CLOSE = 19, STEP = 30, LEN = 30; // 10:00 to 19:00, 30-minute calls
   const DAYS_AHEAD = 30, MIN_NOTICE_H = 12;

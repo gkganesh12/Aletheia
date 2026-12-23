@@ -19,7 +19,7 @@ const STAMPS_FILE = path.join(SRC, "lastmod.json");
 
 const SITE = "https://aletheiaai.tech";
 const NAME = "Aletheia AI";
-const MAIL = "info@aletheiaai.tech";
+const MAIL = "support@aletheiaai.tech";
 const TODAY = new Date().toISOString().slice(0, 10);
 const SOCIAL = [
   "https://www.linkedin.com/company/aletheiaaitech",
