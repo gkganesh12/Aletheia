@@ -40,7 +40,7 @@ export const contactFAQ: FAQItem[] = [
   {
     question: "What is the best way to get in touch?",
     answer:
-      "The fastest way is to fill out the contact form on this page. We will respond within 24 hours on business days. For urgent inquiries, email us directly at info@aletheiaai.tech.",
+      "The fastest way is to fill out the contact form on this page. We will respond within 24 hours on business days. For urgent inquiries, email us directly at support@aletheiaai.tech.",
   },
   {
     question: "Can I schedule a demo or discuss a project?",

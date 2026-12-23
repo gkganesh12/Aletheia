@@ -1,7 +1,7 @@
 export const brand = {
   name: "Aletheia AI",
   logo: "/brand/aletheia-ai-logo.png",
-  email: "info@aletheiaai.tech",
+  email: "support@aletheiaai.tech",
   socials: [
     {
       label: "LinkedIn",

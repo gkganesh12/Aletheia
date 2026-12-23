@@ -47,4 +47,4 @@ What should be different when this project is complete?
 
 **Next step:** [Discovery session / scoped proposal / technical review]
 
-Aletheia AI · info@aletheiaai.tech · https://aletheiaai.tech
+Aletheia AI · support@aletheiaai.tech · https://aletheiaai.tech

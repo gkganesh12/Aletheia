@@ -188,8 +188,8 @@ const contactInfo = [
   {
     icon: MailIcon,
     label: "Email",
-    value: "info@aletheiaai.tech",
-    href: "mailto:info@aletheiaai.tech",
+    value: "support@aletheiaai.tech",
+    href: "mailto:support@aletheiaai.tech",
   },
   {
     icon: MapPinIcon,

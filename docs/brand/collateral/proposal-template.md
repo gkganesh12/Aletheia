@@ -53,4 +53,4 @@ Prepared for [Client company] · [Date] · Version [Version]
 
 This is an editable commercial proposal template, not an executed agreement. Complete the scope, amounts and terms for each engagement before sharing.
 
-Aletheia AI · info@aletheiaai.tech · https://aletheiaai.tech
+Aletheia AI · support@aletheiaai.tech · https://aletheiaai.tech
